@@ -1,0 +1,634 @@
+===== ./index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./probe_out/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./dump/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./dump/ajax_calls.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./ajax.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./flow/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./flow/ajax.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./auto_fix_dump/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./auto_fix_dump/ajax.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./browser_chain/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./jsflow/menu.js =====
+162:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+187:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+213:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+233:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1152:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1185:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1237:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1435:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1655:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./jsflow/settings.js =====
+388:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+529:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+601:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+685:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+754:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+805:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+897:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1021:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1153:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1224:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1560:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1688:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./jsflow/ajax_calls.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./jsflow/network.js =====
+398:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+485:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+521:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+570:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+671:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+740:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+814:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+881:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+908:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+964:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./jsflow/wifi.js =====
+29:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+45:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+75:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+94:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./router_check/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./ajax_calls.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./router_dump/index.html =====
+230:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+284:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+337:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./router_dump/ajax_calls.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./browser_auto/ajax_calls.js =====
+30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+1228:var AuthQop, username = "",
+1231:    Authrealm, Gnonce, nonce;
+1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1346:    AuthQop = "";
+1350:    Authrealm = "";
+1366:function getAuthHeader(requestType, file) {
+1369:    var tmp, DigestRes, AuthCnonce_f;
+1370:    var HA1, HA2;
+1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1382:    AuthCnonce_f = tmp.substring(0, 16);
+1383:    //AuthCnonce_f = tmp;
+1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1398:function getAuthHeaderEx(requestType, file) {
+1401:    var tmp, DigestRes, AuthCnonce_f;
+1402:    var HA1, HA2;
+1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1414:    AuthCnonce_f = tmp.substring(0, 16);
+1415:    //AuthCnonce_f = tmp;
+1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1761:    var tmp, DigestRes, AuthCnonce_f;
+1762:    var HA1, HA2;
+1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1767:    /*Generate random sequence for Cnonce*/
+1776:    AuthCnonce = tmp.substring(0, 16);
+1777:    AuthCnonce_f = tmp;
+1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+===== ./browser_auto/settings.js =====
+388:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+529:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+601:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+685:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+754:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+805:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+897:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1021:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1153:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1224:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1560:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1688:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./browser_auto/network.js =====
+398:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+485:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+521:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+570:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+671:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+740:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+814:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+881:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+908:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+964:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./browser_auto/wifi.js =====
+29:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+45:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+75:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+94:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+===== ./browser_auto/menu.js =====
+162:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+187:                    xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+213:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+233:                        xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1152:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1185:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1237:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1435:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+1655:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));

@@ -1,0 +1,27 @@
+*   Trying 192.168.0.1:80...
+* Established connection to 192.168.0.1 (192.168.0.1 port 80) from 192.168.0.2 port 53846 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> POST /adminLogin HTTP/1.1
+> Host: 192.168.0.1
+> User-Agent: curl/8.20.0
+> Accept: */*
+> X-Requested-With: XMLHttpRequest
+> Content-Type: application/x-www-form-urlencoded
+> Content-Length: 36
+> 
+} [36 bytes data]
+* upload completely sent off: 36 bytes
+< HTTP/1.1 200 OK
+< Server: sthttpd/2.27.0 03oct2014
+< Content-Type: text/plain; charset=UTF-8
+< Date: Mon, 22 Jun 2026 03:11:48 GMT
+< Last-Modified: Mon, 22 Jun 2026 03:11:48 GMT
+< Accept-Ranges: bytes
+< Connection: close
+< Content-Encoding: UTF-8
+< 
+{ [77 bytes data]
+100    113   0     77 100     36    801    374                              0100    113   0     77 100     36    800    374                              0100    113   0     77 100     36    798    373                              0
+* shutting down connection #0

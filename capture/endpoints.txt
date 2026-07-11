@@ -1,0 +1,16 @@
+browser_auto/ajax_calls.js:341:function GetNetworkScanRetXml() {
+browser_auto/ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+browser_auto/ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+browser_auto/ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+browser_auto/ajax_calls.js:781:    url = host + 'xml_action.cgi?method=get&file=' + file + "&command=" + command;
+browser_auto/ajax_calls.js:822:function GetSyncXML(xmlName) {
+browser_auto/ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:920:function WebDav_GetSyncXML(xmlName, ContentType) {
+browser_auto/ajax_calls.js:958:function WebDav_Shared_GetSyncXML(xmlName, ContentType) {
+browser_auto/js_hits.txt:19:browser_auto/ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+browser_auto/js_hits.txt:20:browser_auto/ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+browser_auto/js_hits.txt:23:browser_auto/ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:24:browser_auto/ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+browser_auto/js_hits.txt:25:browser_auto/ajax_calls.js:781:    url = host + 'xml_action.cgi?method=get&file=' + file + "&command=" + command;
+browser_auto/js_hits.txt:28:browser_auto/ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;

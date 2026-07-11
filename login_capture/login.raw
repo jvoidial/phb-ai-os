@@ -1,0 +1,10 @@
+HTTP/1.0 200 OK
+Server: sthttpd/2.27.0 03oct2014
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 22 Jun 2026 03:39:32 GMT
+Last-Modified: Mon, 22 Jun 2026 03:39:32 GMT
+Accept-Ranges: bytes
+Connection: close
+Content-Encoding: UTF-8
+
+jsonp1782097727021("<blog>   <loginKey></loginKey>   <token>rZuWoxjMSt74iuc7UnznjJddhxJjdiCV</token></blog>")

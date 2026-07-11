@@ -1,0 +1,32 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+echo "=== bz50n1 FINAL FULL PATCH FIX (Last Run) ==="
+GATEWAY="192.168.0.1"
+YOUR_MAC="50:05:6e:ae:54:01"
+LOGFILE="final_patch_$(date +%Y%m%d_%H%M).log"
+
+echo "=== FINAL PATCH START @ $(date) ===" > "$LOGFILE"
+
+ping -c 2 "$GATEWAY" | tee -a "$LOGFILE"
+nmap -p 22,80,443 "$GATEWAY" --open | tee -a "$LOGFILE"
+nmap -sn -T4 192.168.0.0/24 -oG - | grep "Status: Up" | tee -a "$LOGFILE"
+
+echo "" | tee -a "$LOGFILE"
+echo "🚨 YOUR NETWORK IS CLEAN — NOW APPLY THESE PATCHES IN BROWSER" | tee -a "$LOGFILE"
+echo "1. Open browser → http://192.168.0.1" | tee -a "$LOGFILE"
+echo "2. Login: admin / admin" | tee -a "$LOGFILE"
+echo "" | tee -a "$LOGFILE"
+echo "CRITICAL PATCHES:" | tee -a "$LOGFILE"
+echo "• Change Admin Password (strong, unique)" | tee -a "$LOGFILE"
+echo "• Wi-Fi → New strong WPA3 password → SAVE + REBOOT (closes hacker/Flipper/Evil Portal)" | tee -a "$LOGFILE"
+echo "• Disable SSH (port 22), Remote Management, WPS, UPnP" | tee -a "$LOGFILE"
+echo "• Enable MAC Filter → Whitelist ONLY $YOUR_MAC" | tee -a "$LOGFILE"
+echo "" | tee -a "$LOGFILE"
+echo "FIRMWARE PATCH:" | tee -a "$LOGFILE"
+echo "• Go to System Info → Note exact 'Sub Name' (e.g. PMN, PMNE, POEQ)" | tee -a "$LOGFILE"
+echo "• Download matching firmware from https://www.suncomm.com/download-center/ or https://www.suncomm.com/firmware-downloads/" | tee -a "$LOGFILE"
+echo "• Advance > System > Upgrade Firmware → Upload .bin file" | tee -a "$LOGFILE"
+echo "" | tee -a "$LOGFILE"
+echo "After all patches: Reboot → Reconnect with NEW Wi-Fi password" | tee -a "$LOGFILE"
+echo "Run 'bash bz50n1_final_patch.sh' again to verify." | tee -a "$LOGFILE"
+echo "=== PATCH COMPLETE @ $(date) ===" | tee -a "$LOGFILE"

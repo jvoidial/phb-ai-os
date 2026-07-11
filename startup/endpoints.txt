@@ -1,0 +1,8 @@
+xml_action.cgi
+xml_action.cgi?Action=Upload&file=backfile&config_backup=
+xml_action.cgi?Action=Upload&file=upgrade&command=
+xml_action.cgi?Action=logout
+xml_action.cgi?method=get&file=
+xml_action.cgi?method=get&module=duster&file=
+xml_action.cgi?method=get&module=duster&file=wan
+xml_action.cgi?method=set&module=duster&file=

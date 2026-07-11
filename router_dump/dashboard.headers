@@ -1,0 +1,27 @@
+*   Trying 192.168.0.1:80...
+* Established connection to 192.168.0.1 (192.168.0.1 port 80) from 192.168.0.2 port 57912 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+* Server auth using Digest with user 'admin'
+> GET /xml_action.cgi?method=get&module=duster&file=dashboard1782097618598 HTTP/1.0
+> Host: 192.168.0.1
+> X-Requested-With: XMLHttpRequest
+> Referer: http://192.168.0.1/html/main.html
+> User-Agent: Mozilla/5.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 401 Unauthorized
+< Server: sthttpd/2.27.0 03oct2014
+< Content-Type: text/html; charset=utf-8
+< Date: Mon, 22 Jun 2026 03:06:59 GMT
+< Last-Modified: Mon, 22 Jun 2026 03:06:59 GMT
+< Accept-Ranges: bytes
+< Connection: close
+< Cache-Control: no-cache,no-store
+* Header without colon
+
+* closing connection #0
+curl: (8) Header without colon

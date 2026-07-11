@@ -1,0 +1,12 @@
+../js/config.js
+../js/menu.js
+../js/settings.js
+../js/ajax_calls.js
+../js/jquery.js
+../js/i18n.js
+../js/md5.js
+../js/layui.js
+../js/network.js
+../js/wifi.js
+../js/lan.js
+../js/includeLang.js

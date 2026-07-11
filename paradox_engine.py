@@ -1,0 +1,1 @@
+print("Paradox Engine ready")

@@ -1,0 +1,47 @@
+suncomm_fix_20260622_045652/menu.js:601:    document.getElementById("suOnlineUpgrade").innerHTML = I18N("j", "suOnlineUpgrade");
+suncomm_fix_20260622_045652/menu.js:606:    document.getElementById("suUpgradeVersion").innerHTML = I18N("j", "suUpgradeVersion");
+suncomm_fix_20260622_045652/menu.js:607:    document.getElementById("suLocalUpgrade").innerHTML = I18N("j", "suLocalUpgrade");
+suncomm_fix_20260622_045652/menu.js:609:    document.getElementById("suUploadFile").innerHTML = I18N("j", "suLocalUpgrade");
+suncomm_fix_20260622_045652/settings.js:298:    stone_getXMLCfg("checkNewVersion", getUploadValue);
+suncomm_fix_20260622_045652/settings.js:1182:var sha256sum = "";
+suncomm_fix_20260622_045652/settings.js:1183:var downloadAddr = "";
+suncomm_fix_20260622_045652/settings.js:1191:        document.getElementById("button_onLineUpdate").style.display = "none";
+suncomm_fix_20260622_045652/settings.js:1196:        document.getElementById("button_onLineUpdate").style.display = "none";
+suncomm_fix_20260622_045652/settings.js:1201:        document.getElementById("button_onLineUpdate").style.display = "block";
+suncomm_fix_20260622_045652/settings.js:1207:function onLineUpdate() {
+suncomm_fix_20260622_045652/settings.js:1212:        "downloadAddr": downloadAddr,
+suncomm_fix_20260622_045652/settings.js:1213:        "sha256sum": sha256sum
+suncomm_fix_20260622_045652/settings.js:1216:    var url = LOCAL_HOST_IP + "onlineUpdate";
+suncomm_fix_20260622_045652/ajax_calls.js:23:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:76:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:109:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:150:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:198:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:238:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:280:    // url = host + 'xml_action.cgi?Action=logout';
+suncomm_fix_20260622_045652/ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+suncomm_fix_20260622_045652/ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+suncomm_fix_20260622_045652/ajax_calls.js:498:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:781:    url = host + 'xml_action.cgi?method=get&file=' + file + "&command=" + command;
+suncomm_fix_20260622_045652/ajax_calls.js:804:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+suncomm_fix_20260622_045652/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+suncomm_fix_20260622_045652/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+suncomm_fix_20260622_045652/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+suncomm_fix_20260622_045652/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+suncomm_fix_20260622_045652/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+suncomm_fix_20260622_045652/ajax_calls.js:1789:        if ("upgrade" == file) {
+suncomm_fix_20260622_045652/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+suncomm_fix_20260622_045652/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+suncomm_fix_20260622_045652/i18n.js:302:		"smUpdate":"Upgrade",
+suncomm_fix_20260622_045652/i18n.js:346:		"suOnlineUpgrade":"Online upgrade",
+suncomm_fix_20260622_045652/i18n.js:353:		"suUpgradeVersion":"Online upgrade",
+suncomm_fix_20260622_045652/i18n.js:354:		"suLocalUpgrade":"Local upgrade",
+suncomm_fix_20260622_045652/i18n.js:356:		"suFileName":"Please add upgrade package file",
+suncomm_fix_20260622_045652/i18n.js:358:		"updateFilename":"Please add upgrade package file",
+suncomm_fix_20260622_045652/i18n.js:883:		"suOnlineUpgrade":"在线升级",
+suncomm_fix_20260622_045652/i18n.js:890:		"suUpgradeVersion":"在线升级",
+suncomm_fix_20260622_045652/i18n.js:891:		"suLocalUpgrade":"本地升级",

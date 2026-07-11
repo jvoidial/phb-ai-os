@@ -1,0 +1,162 @@
+suncomm_patch_20260622_044932/js_ajax_calls.js:30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+suncomm_patch_20260622_044932/js_ajax_calls.js:723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/js_ajax_calls.js:856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1231:    Authrealm, Gnonce, nonce;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1252: * and put the AuthHeader in the Cookies. Uses Digest Auth method
+suncomm_patch_20260622_044932/js_ajax_calls.js:1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1303:            console.log("localkey = ", hex_md5(username1 + passwd1));
+suncomm_patch_20260622_044932/js_ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+suncomm_patch_20260622_044932/js_ajax_calls.js:1350:    Authrealm = "";
+suncomm_patch_20260622_044932/js_ajax_calls.js:1366:function getAuthHeader(requestType, file) {
+suncomm_patch_20260622_044932/js_ajax_calls.js:1369:    var tmp, DigestRes, AuthCnonce_f;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+suncomm_patch_20260622_044932/js_ajax_calls.js:1381:    tmp = hex_md5(salt);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1382:    AuthCnonce_f = tmp.substring(0, 16);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1383:    //AuthCnonce_f = tmp;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+suncomm_patch_20260622_044932/js_ajax_calls.js:1393:    DigestHeader = strAuthHeader;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1398:function getAuthHeaderEx(requestType, file) {
+suncomm_patch_20260622_044932/js_ajax_calls.js:1401:    var tmp, DigestRes, AuthCnonce_f;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+suncomm_patch_20260622_044932/js_ajax_calls.js:1413:    tmp = hex_md5(salt);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1414:    AuthCnonce_f = tmp.substring(0, 16);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1415:    //AuthCnonce_f = tmp;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1425:    DigestHeader = strAuthHeader;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1761:    var tmp, DigestRes, AuthCnonce_f;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+suncomm_patch_20260622_044932/js_ajax_calls.js:1767:    /*Generate random sequence for Cnonce*/
+suncomm_patch_20260622_044932/js_ajax_calls.js:1775:    tmp = hex_md5(salt);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1776:    AuthCnonce = tmp.substring(0, 16);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1777:    AuthCnonce_f = tmp;
+suncomm_patch_20260622_044932/js_ajax_calls.js:1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+suncomm_patch_20260622_044932/js_ajax_calls.js:1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+suncomm_patch_20260622_044932/js_ajax_calls.js:1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+suncomm_patch_20260622_044932/js_ajax_calls.js:1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+suncomm_patch_20260622_044932/js_settings.js:388:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:529:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:601:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:685:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:754:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:805:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:897:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:1021:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:1153:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:1224:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:1449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:1560:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/js_settings.js:1688:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:649:          return 'Digest realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", qop="auth" Content-Type: text/html Server: Lighttpd/1.4.19 Content-Length: 0 Date: Tue, 11 Oct 2005 10:44:32 GMT ';
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1231:    Authrealm, Gnonce, nonce;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1252: * and put the AuthHeader in the Cookies. Uses Digest Auth method
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1303:            console.log("localkey = ", hex_md5(username1 + passwd1));
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1350:    Authrealm = "";
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1366:function getAuthHeader(requestType, file) {
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1369:    var tmp, DigestRes, AuthCnonce_f;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1374:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1381:    tmp = hex_md5(salt);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1382:    AuthCnonce_f = tmp.substring(0, 16);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1383:    //AuthCnonce_f = tmp;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1388:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1393:    DigestHeader = strAuthHeader;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1398:function getAuthHeaderEx(requestType, file) {
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1401:    var tmp, DigestRes, AuthCnonce_f;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1406:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1413:    tmp = hex_md5(salt);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1414:    AuthCnonce_f = tmp.substring(0, 16);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1415:    //AuthCnonce_f = tmp;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1420:    DigestRes = hex_md5(HA1 + ":" + nonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1425:    DigestHeader = strAuthHeader;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1761:    var tmp, DigestRes, AuthCnonce_f;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1764:    HA1 = hex_md5(username + ":" + Authrealm + ":" + passwd);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1767:    /*Generate random sequence for Cnonce*/
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1775:    tmp = hex_md5(salt);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1776:    AuthCnonce = tmp.substring(0, 16);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1777:    AuthCnonce_f = tmp;
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1783:    DigestRes = hex_md5(HA1 + ":" + Gnonce + ":" + Authcount + ":" + AuthCnonce_f + ":" + AuthQop + ":" + HA2);
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1790:            //setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" +  username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" +  DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1795:            setResponse = "/login.cgi?Action=Download&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+suncomm_patch_20260622_044932/.._js_ajax_calls.js:1800:        setResponse = "/login.cgi?Action=Upload&file=" + file + "&username=" + username + "&realm=" + Authrealm + "&nonce=" + Gnonce + "&response=" + DigestRes + "&cnonce=" + AuthCnonce_f + "&nc=" + Authcount + "&qop=" + AuthQop + "&temp=marvell";
+suncomm_patch_20260622_044932/.._js_settings.js:388:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:529:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:601:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:685:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:754:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:805:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:897:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:1021:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:1153:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:1224:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:1449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:1560:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_patch_20260622_044932/.._js_settings.js:1688:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));

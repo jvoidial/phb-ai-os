@@ -1,0 +1,12 @@
+suncomm_patch_20260622_044932/js_settings.js:298:    stone_getXMLCfg("checkNewVersion", getUploadValue);
+suncomm_patch_20260622_044932/js_settings.js:1182:var sha256sum = "";
+suncomm_patch_20260622_044932/js_settings.js:1183:var downloadAddr = "";
+suncomm_patch_20260622_044932/js_settings.js:1212:        "downloadAddr": downloadAddr,
+suncomm_patch_20260622_044932/js_settings.js:1213:        "sha256sum": sha256sum
+suncomm_patch_20260622_044932/js_settings.js:1216:    var url = LOCAL_HOST_IP + "onlineUpdate";
+suncomm_patch_20260622_044932/.._js_settings.js:298:    stone_getXMLCfg("checkNewVersion", getUploadValue);
+suncomm_patch_20260622_044932/.._js_settings.js:1182:var sha256sum = "";
+suncomm_patch_20260622_044932/.._js_settings.js:1183:var downloadAddr = "";
+suncomm_patch_20260622_044932/.._js_settings.js:1212:        "downloadAddr": downloadAddr,
+suncomm_patch_20260622_044932/.._js_settings.js:1213:        "sha256sum": sha256sum
+suncomm_patch_20260622_044932/.._js_settings.js:1216:    var url = LOCAL_HOST_IP + "onlineUpdate";

@@ -1,0 +1,267 @@
+browser_auto/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+browser_auto/ajax_calls.js:3:/* This function sends xmldata as a string to thr server by
+browser_auto/ajax_calls.js:8:function postXML(xmlName, xmlData, timeOutInterval, bHideWaitBox) {
+browser_auto/ajax_calls.js:16:    if (xmlName != "locale" && !bHideWaitBox) {
+browser_auto/ajax_calls.js:23:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:25:        alert(xmlData);
+browser_auto/ajax_calls.js:34:        data: xmlData,
+browser_auto/ajax_calls.js:39:            if (xmlName != "locale" && !bHideWaitBox) {
+browser_auto/ajax_calls.js:48:            if (xmlName != "locale" && !bHideWaitBox) {
+browser_auto/ajax_calls.js:57:            if (xmlName != "locale" && !bHideWaitBox) {
+browser_auto/ajax_calls.js:74:function PostSyncXMLEx(xmlName, xmlData, callbackFun) {
+browser_auto/ajax_calls.js:76:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:92:        data: xmlData,
+browser_auto/ajax_calls.js:97:function webdav_postXML(xmlName, xmlData, timeOutInterval) {
+browser_auto/ajax_calls.js:102:    //if(xmlName != "locale") {
+browser_auto/ajax_calls.js:109:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:111:        alert(xmlData);
+browser_auto/ajax_calls.js:120:        data: xmlData,
+browser_auto/ajax_calls.js:139:function postXMLEx(xmlName, xmlData, timeOutInterval, queryFun) {
+browser_auto/ajax_calls.js:150:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:159:        data: xmlData,
+browser_auto/ajax_calls.js:187:function postXMLTimeset(xmlName, xmlData, timeOutInterval, queryFun) {
+browser_auto/ajax_calls.js:198:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:207:        data: xmlData,
+browser_auto/ajax_calls.js:230:function postXMLlocale(xmlName, xmlData, timeOutInterval) {
+browser_auto/ajax_calls.js:238:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:240:        alert(xmlData);
+browser_auto/ajax_calls.js:249:        data: xmlData,
+browser_auto/ajax_calls.js:365:    localStorage.setItem('xmlName', '');
+browser_auto/ajax_calls.js:377:function callProductXML(xmlName) {
+browser_auto/ajax_calls.js:378:    if (xmlName != "device_date") {
+browser_auto/ajax_calls.js:384:    url = LOCAL_HOST_IP + 'jsonp_' + xmlName;
+browser_auto/ajax_calls.js:404:        xmlName = "xml/" + xmlName + ".xml";
+browser_auto/ajax_calls.js:405:        console.log("url xmlName " + xmlName);
+browser_auto/ajax_calls.js:408:            url: xmlName,
+browser_auto/ajax_calls.js:432:function stone_getXMLCfg(xmlName, callback) {
+browser_auto/ajax_calls.js:434:    if (xmlName != "device_date") {
+browser_auto/ajax_calls.js:438:    url = LOCAL_HOST_IP + 'jsonp_' + xmlName;
+browser_auto/ajax_calls.js:459:function callProductXML_webdavshare(xmlName) {
+browser_auto/ajax_calls.js:460:    if (xmlName != "device_date") {
+browser_auto/ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+browser_auto/ajax_calls.js:479:        xmlName = "xml/" + xmlName + ".xml";
+browser_auto/ajax_calls.js:482:            url: xmlName,
+browser_auto/ajax_calls.js:492:function PostXMLWithResponse(xmlName, xmlData, callbackFun) {
+browser_auto/ajax_calls.js:498:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:507:        data: xmlData,
+browser_auto/ajax_calls.js:530:function GetSmsXML(xmlName) {
+browser_auto/ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:666:function getVersionXML(xmlName) {
+browser_auto/ajax_calls.js:670:    url = host + xmlName;
+browser_auto/ajax_calls.js:672:        xmlName = "xml/" + xmlName;
+browser_auto/ajax_calls.js:675:            url: xmlName,
+browser_auto/ajax_calls.js:689:function getLastLoginXML(xmlName) {
+browser_auto/ajax_calls.js:693:    url = host + xmlName;
+browser_auto/ajax_calls.js:695:        xmlName = "xml/" + xmlName;
+browser_auto/ajax_calls.js:698:            url: xmlName,
+browser_auto/ajax_calls.js:712:function getTimeZoneData(xmlName) {
+browser_auto/ajax_calls.js:717:    url = host + "/data/" + xmlName;
+browser_auto/ajax_calls.js:730:        xmlName = "xml/" + xmlName;
+browser_auto/ajax_calls.js:734:            url: xmlName,
+browser_auto/ajax_calls.js:744:function callProductXMLNoDuster(xmlName) {
+browser_auto/ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+browser_auto/ajax_calls.js:762:        xmlName = "xml/" + xmlName + ".xml";
+browser_auto/ajax_calls.js:768:            url: xmlName,
+browser_auto/ajax_calls.js:802:function PostSyncXML(xmlName, xmlData) {
+browser_auto/ajax_calls.js:804:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:817:        data: xmlData,
+browser_auto/ajax_calls.js:822:function GetSyncXML(xmlName) {
+browser_auto/ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:847:function WebDav_PropfindSyncXML(xmlName, xmlData) {
+browser_auto/ajax_calls.js:849:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:850:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:863:        data: xmlData,
+browser_auto/ajax_calls.js:874:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:887:        //data: xmlData,
+browser_auto/ajax_calls.js:896:function WebDav_Shared_PropfindSyncXML(xmlName, xmlData) {
+browser_auto/ajax_calls.js:898:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:899:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:911:        data: xmlData,
+browser_auto/ajax_calls.js:920:function WebDav_GetSyncXML(xmlName, ContentType) {
+browser_auto/ajax_calls.js:925:    //var xmlNametemp=encodeURIComponent(xmlName);
+browser_auto/ajax_calls.js:926:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:927:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:940:        //data: xmlData,
+browser_auto/ajax_calls.js:958:function WebDav_Shared_GetSyncXML(xmlName, ContentType) {
+browser_auto/ajax_calls.js:963:    //var xmlNametemp=encodeURIComponent(xmlName);
+browser_auto/ajax_calls.js:964:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:965:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:977:        //data: xmlData,
+browser_auto/ajax_calls.js:995:function WebDav_DeleteSyncXML(xmlName) {
+browser_auto/ajax_calls.js:997:    //var xmlNametemp=encodeURIComponent(xmlName);
+browser_auto/ajax_calls.js:998:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:999:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:1011:        //data: xmlData,
+browser_auto/ajax_calls.js:1019:function WebDav_Shared_DeleteSyncXML(xmlName) {
+browser_auto/ajax_calls.js:1021:    //var xmlNametemp=encodeURIComponent(xmlName);
+browser_auto/ajax_calls.js:1022:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:1023:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:1033:        //data: xmlData,
+browser_auto/ajax_calls.js:1042:function WebDav_MkdirSyncXML(xmlName) {
+browser_auto/ajax_calls.js:1044:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:1045:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:1057:        //data: xmlData,
+browser_auto/ajax_calls.js:1066:function WebDav_Shared_MkdirSyncXML(xmlName) {
+browser_auto/ajax_calls.js:1068:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:1069:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:1081:        //data: xmlData,
+browser_auto/ajax_calls.js:1090:function WebDav_PutSyncXML(xmlName, FileType, FileDataFrom, FileDataTo, FileDataTotal, FileData) {
+browser_auto/ajax_calls.js:1092:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:1093:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:1141:function WebDav_Shared_PutSyncXML(xmlName, FileType, FileDataFrom, FileDataTo, FileDataTotal, FileData) {
+browser_auto/ajax_calls.js:1143:    var xmlNametemp = xmlName;
+browser_auto/ajax_calls.js:1144:    var url = host + xmlNametemp;
+browser_auto/ajax_calls.js:1192:function WebDav_PostSyncXML(xmlName, xmlData) {
+browser_auto/ajax_calls.js:1194:    // var url = host +  xmlName;
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1431:    localStorage.setItem('xmlName', '');
+browser_auto/ajax_calls.js:1457:    for (var i = 0; i < labelArray.length; i++) {
+browser_auto/ajax_calls.js:1471:    for (var i = 0; i < pElementArray.length; i++) {
+browser_auto/ajax_calls.js:1533:    if (tempInt < 0) {
+browser_auto/ajax_calls.js:1621:    for (i = hourStart; i < hourEnd; i++) {
+browser_auto/ajax_calls.js:1627:        if (CurrentGMToffset < StandardGMToffset) {
+browser_auto/ajax_calls.js:1644:    for (j = 0; j < timezoneStringArray[1].length; j++) {
+browser_auto/ajax_calls.js:1651:        for (i = 0; i < timezoneStringArray[1][j].split(",", 3)[0].length; i++) {
+browser_auto/ajax_calls.js:1652:            if (((charArr[i] >= '0') && (charArr[i] <= '9')) || (charArr[i] == '-') || (charArr[i] == ':')) {
+browser_auto/ajax_calls.js:1705:    for (var i = 0; i < str.length; i++)
+browser_auto/ajax_calls.js:1718:    for (i = year; i < year + 20; i++) {
+browser_auto/ajax_calls.js:1723:        if (dom < min) {
+browser_auto/ajax_calls.js:1897:    for (var i = 0; i < string.length; ++i) {
+browser_auto/ajax_calls.js:1900:        for (var j = 0; j < paddingLen; ++j) {
+browser_auto/ajax_calls.js:1937:    for (var idx = 0; idx < strLen; ++idx) {
+browser_auto/ajax_calls.js:1984:    for (var i = 0; i < str.length; i++) {
+browser_auto/ajax_calls.js:1986:        if (((chr >= 0x20 && chr <= 0x7f) || 0x20AC == chr || 0x20AC == chr || 0x0c == chr || 0x0a == chr || 0x0d == chr || 0xa1 == chr || 0xa3 == chr || 0xa5 == chr || 0xa7 == chr ||
+browser_auto/ajax_calls.js:2002:        "<a^target=\"_blank\"^href=\"$1\">$1<\/a>");
+browser_auto/ajax_calls.js:2004:        "<a^target=\"_blank\"^href=\"http://$1\">$1</a>");
+browser_auto/ajax_calls.js:2006:        "<a^target=\"_blank\"^href=\"http\:\/\/www$1\">http\:\/\/www$1</a>");
+browser_auto/ajax_calls.js:2008:        "<a^href=\"mailto\:$1\">$1</a>");
+browser_auto/ajax_calls.js:2016:    str = str.replace(/<a.*?>/ig, "");
+browser_auto/ajax_calls.js:2017:    str = str.replace(/<\/a>/ig, "");
+browser_auto/ajax_calls.js:2049:    if (month > 12 || month < 0) {
+browser_auto/ajax_calls.js:2066:    } else if (month <= 7) {
+browser_auto/ajax_calls.js:2082:    if (day > 31 || day < 1) {
+browser_auto/ajax_calls.js:2118:        for (var i = 0; i < parts.length; i++) {
+browser_auto/ajax_calls.js:2156:    if (document.getElementById(control).value.length < value) {
+browser_auto/ajax_calls.js:2235:    else if (str.toString().indexOf("<") != -1) {
+browser_auto/ajax_calls.js:2295:    else if (str.toString().indexOf("<") != -1) {
+browser_auto/ajax_calls.js:2333:        str.match(/:/g).length <= 15 &&
+browser_auto/ajax_calls.js:2360:    for (var i = 0; i < str.length; i++) {
+browser_auto/ajax_calls.js:2361:        if (str.charCodeAt(i) < 1 || str.charCodeAt(i) > 254) {
+browser_auto/ajax_calls.js:2444:    document.getElementById('menu').innerHTML += "<li><a href='#' id=\"1\" onClick='createMenu(\"1\")'>" + tabName + "</a></li>";
+browser_auto/ajax_calls.js:2452:            var xmlName;
+browser_auto/ajax_calls.js:2461:                xmlName = $(this).attr("xmlName").toString();
+browser_auto/ajax_calls.js:2467:                    menu[i][2] = xmlName;
+browser_auto/ajax_calls.js:2473:            document.getElementById('menu').innerHTML += "<li><a href='#' id=" + menuIndex + " onClick='createMenu(" + menuIndex + ")'>" + tabName + "</a></li>";
+browser_auto/ajax_calls.js:2490:        obj.setXMLName(menu[0][1]);
+browser_auto/ajax_calls.js:2495:        document.getElementById('mainColumn').innerHTML = "<div class='leftBar'><ul class='leftMenu' id='submenu'></ul></div><div id='Content' class='content'></div><br class='clear /><br class='clear />";
+browser_auto/ajax_calls.js:2497:        for (var i = 0; i < menu.length; i++) {
+browser_auto/ajax_calls.js:2499:            document.getElementById('submenu').innerHTML += "<li id=" + menustr + "><a href=\"#\" onClick='displayForm(" + menustr + ")'>" + jQuery.i18n.prop(menu[i][0]) + "</a></li>";
+browser_auto/ajax_calls.js:2507:        for (var j = 1; j <= g_menues.length; j++)
+browser_auto/ajax_calls.js:2535:    for (var i = 0; i < g_menues.length; i++) {
+browser_auto/ajax_calls.js:2537:        for (var j = 0; j < _menu.length; j++) {
+browser_auto/ajax_calls.js:2544:                    obj.setXMLName(_menu[j][2]);
+browser_auto/settings.js:162:    // for (let i = 0; i < 14; i++) {
+browser_auto/settings.js:312:    for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:318:        for (var i = 0; i < blacklist.length; i++) {
+browser_auto/settings.js:330:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:335:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:347:    for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:360:    if (mode > 0 && blacklist.length <= 0) {
+browser_auto/settings.js:560:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:564:        for (var j = 0; j < blacklist.length && j < list.length; j++) {
+browser_auto/settings.js:576:    for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:633:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:637:        for (var j = 0; j < blacklist.length; j++) {
+browser_auto/settings.js:648:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:653:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:664:    for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:715:        for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:719:        for (var j = 0; j < blacklist.length && j < list.length; j++) {
+browser_auto/settings.js:729:    for (var i = 0; i < list.length; i++) {
+browser_auto/settings.js:831:    let M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+browser_auto/settings.js:832:    let D = (date.getDate() < 10 ? '0' + date.getDate() : date.getDate()) + ' ';
+browser_auto/settings.js:833:    let h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':';
+browser_auto/settings.js:834:    let m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()) + ':';
+browser_auto/settings.js:835:    let s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds();
+browser_auto/settings.js:864:    if (myUsername.length > 20 || myUsername.length < 4) {
+browser_auto/settings.js:878:    if ($.trim(newpsd).length < 4 || $.trim(newpsd).length > 20 || $.trim(newpsdsec).length < 4 || $.trim(newpsdsec).length > 20) {
+browser_auto/settings.js:971:        for (let j = 2; j < rows.length; j++) {
+browser_auto/settings.js:977:        for (let i = 0; i < limitList.length; i++) {
+browser_auto/settings.js:1000:    for (let i = 2; i < rows.length; i++) {
+browser_auto/settings.js:1058:        "<tr style='background: #FFFFFF; height: 40px'>" +
+browser_auto/settings.js:1059:        "<td style='text-align: center'>" +
+browser_auto/settings.js:1060:        "<img src='../images/login/pin_select.png'>" +
+browser_auto/settings.js:1061:        "</td>" +
+browser_auto/settings.js:1062:        "<td>" + ip + "</td>" +
+browser_auto/settings.js:1063:        "<td>" + down + "Mb/s" + "</td>" +
+browser_auto/settings.js:1064:        "<td>" + up + "Mb/s" + "</td>" +
+browser_auto/settings.js:1065:        "<td style='text-align: center' onclick='deleteRow(this)'>" +
+browser_auto/settings.js:1066:        "<img src='../images/main/icon_delete.png' >" +
+browser_auto/settings.js:1067:        "</td>" +
+browser_auto/settings.js:1068:        "</tr>";
+browser_auto/settings.js:1115:    if (ipaddr4 >= start && ipaddr4 <= end) {
+browser_auto/settings.js:1120:    if (ipaddr4 < 1 || ipaddr4 > 254) {
+browser_auto/settings.js:1125:    if (start < 2 || start > 254 || end < 2 || end > 254) {
+browser_auto/settings.js:1343:    } else if (uploadFile.files[0].size > 1024 * 1024 && uploadFile.files[0].size < (100 * 1024 * 1024)) {
+browser_auto/settings.js:1477:    for (i = 0; i < field.options.length; i++) {
+browser_auto/settings.js:1602:    for (var i = 0; i < arrayTableData.length; i++)
+browser_auto/settings.js:1672:    if(curindex<=0){
+browser_auto/settings.js:1727:    if(curindex<0){
+browser_auto/network.js:125:                                for (var i = 0; i < arrayTableData.length; i++) {
+browser_auto/network.js:229:                                    for (let i = 1; i <= res.currentPage.length; i++) {
+browser_auto/network.js:619:    if (input.length > 32 || input.length < 1) {
+browser_auto/network.js:723:    if (PINNum.length<4 ) {
+browser_auto/network.js:797:    if (ussdCode.length < 3 || ussdCode.length > 16) {
+browser_auto/network.js:842:            for (var i = 0; i < arr.length; i++) {
+browser_auto/network.js:843:                output.innerHTML += arr[i] + "<br>";
+browser_auto/network.js:864:        for (let i = 0; i < selected.length; i++) {
+browser_auto/network.js:1005:        if (pageIndex < totalpageClient) {
+browser_auto/network.js:1054:        for (var i = 0; i < arrayTableData.length; i++) {
+browser_auto/menu.js:25:    _xmlName = htmlPath;
+browser_auto/menu.js:91:    _xmlName = htmlPath;
+browser_auto/menu.js:92:    // localStorage.setItem('xmlName', _xmlName);
+browser_auto/menu.js:122:    _xmlName = htmlName;
+browser_auto/menu.js:123:    // localStorage.setItem('xmlName', _xmlName);
+browser_auto/menu.js:902:            for (let i = 0; i < arrayChannelSelect.length; i++) {
+browser_auto/menu.js:959:            for (let i = 0; i < arrayChannelSelect.length; i++) {
+browser_auto/menu.js:1030:        if (ssid2.length > 32 || ssid2.length < 1) {
+browser_auto/menu.js:1051:            if (password2.length > 32 || password2.length < 8) {
+browser_auto/menu.js:1097:        if (ssid5.length > 32 || ssid5.length < 1) {
+browser_auto/menu.js:1118:            if (password5.length > 32 || password5.length < 8) {
+browser_auto/menu.js:1478:        if (pageIndex < totalpageClient) {
+browser_auto/menu.js:1506:        for (var i = 0; i < arrayTableData.length; i++) {
+browser_auto/menu.js:1594:    _xmlName = localStorage.getItem('xmlName');
+browser_auto/menu.js:1595:    if (_xmlName == null || _xmlName == "") {
+browser_auto/menu.js:1598:        checkMainHtml(_xmlName);
+browser_auto/js_hits.txt:1:browser_auto/ajax_calls.js:23:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:3:browser_auto/ajax_calls.js:34:        data: xmlData,
+browser_auto/js_hits.txt:4:browser_auto/ajax_calls.js:76:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:5:browser_auto/ajax_calls.js:92:        data: xmlData,
+browser_auto/js_hits.txt:6:browser_auto/ajax_calls.js:109:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:8:browser_auto/ajax_calls.js:120:        data: xmlData,
+browser_auto/js_hits.txt:9:browser_auto/ajax_calls.js:150:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:11:browser_auto/ajax_calls.js:159:        data: xmlData,
+browser_auto/js_hits.txt:12:browser_auto/ajax_calls.js:198:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:14:browser_auto/ajax_calls.js:207:        data: xmlData,
+browser_auto/js_hits.txt:15:browser_auto/ajax_calls.js:238:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:17:browser_auto/ajax_calls.js:249:        data: xmlData,
+browser_auto/js_hits.txt:20:browser_auto/ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+browser_auto/js_hits.txt:21:browser_auto/ajax_calls.js:498:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:22:browser_auto/ajax_calls.js:507:        data: xmlData,
+browser_auto/js_hits.txt:23:browser_auto/ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:24:browser_auto/ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+browser_auto/js_hits.txt:26:browser_auto/ajax_calls.js:804:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:27:browser_auto/ajax_calls.js:817:        data: xmlData,
+browser_auto/js_hits.txt:28:browser_auto/ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:29:browser_auto/ajax_calls.js:863:        data: xmlData,
+browser_auto/js_hits.txt:30:browser_auto/ajax_calls.js:887:        //data: xmlData,
+browser_auto/js_hits.txt:31:browser_auto/ajax_calls.js:911:        data: xmlData,
+browser_auto/js_hits.txt:32:browser_auto/ajax_calls.js:940:        //data: xmlData,
+browser_auto/js_hits.txt:33:browser_auto/ajax_calls.js:977:        //data: xmlData,
+browser_auto/js_hits.txt:34:browser_auto/ajax_calls.js:1011:        //data: xmlData,
+browser_auto/js_hits.txt:35:browser_auto/ajax_calls.js:1033:        //data: xmlData,
+browser_auto/js_hits.txt:36:browser_auto/ajax_calls.js:1057:        //data: xmlData,
+browser_auto/js_hits.txt:37:browser_auto/ajax_calls.js:1081:        //data: xmlData,
+browser_auto/js_hits.txt:42:browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/js_hits.txt:44:browser_auto/ajax_calls.js:1208:        data: xmlData,

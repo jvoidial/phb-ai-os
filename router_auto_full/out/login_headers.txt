@@ -1,0 +1,23 @@
+* WARNING: failed to open cookie file "router_auto_full/cookies.txt"
+*   Trying 192.168.0.1:80...
+* Established connection to 192.168.0.1 (192.168.0.1 port 80) from 192.168.0.2 port 50290 
+* using HTTP/1.x
+> GET /adminLogin?loginparam=%7B%22username%22%3A%20%22admin%22%2C%20%22password%22%3A%20%22REALPASSWORD%22%7D HTTP/1.1
+> Host: 192.168.0.1
+> User-Agent: curl/8.20.0
+> Accept: */*
+> X-Requested-With: XMLHttpRequest
+> Referer: http://192.168.0.1/html/main.html
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Server: sthttpd/2.27.0 03oct2014
+< Content-Type: text/plain; charset=UTF-8
+< Date: Mon, 22 Jun 2026 03:13:00 GMT
+< Last-Modified: Mon, 22 Jun 2026 03:13:00 GMT
+< Accept-Ranges: bytes
+< Connection: close
+< Content-Encoding: UTF-8
+< 
+{ [77 bytes data]
+* shutting down connection #0

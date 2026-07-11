@@ -1,0 +1,7 @@
+<wan/>
+<get/>
+<request/>
+<method>get</method>
+<xml><method>get</method></xml>
+<duster><file>wan</file></duster>
+<request><module>duster</module><file>wan</file></request>

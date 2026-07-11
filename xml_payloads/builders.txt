@@ -1,0 +1,92 @@
+browser_auto/ajax_calls.js:397:                //var result = JSON.stringify(data); //json����ת���ַ���
+browser_auto/ajax_calls.js:616:    var param = "{username:" + username1 + ",password:" + passwd + "}";
+browser_auto/ajax_calls.js:618:    var urlparam = "postlogin=" + param;
+browser_auto/ajax_calls.js:1277:    var param = {
+browser_auto/ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:395:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:456:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:536:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:608:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:692:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:761:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:812:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:884:        var modifyparam = {
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1138:    var param =
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1160:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:1209:    var updateParam =
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1231:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1456:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:1545:    var portParam = {
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1568:            console.log("state " + JSON.stringify(obj));
+browser_auto/settings.js:1676:    var deleParam = {
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/settings.js:1696:            console.log("state " + JSON.stringify(obj));
+browser_auto/network.js:384:    var esim_enable_param =
+browser_auto/network.js:388:    console.log("esim_changed json: ", JSON.stringify(esim_enable_param));
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:405:            console.log("esim_changed obj: " + JSON.stringify(obj));
+browser_auto/network.js:471:    var data_usage_param =
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:493:            console.log("state " + JSON.stringify(obj));
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:529:            console.log("state " + JSON.stringify(obj));
+browser_auto/network.js:561:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:653:    var apnParam = {
+browser_auto/network.js:662:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:731:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:802:    var ussdParam = {
+browser_auto/network.js:805:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:822:        //     console.log("state " + JSON.stringify(obj));
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:955:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/network.js:972:            console.log("state " + JSON.stringify(obj));
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+browser_auto/menu.js:1443:            console.log("state " + JSON.stringify(obj));
+browser_auto/js_hits.txt:53:browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/js_hits.txt:54:browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/js_hits.txt:55:browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/js_hits.txt:56:browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/js_hits.txt:57:browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/js_hits.txt:58:browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/js_hits.txt:59:browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/js_hits.txt:60:browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/js_hits.txt:61:browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/js_hits.txt:62:browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/js_hits.txt:63:browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/js_hits.txt:64:browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/js_hits.txt:65:browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/js_hits.txt:68:browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/js_hits.txt:75:browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/js_hits.txt:76:browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/js_hits.txt:77:browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/js_hits.txt:78:browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/js_hits.txt:79:browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/js_hits.txt:80:browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/js_hits.txt:81:browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/js_hits.txt:82:browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/js_hits.txt:83:browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/js_hits.txt:91:browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/js_hits.txt:92:browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/js_hits.txt:93:browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/js_hits.txt:94:browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },

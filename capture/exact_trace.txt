@@ -1,0 +1,37 @@
+*   Trying 192.168.0.1:80...
+* Established connection to 192.168.0.1 (192.168.0.1 port 80) from 192.168.0.2 port 60400 
+* using HTTP/1.x
+* Server auth using Digest with user 'admin'
+=> Send header, 316 bytes (0x13c)
+0000: GET /xml_action.cgi?method=get&module=duster&file=wan1782095664 
+0040: HTTP/1.1
+004a: Host: 192.168.0.1
+005d: Cookie: token=glFbnWYH1offS0Zf0NgbRKCwZnHUSly8
+008d: User-Agent: Mozilla/5.0
+00a6: Accept: */*
+00b3: Accept-Language: en-US,en;q=0.9
+00d4: X-Requested-With: XMLHttpRequest
+00f6: Referer: http://192.168.0.1/html/main.html
+0122: Connection: keep-alive
+013a: 
+* Request completely sent off
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 34 bytes (0x22)
+0000: Server: sthttpd/2.27.0 03oct2014
+<= Recv header, 40 bytes (0x28)
+0000: Content-Type: application/octet-stream
+<= Recv header, 37 bytes (0x25)
+0000: Date: Mon, 22 Jun 2026 02:34:25 GMT
+<= Recv header, 46 bytes (0x2e)
+0000: Last-Modified: Mon, 06 May 2024 09:05:26 GMT
+<= Recv header, 22 bytes (0x16)
+0000: Accept-Ranges: bytes
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 21 bytes (0x15)
+0000: Content-Length: 904
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 0 bytes (0x0)
+* shutting down connection #0

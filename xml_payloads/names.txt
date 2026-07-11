@@ -1,0 +1,422 @@
+browser_auto/ajax_calls.js:51:            if (null == g_InternetConnectionObj && null == g_PrimaryNetworkObj) {
+browser_auto/ajax_calls.js:174:            bIsScanNetwork = false;
+browser_auto/ajax_calls.js:176:                showAlert(jQuery.i18n.prop('lScanNetworkError'));
+browser_auto/ajax_calls.js:179:                showAlert(jQuery.i18n.prop('lScanNetworkTimeOut'));
+browser_auto/ajax_calls.js:341:function GetNetworkScanRetXml() {
+browser_auto/ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+browser_auto/ajax_calls.js:352:            if (bIsScanNetwork) {
+browser_auto/ajax_calls.js:378:    if (xmlName != "device_date") {
+browser_auto/ajax_calls.js:432:function stone_getXMLCfg(xmlName, callback) {
+browser_auto/ajax_calls.js:434:    if (xmlName != "device_date") {
+browser_auto/ajax_calls.js:453:            console.log("stone_getXMLCfg error");
+browser_auto/ajax_calls.js:460:    if (xmlName != "device_date") {
+browser_auto/ajax_calls.js:1441:    //    var dateTimeXML = callProductXML("device_date");
+browser_auto/ajax_calls.js:1443:    //    $(dateTimeXML).find("device_date").each(function(){
+browser_auto/ajax_calls.js:1545:/* Find out timezone offset settings from connected device. If dst is observed we should see
+browser_auto/ajax_calls.js:1568:/* Get the connected device's day light saving settings in string format e.g. M3.5.0 or J81  */
+browser_auto/ajax_calls.js:1635:function setConnectedDeviceTimezoneStr(gmtOffset, dstStart, timezoneStringArray) {
+browser_auto/ajax_calls.js:1692:        //new XDialog("Error","Failed to get timezone settings from connected device").alert();
+browser_auto/ajax_calls.js:2209:function deviceNameValidation(str) {
+browser_auto/ajax_calls.js:2270:function deviceNameValidation_Contain_Chinese(str) {
+browser_auto/ajax_calls.js:2402:var _connectedDeviceInterval = 60000;
+browser_auto/ajax_calls.js:2404:var _networkActivityInterval = 60000;
+browser_auto/ajax_calls.js:2409:var _connectedDeviceIntervalID;
+browser_auto/ajax_calls.js:2411:var _networkActivityIntervalID;
+browser_auto/ajax_calls.js:2560:    clearInterval(_connectedDeviceIntervalID);
+browser_auto/ajax_calls.js:2562:    clearInterval(_networkActivityIntervalID);
+browser_auto/settings.js:13:             //case "setting_menu_internet":
+browser_auto/settings.js:14:             //    document.getElementById("internet_child_menu").style.display = "none";
+browser_auto/settings.js:15:             //    document.getElementById("img_menu_internet").src = "../images/main/more_nav_arrow_down.png";
+browser_auto/settings.js:38:    document.getElementById("internet_child_menu").style.display = "none";
+browser_auto/settings.js:44:    document.getElementById("setting_menu_internet_time").className = "settings_menu_normal";
+browser_auto/settings.js:53:    document.getElementById("text_menu_internet_time").className = "settings_menu_text_normal";
+browser_auto/settings.js:58:    document.getElementById("img_menu_internet").src = "../images/main/more_nav_arrow_down.png";
+browser_auto/settings.js:68:        stone_getXMLCfg("sysinfo", setRouterValue);
+browser_auto/settings.js:78:        document.getElementById("internet_LAN").style.display = "block";
+browser_auto/settings.js:79:        stone_getXMLCfg("lan", setDhcpValue);
+browser_auto/settings.js:80:    } else if (menuName === "setting_menu_internet") {
+browser_auto/settings.js:81:        document.getElementById("internet_child_menu").style.display = "block";
+browser_auto/settings.js:82:        document.getElementById("img_menu_internet").src = "../images/main/more_nav_arrow_up.png";
+browser_auto/settings.js:101:    } else if (menuName === "setting_menu_internet_time") {
+browser_auto/settings.js:103:        document.getElementById("text_menu_internet_time").className = "settings_menu_text_select";
+browser_auto/settings.js:105:        document.getElementById("system_internet_time").style.display = "block";
+browser_auto/settings.js:106:        stone_getXMLCfg("timestatus", systemTimeGet);
+browser_auto/settings.js:122:		stone_getXMLCfg("getPortInfo", getPortInfo);
+browser_auto/settings.js:128:    document.getElementById("internet_menu_LAN").className = "settings_menu2_normal";
+browser_auto/settings.js:129:    document.getElementById("internet_menu_IPV6").className = "settings_menu2_normal";
+browser_auto/settings.js:130:    // document.getElementById("internet_menu_Qos").className = "settings_menu2_normal";
+browser_auto/settings.js:140:    // document.getElementById("system_menu_internet_time").className = "settings_menu2_normal";
+browser_auto/settings.js:145:    document.getElementById("internet_text_LAN").className = "settings_menu2_text_normal";
+browser_auto/settings.js:146:    document.getElementById("internet_text_IPV6").className = "settings_menu2_text_normal";
+browser_auto/settings.js:147:    // document.getElementById("internet_text_Qos").className = "settings_menu2_text_normal";
+browser_auto/settings.js:157:    // document.getElementById("system_text_internet_time").className = "settings_menu2_text_normal";
+browser_auto/settings.js:169:        case "internet_menu_LAN":
+browser_auto/settings.js:170:            document.getElementById("internet_menu_LAN").className = "settings_menu2_select";
+browser_auto/settings.js:171:            document.getElementById("internet_text_LAN").className = "settings_menu2_text_select";
+browser_auto/settings.js:172:            document.getElementById("internet_LAN").style.display = "block";
+browser_auto/settings.js:173:            stone_getXMLCfg("lan", setDhcpValue);
+browser_auto/settings.js:175:        case "internet_menu_IPV6":
+browser_auto/settings.js:176:            document.getElementById("internet_menu_IPV6").className = "settings_menu2_select";
+browser_auto/settings.js:177:            document.getElementById("internet_text_IPV6").className = "settings_menu2_text_select";
+browser_auto/settings.js:178:            document.getElementById("internet_IPV6").style.display = "block";
+browser_auto/settings.js:180:        case "internet_menu_Qos":
+browser_auto/settings.js:181:            document.getElementById("internet_menu_Qos").className = "settings_menu2_select";
+browser_auto/settings.js:182:            document.getElementById("internet_text_Qos").className = "settings_menu2_text_select";
+browser_auto/settings.js:183:            document.getElementById("internet_Qos").style.display = "block";
+browser_auto/settings.js:184:            stone_getXMLCfg("qosLimitGet", setQosValue);
+browser_auto/settings.js:195:        //     stone_getXMLCfg("macFilterGet", macFilterGet);
+browser_auto/settings.js:201:        //     stone_getXMLCfg("getWpsConfig", setWpsValue);
+browser_auto/settings.js:212:            stone_getXMLCfg("macfilterslist", firewallMacFilterGet);
+browser_auto/settings.js:218:            stone_getXMLCfg("ipFilterGet", firewallIpFilterGet);
+browser_auto/settings.js:224:            stone_getXMLCfg("urlFilterGet", firewallUrlFilterGet);
+browser_auto/settings.js:230:            stone_getXMLCfg("antiDdosGet", antiDdosGet);
+browser_auto/settings.js:237:        case "system_menu_internet_time":
+browser_auto/settings.js:238:            document.getElementById("system_menu_internet_time").className = "settings_menu2_select";
+browser_auto/settings.js:239:            document.getElementById("system_text_internet_time").className = "settings_menu2_text_select";
+browser_auto/settings.js:240:            document.getElementById("system_internet_time").style.display = "block";
+browser_auto/settings.js:241:            stone_getXMLCfg("timestatus", systemTimeGet);
+browser_auto/settings.js:242:            systemTimeTimeoutId = setInterval('setTimeout("stone_getXMLCfg(\'timestatus\', systemTimeGet)",0)', 1000 * 60);
+browser_auto/settings.js:248:            stone_getXMLCfg("systemLogGet", systemLogGet);
+browser_auto/settings.js:277:    document.getElementById("internet_LAN").style.display = "none";
+browser_auto/settings.js:278:    document.getElementById("internet_IPV6").style.display = "none";
+browser_auto/settings.js:279:    document.getElementById("internet_Qos").style.display = "none";
+browser_auto/settings.js:289:    document.getElementById("system_internet_time").style.display = "none";
+browser_auto/settings.js:298:    stone_getXMLCfg("checkNewVersion", getUploadValue);
+browser_auto/settings.js:476:    var networkStatus = 1;
+browser_auto/settings.js:492:    if (networkStatus === 1) {
+browser_auto/settings.js:540:                stone_getXMLCfg("timestatus", systemTimeGet);
+browser_auto/settings.js:926:    console.log("getDhcpCfg xml:", xml);
+browser_auto/settings.js:1082:function changeDhcpCfg() {
+browser_auto/settings.js:1145:    var url = LOCAL_HOST_IP + "changeDhcpCfg";
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1177:    stone_getXMLCfg("lan", setDhcpValue);
+browser_auto/settings.js:1248:    var basicDeviceModel = $(xml).find("devicemodel").text();
+browser_auto/settings.js:1249:    var basicDeviceSn = $(xml).find("serialnumber").text();
+browser_auto/settings.js:1269:    setLabelValue("router_deviceModel", basicDeviceModel);
+browser_auto/settings.js:1270:    setLabelValue("router_deviceSn", basicDeviceSn);
+browser_auto/settings.js:1300:        stone_getXMLCfg("reset", rebootOK_callback);
+browser_auto/settings.js:1308:        stone_getXMLCfg("power_off", powerOffOK_callback);
+browser_auto/settings.js:1328:    stone_getXMLCfg("recovery_system", recovery_callback);
+browser_auto/settings.js:1386:        stone_getXMLCfg("otaUpdate", local_update);
+browser_auto/settings.js:1582:    stone_getXMLCfg("getPortInfo", port_callback);
+browser_auto/settings.js:1592:    var tableConnectedDevice = document.getElementById('PortListTable');
+browser_auto/settings.js:1593:    var tBodytableConnectedDevice = tableConnectedDevice.getElementsByTagName('tbody')[0];
+browser_auto/settings.js:1595:    var len=tableConnectedDevice.rows.length;
+browser_auto/settings.js:1598:        tableConnectedDevice.deleteRow(len-1);
+browser_auto/settings.js:1605:        tBodytableConnectedDevice.appendChild(trow);
+browser_auto/settings.js:1709:    stone_getXMLCfg("getPortInfo", port_callback);
+browser_auto/settings.js:1749:    stone_getXMLCfg("getPortInfo", port_callback);
+browser_auto/settings.js:1763:    stone_getXMLCfg("getPortInfo", port_callback);
+browser_auto/network.js:7:function checkNetworkMenu(menuName) {
+browser_auto/network.js:17:            document.getElementById("network-msg-img").src = "../images/main/more_nav_arrow_down.png";
+browser_auto/network.js:21:            document.getElementById("network-msg-img").src = "../images/main/more_nav_arrow_up.png";
+browser_auto/network.js:25:        hideNetworkRight();
+browser_auto/network.js:31:                document.getElementById("network_basic").className = "network_menu_select";
+browser_auto/network.js:32:                document.getElementById("nmBasic").className = "network_menu_text_select";
+browser_auto/network.js:34:                // clearInterval(networkIntervalId);
+browser_auto/network.js:36:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:37:                // networkIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getMobileCfg\', setNetworkValue)",0)',1000*5);
+browser_auto/network.js:38:                // resetNetworkStatusTimeoutId = setTimeout("resetNetworkStatus()",1000*21);
+browser_auto/network.js:39:                stone_getXMLCfg("internetconn", setNetworkValue);
+browser_auto/network.js:42:                // clearInterval(networkIntervalId);
+browser_auto/network.js:44:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:45:                document.getElementById("network_apn").className = "network_menu_select";
+browser_auto/network.js:46:                document.getElementById("nmAPN").className = "network_menu_text_select";
+browser_auto/network.js:48:                stone_getXMLCfg("pin_apn_setting", setApnValue);
+browser_auto/network.js:51:                // clearInterval(networkIntervalId);
+browser_auto/network.js:53:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:54:                document.getElementById("network_pin").className = "network_menu_select";
+browser_auto/network.js:55:                document.getElementById("nmPinManage").className = "network_menu_text_select";
+browser_auto/network.js:57:                //stone_getXMLCfg("getPinLock", setPinValue);
+browser_auto/network.js:60:                // clearInterval(networkIntervalId);
+browser_auto/network.js:62:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:63:                document.getElementById("msg-sm").className = "network_menu_select";
+browser_auto/network.js:64:                document.getElementById("nmSendMsg").className = "network_menu_text_select";
+browser_auto/network.js:69:                // clearInterval(networkIntervalId);
+browser_auto/network.js:71:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:72:                document.getElementById("msg-inbox").className = "network_menu_select";
+browser_auto/network.js:73:                document.getElementById("nmInbox").className = "network_menu_text_select";
+browser_auto/network.js:172:                clearInterval(networkIntervalId);
+browser_auto/network.js:174:                clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:175:                // document.getElementById("msg-outbox").className = "network_menu_select";
+browser_auto/network.js:176:                // document.getElementById("nmOutbox").className = "network_menu_text_select";
+browser_auto/network.js:256:                document.getElementById("network_esim").className = "network_menu_select";
+browser_auto/network.js:257:                document.getElementById("nmESIM").className = "network_menu_text_select";
+browser_auto/network.js:259:                stone_getXMLCfg("esim_status", getESIMStatus);
+browser_auto/network.js:262:                clearInterval(networkIntervalId);
+browser_auto/network.js:264:                clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:265:                document.getElementById("network_ussd").className = "network_menu_select";
+browser_auto/network.js:266:                document.getElementById("nmUSSD").className = "network_menu_text_select";
+browser_auto/network.js:268:                // stone_getXMLCfg("getUssdReply", getUssdReply);
+browser_auto/network.js:269:                // ussdIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getUssdReply\', getUssdReply)",0)',1000*5);
+browser_auto/network.js:273:                //clearInterval(networkIntervalId);
+browser_auto/network.js:275:                //clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:276:                document.getElementById("network_sum").className = "network_menu_select";
+browser_auto/network.js:277:                document.getElementById("nmMobileCounter").className = "network_menu_text_select";
+browser_auto/network.js:279:                stone_getXMLCfg("datausagestatus", dataLimitGet);
+browser_auto/network.js:282:                document.getElementById("network_ping").className = "network_menu_select";
+browser_auto/network.js:283:                document.getElementById("nmPing").className = "network_menu_text_select";
+browser_auto/network.js:288:                // clearInterval(networkIntervalId);
+browser_auto/network.js:290:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/network.js:291:                document.getElementById("network_simid").className = "network_menu_select";
+browser_auto/network.js:292:                document.getElementById("nmSimid").className = "network_menu_text_select";
+browser_auto/network.js:294:                stone_getXMLCfg("dual_esim_get", setSimIdValue);
+browser_auto/network.js:298:	            document.getElementById("wifi_menu_phonebook").className = "network_menu_select";
+browser_auto/network.js:299:	            document.getElementById("wifi_text_phonebook").className = "network_menu_text_select";
+browser_auto/network.js:301:	            stone_getXMLCfg("phonebook_get_query?pageIndex=1", phonebook_callback);
+browser_auto/network.js:311:    document.getElementById("network_basic").className = "network_menu_normal";
+browser_auto/network.js:312:    document.getElementById("network_apn").className = "network_menu_normal";
+browser_auto/network.js:313:    document.getElementById("network_pin").className = "network_menu_normal";
+browser_auto/network.js:314:    document.getElementById("sms").className = "network_menu_normal";
+browser_auto/network.js:315:    document.getElementById("msg-sm").className = "network_menu_normal2";
+browser_auto/network.js:316:    document.getElementById("msg-inbox").className = "network_menu_normal2";
+browser_auto/network.js:317:    // document.getElementById("msg-outbox").className = "network_menu_normal2";
+browser_auto/network.js:318:    document.getElementById("network_ussd").className = "network_menu_normal";
+browser_auto/network.js:319:    document.getElementById("network_esim").className = "network_menu_normal";
+browser_auto/network.js:320:    // document.getElementById("network_sum").className = "network_menu_normal";
+browser_auto/network.js:321:    document.getElementById("network_ping").className = "network_menu_normal";
+browser_auto/network.js:322:    document.getElementById("network_simid").className = "network_menu_normal";
+browser_auto/network.js:323:    document.getElementById("network_sum").className = "network_menu_normal";
+browser_auto/network.js:324:    document.getElementById("wifi_menu_phonebook").className = "network_menu_normal";
+browser_auto/network.js:325:    document.getElementById("nmBasic").className = "network_menu_text_normal";
+browser_auto/network.js:326:    document.getElementById("nmAPN").className = "network_menu_text_normal";
+browser_auto/network.js:327:    document.getElementById("nmPinManage").className = "network_menu_text_normal";
+browser_auto/network.js:328:    document.getElementById("nmSMS").className = "network_menu_text_normal";
+browser_auto/network.js:329:    document.getElementById("nmSendMsg").className = "network_menu_text_normal";
+browser_auto/network.js:330:    document.getElementById("nmInbox").className = "network_menu_text_normal";
+browser_auto/network.js:331:    // document.getElementById("nmOutbox").className = "network_menu_text_normal";
+browser_auto/network.js:332:    document.getElementById("nmESIM").className = "network_menu_text_normal";
+browser_auto/network.js:333:    document.getElementById("nmUSSD").className = "network_menu_text_normal";
+browser_auto/network.js:334:    document.getElementById("nmMobileCounter").className = "network_menu_text_normal";
+browser_auto/network.js:335:    document.getElementById("nmPing").className = "network_menu_text_normal";
+browser_auto/network.js:336:	document.getElementById("nmSimid").className = "network_menu_text_normal";
+browser_auto/network.js:337:    document.getElementById("wifi_text_phonebook").className = "network_menu_text_normal";
+browser_auto/network.js:340:function hideNetworkRight() {
+browser_auto/network.js:412:                stone_getXMLCfg("esim_status", getESIMStatus);
+browser_auto/network.js:415:                stone_getXMLCfg("esim_status", getESIMStatus);
+browser_auto/network.js:428:    let dataLimitEnabled = $(xml).find("allowanceData").text();
+browser_auto/network.js:473:        "allowanceData": dataLimitEnabled,
+browser_auto/network.js:497:                stone_getXMLCfg("datausagestatus", dataLimitGet);
+browser_auto/network.js:498:                // networkIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getMobileCfg\', setNetworkValue)",0)',1000*5);
+browser_auto/network.js:499:                // resetNetworkStatusTimeoutId = setTimeout("resetNetworkStatus()",1000*21);
+browser_auto/network.js:502:                stone_getXMLCfg("datausagestatus", dataLimitGet);
+browser_auto/network.js:533:                stone_getXMLCfg("datausagestatus", dataUsedGet);
+browser_auto/network.js:561:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:662:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:690:    stone_getXMLCfg("pin_apn_setting", setApnValue);
+browser_auto/network.js:731:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:790:    stone_getXMLCfg("getPinLock", setPinValue);
+browser_auto/network.js:805:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:827:        //         stone_getXMLCfg("ussdback", getUssdReply);
+browser_auto/network.js:828:        //         ussdIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getUssdReply\', getUssdReply)",0)', 1000 * 5);
+browser_auto/network.js:889:                    checkNetworkMenu("#inbox");
+browser_auto/network.js:955:    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+browser_auto/network.js:1012:    stone_getXMLCfg("phonebook_get_query?pageIndex=" + pageIndex, phonebook_callback);
+browser_auto/network.js:1019:	stone_getXMLCfg("phonebook_get_query?pageIndex="+totalpageClient, phonebook_callback);
+browser_auto/network.js:1026:	stone_getXMLCfg("phonebook_get_query?pageIndex="+curpageClient, phonebook_callback);
+browser_auto/network.js:1044:    var tableConnectedDevice = document.getElementById('tableConnectedDevice');
+browser_auto/network.js:1045:    var tBodytableConnectedDevice = tableConnectedDevice.getElementsByTagName('tbody')[0];
+browser_auto/network.js:1046:    clearTabaleRows('tableConnectedDevice');
+browser_auto/network.js:1049:        var row1 = tBodytableConnectedDevice.insertRow(0);
+browser_auto/network.js:1056:            tBodytableConnectedDevice.appendChild(trow);
+browser_auto/network.js:1123:	stone_getXMLCfg("phonebook_update_query?updateOne="+data_send, phonebook_update_callback);
+browser_auto/network.js:1136:	stone_getXMLCfg("phonebook_get_query?pageIndex="+curpageClient, phonebook_callback);
+browser_auto/network.js:1143:	stone_getXMLCfg("phonebook_delete_query?deleteIndex="+data_send, phonebook_delete_callback);
+browser_auto/network.js:1173:	stone_getXMLCfg("phonebook_add_query?addOne="+data_send, phonebook_add_callback);
+browser_auto/wifi.js:110:            // stone_getXMLCfg("getTimeOff", setWpsValue);
+browser_auto/wifi.js:117:            // stone_getXMLCfg("getWpsConfig", setWpsValue);
+browser_auto/menu.js:46:        case "internet":
+browser_auto/menu.js:48:            document.getElementById("menu_internet").className = "menu_select";
+browser_auto/menu.js:49:            document.getElementById("text_internet").className = "menu_text_select";
+browser_auto/menu.js:50:            document.getElementById("img_internet").src = "../images/main/nav_internet_select.png";
+browser_auto/menu.js:58:        case "network":
+browser_auto/menu.js:68:            document.getElementById("menu_network").className = "menu_select";
+browser_auto/menu.js:69:            document.getElementById("text_network").className = "menu_text_select";
+browser_auto/menu.js:70:            document.getElementById("img_network").src = "../images/main/nav_mobile_network_select.png";
+browser_auto/menu.js:76:            document.getElementById("img_lan").src = "../images/main/nav_internet_select.png";
+browser_auto/menu.js:98:var networkIntervalId;
+browser_auto/menu.js:99:var resetNetworkStatusTimeoutId;
+browser_auto/menu.js:135:    document.getElementById("text_internet").innerHTML = I18N("j", "mInternet");
+browser_auto/menu.js:137:    document.getElementById("text_network").innerHTML = I18N("j", "mNetwork");
+browser_auto/menu.js:142:    stone_getXMLCfg('battery_level', refreshBattery);
+browser_auto/menu.js:149:            // clearInterval(networkIntervalId);
+browser_auto/menu.js:150:            // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:176:            // homeIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'dashboard\', setDashboardValue)",0)',1000*10);
+browser_auto/menu.js:179:        case "internet":
+browser_auto/menu.js:182:            // clearInterval(networkIntervalId);
+browser_auto/menu.js:183:            // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:194:                    setInternetValue(data);
+browser_auto/menu.js:197:                    console.log("checkHtml internet error");
+browser_auto/menu.js:201:            setInternetText();
+browser_auto/menu.js:206:            // clearInterval(networkIntervalId);
+browser_auto/menu.js:207:            // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:254:            // clearInterval(networkIntervalId);
+browser_auto/menu.js:255:            // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:256:            stone_getXMLCfg("sysinfo", setRouterValue);
+browser_auto/menu.js:259:        case "network":
+browser_auto/menu.js:262:            // clearInterval(networkIntervalId);
+browser_auto/menu.js:263:            // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:264:            // networkIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getMobileCfg\', setNetworkValue)",0)',1000*5);
+browser_auto/menu.js:265:            // resetNetworkStatusTimeoutId = setTimeout("resetNetworkStatus()",1000*21);
+browser_auto/menu.js:266:            stone_getXMLCfg("internetconn", setNetworkValue);
+browser_auto/menu.js:267:            setNetworkText();
+browser_auto/menu.js:270:            stone_getXMLCfg("lan", setDhcpValue);
+browser_auto/menu.js:276:            // clearInterval(networkIntervalId);
+browser_auto/menu.js:277:            // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:278:            // clientIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getClientList\', devices_callback)",0)',1000*5);
+browser_auto/menu.js:287:            stone_getXMLCfg("device_management_all?pageIndex=1&wifi_type=" + wifitype, devices_callback);
+browser_auto/menu.js:296:    document.getElementById("menu_internet").className = "menu_normal";
+browser_auto/menu.js:298:    document.getElementById("menu_network").className = "menu_normal";
+browser_auto/menu.js:304:    document.getElementById("text_internet").className = "menu_text_normal";
+browser_auto/menu.js:306:    document.getElementById("text_network").className = "menu_text_normal";
+browser_auto/menu.js:312:    document.getElementById("img_internet").src = "../images/main/nav_internet_normal.png";
+browser_auto/menu.js:314:    document.getElementById("img_network").src = "../images/main/nav_mobile_network_normal.png";
+browser_auto/menu.js:315:    document.getElementById("img_lan").src = "../images/main/nav_internet_normal.png";
+browser_auto/menu.js:319:    document.getElementById("menu_internet").style.display = DISPLAY_INTERNET_MENU;
+browser_auto/menu.js:320:    if (DISPLAY_INTERNET_MENU == "flex") {
+browser_auto/menu.js:329:    document.getElementById("hInternet").innerHTML = I18N("j", "hInternet");
+browser_auto/menu.js:332:    // document.getElementById("hWanUpTime").innerHTML = I18N("j", "hWanUpTime");
+browser_auto/menu.js:334:    document.getElementById("hWanIpAdds").innerHTML = I18N("j", "hWanIpAdds");
+browser_auto/menu.js:337://翻译internet页面文字
+browser_auto/menu.js:338:function setInternetText() {
+browser_auto/menu.js:345:    document.getElementById("internetSetting").innerHTML = I18N("j", "internetSetting");
+browser_auto/menu.js:346:    document.getElementById("internetIntroduce").innerHTML = I18N("j", "internetIntroduce");
+browser_auto/menu.js:421://翻译network页面文字
+browser_auto/menu.js:422:function setNetworkText() {
+browser_auto/menu.js:424:    document.getElementById("network_basic").style.display = DISPLAY_NETWORK_BASIC;
+browser_auto/menu.js:425:    document.getElementById("network_mode").style.display = DISPLAY_NETWORK_BASIC_MODE;
+browser_auto/menu.js:427:    document.getElementById("network_apn").style.display = DISPLAY_NETWORK_APN;
+browser_auto/menu.js:428:    document.getElementById("network_pin").style.display = DISPLAY_NETWORK_PINLOCK;
+browser_auto/menu.js:429:    document.getElementById("network_ping").style.display = DISPLAY_NETWORK_PING;
+browser_auto/menu.js:430:    document.getElementById("network_simid").style.display = DISPLAY_NETWORK_SIMID;
+browser_auto/menu.js:431:    document.getElementById("network_sum").style.display = DISPLAY_DATATRAFFIC;
+browser_auto/menu.js:432:    document.getElementById("network_ussd").style.display = DISPLAY_NETWORK_USSD;
+browser_auto/menu.js:439:    document.getElementById("sms").style.display = DISPLAY_NETWORK_MESSAGE;
+browser_auto/menu.js:444:    document.getElementById("network_esim").style.display = DISPLAY_NETWORK_ESIM;
+browser_auto/menu.js:446:    document.getElementById("nDataNetwork").innerHTML = I18N("j", "nDataNetwork");
+browser_auto/menu.js:447:    document.getElementById("nNetworkMode").innerHTML = I18N("j", "nNetworkMode");
+browser_auto/menu.js:448:    document.getElementById("nNetworkSimname").innerHTML = I18N("j", "nNetworkSimname");
+browser_auto/menu.js:518:    document.getElementById("ltDeviceStatus").innerHTML = I18N("j", "ltDeviceStatus");
+browser_auto/menu.js:554:    document.getElementById("text_menu_internet").innerHTML = I18N("j", "smNetwork");
+browser_auto/menu.js:555:    document.getElementById("internet_text_LAN").innerHTML = I18N("j", "smDhcp");
+browser_auto/menu.js:556:    document.getElementById("internet_text_IPV6").innerHTML = I18N("j", "smIPV6");
+browser_auto/menu.js:559:    if (DISPLAY_INTERNET_MENU == "flex") {
+browser_auto/menu.js:565:    // document.getElementById("internet_text_Qos").innerHTML = I18N("j", "smQos");
+browser_auto/menu.js:576:    document.getElementById("text_menu_internet_time").innerHTML = I18N("j", "smNetworkTime");
+browser_auto/menu.js:583:    document.getElementById("srDeviceModel").innerHTML = I18N("j", "srDeviceModel");
+browser_auto/menu.js:584:    document.getElementById("srDeviceSn").innerHTML = I18N("j", "srDeviceSn");
+browser_auto/menu.js:676:    document.getElementById("setting_menu_internet_time").style.display = DISPLAY_SETTING_TIME;
+browser_auto/menu.js:758:    var isWan = 0;
+browser_auto/menu.js:761:    var wanIp = $(xml).find("WANIP").text();
+browser_auto/menu.js:762:    var wanUpTime = $(xml).find("networkRunTime").text();
+browser_auto/menu.js:772:    if (mobileProvider === "Internet") {
+browser_auto/menu.js:773:        isWan = 1;
+browser_auto/menu.js:784:    var mobileConnType = $(xml).find("networkType").text();
+browser_auto/menu.js:794:    //if (wanIp === "") {
+browser_auto/menu.js:802:    setLabelValue("wan_ip", wanIp);
+browser_auto/menu.js:803:    // setLabelValue("wan_up_time", wanUpTime);
+browser_auto/menu.js:834:        if (isWan == 1) {
+browser_auto/menu.js:835:            setLabelValue("mobile_provider", "Internet");
+browser_auto/menu.js:867:    console.log("getWifiCfg xml:", xml);
+browser_auto/menu.js:990:function changeWifiCfg() {
+browser_auto/menu.js:1212://获取internet页面数据回调
+browser_auto/menu.js:1213:function setInternetValue(content) {
+browser_auto/menu.js:1215:    console.log("setInternetValue xml:", xml);
+browser_auto/menu.js:1217:    var wanType = parseInt($(xml).find("ethernet").text());
+browser_auto/menu.js:1218:    $("#access_type").val(wanType);
+browser_auto/menu.js:1221://internet页面数据修改上传
+browser_auto/menu.js:1222:function changeWanCfg() {
+browser_auto/menu.js:1223:    var wanType = $("#access_type").val();
+browser_auto/menu.js:1225:    var wanCfg =
+browser_auto/menu.js:1227:        "mode": parseInt(wanType)
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1250:                alert(I18N("j", "iWanToast"));
+browser_auto/menu.js:1306://获取network页面数据回调
+browser_auto/menu.js:1307:var preferedConnectionNetwork;
+browser_auto/menu.js:1308:function setNetworkValue(content) {
+browser_auto/menu.js:1310:    console.log("setNetworkValue xml:", xml);
+browser_auto/menu.js:1314:    var networkStatus = $(xml).find("isDataOpen").text() == "true" ? 1 : 0;
+browser_auto/menu.js:1315:    preferedConnectionNetwork = "";
+browser_auto/menu.js:1317:    let networkStatusString;
+browser_auto/menu.js:1318:    $("#networkNetType").addClass("disable");
+browser_auto/menu.js:1319:    switch (networkStatus) {
+browser_auto/menu.js:1322:                // clearInterval(networkIntervalId);
+browser_auto/menu.js:1323:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:1324:                networkStatusString = I18N("j", "nNetworkStatus0");
+browser_auto/menu.js:1328:                document.getElementById("network_mobileEnable").disabled = false;
+browser_auto/menu.js:1329:                $("#networkNetType").removeClass("disable");
+browser_auto/menu.js:1331:                networkStatusString = I18N("j", "nNetworkStatus2");
+browser_auto/menu.js:1335:                document.getElementById("network_mobileEnable").disabled = true;
+browser_auto/menu.js:1336:                $("#networkNetType").addClass("disable");
+browser_auto/menu.js:1341:                // clearInterval(networkIntervalId);
+browser_auto/menu.js:1342:                // clearTimeout(resetNetworkStatusTimeoutId);
+browser_auto/menu.js:1343:                networkStatusString = I18N("j", "nNetworkStatus1");
+browser_auto/menu.js:1347:                document.getElementById("network_mobileEnable").disabled = false;
+browser_auto/menu.js:1348:                $("#networkNetType").removeClass("disable");
+browser_auto/menu.js:1350:                networkStatusString = I18N("j", "nNetworkStatus2");
+browser_auto/menu.js:1354:                document.getElementById("network_mobileEnable").disabled = true;
+browser_auto/menu.js:1355:                $("#networkNetType").addClass("disable");
+browser_auto/menu.js:1359:            networkStatusString = I18N("j", "nNetworkStatus2");
+browser_auto/menu.js:1363:            document.getElementById("network_mobileEnable").disabled = true;
+browser_auto/menu.js:1364:            $("#networkNetType").addClass("disable");
+browser_auto/menu.js:1368:    setLabelValue("networkStatus", networkStatusString);
+browser_auto/menu.js:1373:        document.getElementById("network_mobileEnable").checked = true;
+browser_auto/menu.js:1376:        document.getElementById("network_mobileEnable").checked = false;
+browser_auto/menu.js:1381:        $("#network_netType").val(netType);
+browser_auto/menu.js:1385:    if (preferedConnectionNetwork === "Ethernet") {
+browser_auto/menu.js:1389:        document.getElementById("network_mobileEnable").disabled = true;
+browser_auto/menu.js:1390:        $("#networkNetType").addClass("disable");
+browser_auto/menu.js:1394:function resetNetworkStatus() {
+browser_auto/menu.js:1395:    // clearInterval(networkIntervalId);
+browser_auto/menu.js:1396:    setLabelValue("networkStatus", I18N("j", ""));
+browser_auto/menu.js:1400:    document.getElementById("network_mobileEnable").disabled = false;
+browser_auto/menu.js:1401:    $("#networkNetType").removeClass("disable");
+browser_auto/menu.js:1402:    if (preferedConnectionNetwork === "Ethernet") {
+browser_auto/menu.js:1406:        document.getElementById("network_mobileEnable").disabled = true;
+browser_auto/menu.js:1407:        $("#networkNetType").addClass("disable");
+browser_auto/menu.js:1411://network 基本设置数据修改上传
+browser_auto/menu.js:1412:function changeMobileCfg() {
+browser_auto/menu.js:1414:    if ($('#network_mobileEnable').is(':checked')) {
+browser_auto/menu.js:1419:    var netType = parseInt($("#network_netType").val());
+browser_auto/menu.js:1421:    var changeNetwork =
+browser_auto/menu.js:1427:    var url = LOCAL_HOST_IP + "changeNetwork";
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+browser_auto/menu.js:1447:                stone_getXMLCfg("internetconn", setNetworkValue);
+browser_auto/menu.js:1448:                // networkIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getMobileCfg\', setNetworkValue)",0)', 1000 * 5);
+browser_auto/menu.js:1449:                // resetNetworkStatusTimeoutId = setTimeout("resetNetworkStatus()", 1000 * 21);
+browser_auto/menu.js:1485:    stone_getXMLCfg("device_management_all?pageIndex=" + pageIndex + "&wifi_type=" + wifitype, devices_callback);
+browser_auto/menu.js:1489:function devices_callback(data) {
+browser_auto/menu.js:1491:    console.log("devices_callback xml:", xml);
+browser_auto/menu.js:1496:    var tableConnectedDevice = document.getElementById('tableConnectedDevice');
+browser_auto/menu.js:1497:    var tBodytableConnectedDevice = tableConnectedDevice.getElementsByTagName('tbody')[0];
+browser_auto/menu.js:1498:    clearTabaleRows('tableConnectedDevice');
+browser_auto/menu.js:1501:        var row1 = tBodytableConnectedDevice.insertRow(0);
+browser_auto/menu.js:1508:            tBodytableConnectedDevice.appendChild(trow);
+browser_auto/menu.js:1601:    // needLoginIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'needLogin\', getNeedLogin)",0)',1000*10);
+browser_auto/menu.js:1603:    _batteryIntervalID = setInterval('setTimeout("stone_getXMLCfg(\'battery_level\', refreshBattery)",0)', 1000 * 10);
+browser_auto/menu.js:1632:        document.getElementById("mNetworkIcon").src = "../images/main/nav_top_network_information2.png";
+browser_auto/menu.js:1634:        document.getElementById("mNetworkIcon").src = "../images/main/nav_top_network_information.png";
+browser_auto/menu.js:1657:        url: LOCAL_HOST_IP + 'jsonp_internet_info',
+browser_auto/menu.js:1662:            document.getElementById("detail_network").innerHTML = $(data).find("networkType").text();
+browser_auto/menu.js:1678:        document.getElementById("mInternetDetail").style.display = "flex";
+browser_auto/menu.js:1683:    document.getElementById("mInternetDetail").style.display = "none";
+browser_auto/js_hits.txt:19:browser_auto/ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+browser_auto/js_hits.txt:62:browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/js_hits.txt:69:browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/js_hits.txt:70:browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/js_hits.txt:71:browser_auto/network.js:139:                            , data: smsList
+browser_auto/js_hits.txt:72:browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/js_hits.txt:73:browser_auto/network.js:215:                            , method: "post"
+browser_auto/js_hits.txt:74:browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/js_hits.txt:75:browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/js_hits.txt:76:browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/js_hits.txt:77:browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/js_hits.txt:78:browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/js_hits.txt:79:browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/js_hits.txt:80:browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/js_hits.txt:81:browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/js_hits.txt:82:browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/js_hits.txt:83:browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/js_hits.txt:93:browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/js_hits.txt:94:browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+browser_auto/files.txt:4:file=wan

@@ -1,0 +1,79 @@
+cpe_full_20260622_044250/js_ajax_calls.js:23:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:76:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:109:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:150:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:198:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:238:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:280:    // url = host + 'xml_action.cgi?Action=logout';
+cpe_full_20260622_044250/js_ajax_calls.js:318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+cpe_full_20260622_044250/js_ajax_calls.js:347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+cpe_full_20260622_044250/js_ajax_calls.js:472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:498:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_ajax_calls.js:723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:781:    url = host + 'xml_action.cgi?method=get&file=' + file + "&command=" + command;
+cpe_full_20260622_044250/js_ajax_calls.js:789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:804:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+cpe_full_20260622_044250/js_ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+cpe_full_20260622_044250/js_ajax_calls.js:856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+cpe_full_20260622_044250/js_ajax_calls.js:881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+cpe_full_20260622_044250/js_ajax_calls.js:933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+cpe_full_20260622_044250/js_ajax_calls.js:1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+cpe_full_20260622_044250/js_ajax_calls.js:1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+cpe_full_20260622_044250/js_ajax_calls.js:1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+cpe_full_20260622_044250/js_ajax_calls.js:1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+cpe_full_20260622_044250/js_ajax_calls.js:1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+cpe_full_20260622_044250/js_ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+cpe_full_20260622_044250/js_ajax_calls.js:1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+cpe_full_20260622_044250/js_ajax_calls.js:1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_ajax_calls.js:1366:function getAuthHeader(requestType, file) {
+cpe_full_20260622_044250/js_ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+cpe_full_20260622_044250/js_ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+cpe_full_20260622_044250/js_ajax_calls.js:1398:function getAuthHeaderEx(requestType, file) {
+cpe_full_20260622_044250/js_ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+cpe_full_20260622_044250/js_ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+cpe_full_20260622_044250/js_ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+cpe_full_20260622_044250/js_ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+cpe_full_20260622_044250/js_ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+cpe_full_20260622_044250/js_settings.js:298:    stone_getXMLCfg("checkNewVersion", getUploadValue);
+cpe_full_20260622_044250/js_settings.js:388:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:529:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:601:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:685:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:754:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:805:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:897:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:1021:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:1153:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:1182:var sha256sum = "";
+cpe_full_20260622_044250/js_settings.js:1183:var downloadAddr = "";
+cpe_full_20260622_044250/js_settings.js:1191:        document.getElementById("button_onLineUpdate").style.display = "none";
+cpe_full_20260622_044250/js_settings.js:1196:        document.getElementById("button_onLineUpdate").style.display = "none";
+cpe_full_20260622_044250/js_settings.js:1201:        document.getElementById("button_onLineUpdate").style.display = "block";
+cpe_full_20260622_044250/js_settings.js:1207:function onLineUpdate() {
+cpe_full_20260622_044250/js_settings.js:1212:        "downloadAddr": downloadAddr,
+cpe_full_20260622_044250/js_settings.js:1213:        "sha256sum": sha256sum
+cpe_full_20260622_044250/js_settings.js:1216:    var url = LOCAL_HOST_IP + "onlineUpdate";
+cpe_full_20260622_044250/js_settings.js:1224:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:1449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:1560:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+cpe_full_20260622_044250/js_settings.js:1688:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));

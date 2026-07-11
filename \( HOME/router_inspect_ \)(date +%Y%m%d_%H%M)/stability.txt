@@ -1,0 +1,12 @@
+--- 8.8.8.8 ping statistics ---
+15 packets transmitted, 15 received, 0% packet loss, time 14021ms
+rtt min/avg/max/mdev = 28.087/95.230/392.652/89.569 ms
+--- 8.8.8.8 ping statistics ---
+15 packets transmitted, 8 received, 46% packet loss, time 14142ms
+rtt min/avg/max/mdev = 21.929/33.666/39.830/5.476 ms
+--- 8.8.8.8 ping statistics ---
+15 packets transmitted, 15 received, 0% packet loss, time 14026ms
+rtt min/avg/max/mdev = 25.088/52.184/187.156/41.708 ms
+--- 8.8.8.8 ping statistics ---
+15 packets transmitted, 15 received, 0% packet loss, time 14028ms
+rtt min/avg/max/mdev = 24.078/46.086/106.744/26.023 ms

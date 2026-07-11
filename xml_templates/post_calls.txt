@@ -1,0 +1,2 @@
+browser_auto/ajax_calls.js:8:function postXML(xmlName, xmlData, timeOutInterval, bHideWaitBox) {
+browser_auto/ajax_calls.js:97:function webdav_postXML(xmlName, xmlData, timeOutInterval) {

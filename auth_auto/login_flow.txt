@@ -1,0 +1,371 @@
+./gcs/scripts/run_holyenginec_hybrid.sh:7:~/bin/ngrok http 8080 --authtoken 3C1ehatBGsnSLy9szm5vV3MAPHZ_3L85jNynuwgo39UVUFpgf &
+./gcs/holyenginec_forever_patch.cat:130:+~/bin/ngrok http 8080 --authtoken 3C1ehatBGsnSLy9szm5vV3MAPHZ_3L85jNynuwgo39UVUFpgf \
+./scripts/run_holyenginec_hybrid.sh:7:~/bin/ngrok http 8080 --authtoken 3C1ehatBGsnSLy9szm5vV3MAPHZ_3L85jNynuwgo39UVUFpgf &
+./jailbreak_dashboard.py:27:        "mtk_default": "MTK_Unlock_Token"
+./.git/hooks/fsmonitor-watchman.sample:11:# The hook is passed a version (currently 2) and last update token
+./.git/hooks/fsmonitor-watchman.sample:12:# formatted as a string and outputs to stdout a new update token and
+./.git/hooks/fsmonitor-watchman.sample:13:# all files that have been modified since the update token. Paths must
+./.git/hooks/fsmonitor-watchman.sample:19:my ($version, $last_update_token) = @ARGV;
+./.git/hooks/fsmonitor-watchman.sample:22:# print STDERR "$0 $version $last_update_token\n";
+./.git/hooks/fsmonitor-watchman.sample:81:	# changed since $last_update_token but not from the .git folder.
+./.git/hooks/fsmonitor-watchman.sample:88:	if (substr($last_update_token, 0, 1) eq "c") {
+./.git/hooks/fsmonitor-watchman.sample:89:		$last_update_token = "\"$last_update_token\"";
+./.git/hooks/fsmonitor-watchman.sample:90:		$last_update_line = qq[\n"since": $last_update_token,];
+./.github/workflows/main_phb-api.yml:54:      id-token: write #This is required for requesting the JWT
+./embedding_memory.py:15:    # converts text → weighted token map
+./legacy_api/phb_api.py:29:    token = auth_header.split(" ", 1)[1].strip()
+./legacy_api/phb_api.py:30:    if token not in VALID_KEYS:
+./legacy_api/phb_api.py.bak:31:    token = auth_header.split(" ", 1)[1].strip()
+./legacy_api/phb_api.py.bak:32:    if token not in VALID_KEYS:
+./phb_engine.py:11:                "tokens": text.split(),
+./phb_engine.py:24:                "tokens": text.split(),
+./phb_engine.py:36:            "tokens": text.split(),
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:11:# The hook is passed a version (currently 2) and last update token
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:12:# formatted as a string and outputs to stdout a new update token and
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:13:# all files that have been modified since the update token. Paths must
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:19:my ($version, $last_update_token) = @ARGV;
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:22:# print STDERR "$0 $version $last_update_token\n";
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:81:	# changed since $last_update_token but not from the .git folder.
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:88:	if (substr($last_update_token, 0, 1) eq "c") {
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:89:		$last_update_token = "\"$last_update_token\"";
+./mtkclient/.git/hooks/fsmonitor-watchman.sample:90:		$last_update_line = qq[\n"since": $last_update_token,];
+./mtkclient/.github/workflows/stale.yml:22:        repo-token: ${{ secrets.GITHUB_TOKEN }}
+./mtkclient/README-INSTALL.md:12:Use here github username for user and github token for password
+./mtkclient/mtkclient/Library/error.py:473:    0x4003: "SEC_DL_TOKEN_NOT_FOUND_IN_IMG",
+./holyenginec_forever_patch.cat:130:+~/bin/ngrok http 8080 --authtoken 3C1ehatBGsnSLy9szm5vV3MAPHZ_3L85jNynuwgo39UVUFpgf \
+./router_check.sh:9:RESP=$(curl -sG "$ROUTER/adminLogin" \
+./router_check.sh:10:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}")
+./router_check.sh:14:TOKEN=$(echo "$RESP" | sed 's/.*<token>\(.*\)<\/token>.*/\1/')
+./router_check.sh:16:if [ -z "$TOKEN" ]; then
+./router_check.sh:17:    echo "[-] No token found"
+./router_check.sh:21:echo "[+] Token acquired"
+./router_check.sh:25:-b "token=$TOKEN" \
+./router_check.sh:31:-b "token=$TOKEN" \
+./auto_dump.sh:7:echo "[1] Getting token..."
+./auto_dump.sh:9:TOKEN=$(curl -s \
+./auto_dump.sh:10:"http://$ROUTER/adminLogin" \
+./auto_dump.sh:12:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./auto_dump.sh:13:| sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p')
+./auto_dump.sh:15:echo "TOKEN=$TOKEN"
+./auto_dump.sh:17:if [ -z "$TOKEN" ]; then
+./auto_dump.sh:18:    echo "No token received"
+./auto_dump.sh:54:-b "token=$TOKEN" \
+./auto_dump2.sh:7:echo "[1] Login token..."
+./auto_dump2.sh:10:-G "http://$IP/adminLogin" \
+./auto_dump2.sh:11:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}")
+./auto_dump2.sh:13:TOKEN=$(echo "$LOGIN" | sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p')
+./auto_dump2.sh:15:echo "TOKEN=$TOKEN"
+./auto_dump2.sh:20:-b "token=$TOKEN" \
+./auto_dump2.sh:44:-b "token=$TOKEN" \
+./auto_dump3.sh:10:-G "http://$IP/adminLogin" \
+./auto_dump3.sh:11:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./auto_dump3.sh:14:TOKEN=$(grep -o "<token>[^<]*" login.txt | cut -d">" -f2)
+./auto_dump3.sh:16:echo "TOKEN=$TOKEN"
+./auto_dump3.sh:23:-b "token=$TOKEN" \
+./login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./grab_wan.sh:3:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./grab_wan.sh:7:printf 'GET /xml_action.cgi?method=get&module=duster&file=wan HTTP/1.0\r\nHost: 192.168.0.1\r\nAuthorization: %s\r\nCookie: token=%s\r\nAccept: text/xml\r\nUser-Agent: Mozilla/5.0\r\nConnection: keep-alive\r\n\r\n' "$AUTH" "$TOKEN" \
+./dump/ajax_calls.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./dump/ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+./dump/ajax_calls.js:1300:            var loginkey = $(data).find("loginkey").text()
+./dump/ajax_calls.js:1301:            var token = $(data).find("token").text();
+./dump/ajax_calls.js:1302:            console.log("loginkey = ", loginkey);
+./dump/ajax_calls.js:1304:            console.log("login_token = ", token);
+./dump/ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./dump/ajax_calls.js:1306:                setCookie("token", token, 365);
+./dump/ajax_calls.js:1332:function setCookie(c_name, value, expiredays) {
+./dump/ajax_calls.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./ajax.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./ajax.js:1288:            loginparam: JSON.stringify(param)
+./ajax.js:1300:            var loginkey = $(data).find("loginkey").text()
+./ajax.js:1301:            var token = $(data).find("token").text();
+./ajax.js:1302:            console.log("loginkey = ", loginkey);
+./ajax.js:1304:            console.log("login_token = ", token);
+./ajax.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./ajax.js:1306:                setCookie("token", token, 365);
+./ajax.js:1332:function setCookie(c_name, value, expiredays) {
+./ajax.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./browser_flow.sh:29:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./browser_flow.sh:30:"http://$IP/adminLogin" \
+./browser_flow.sh:39:echo "[4] Extract token"
+./browser_flow.sh:40:grep -o "loginkey[^<]*\|login_token[^<]*\|nonce[^<]*" flow/login.xml
+./flow/ajax.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./flow/ajax.js:1288:            loginparam: JSON.stringify(param)
+./flow/ajax.js:1300:            var loginkey = $(data).find("loginkey").text()
+./flow/ajax.js:1301:            var token = $(data).find("token").text();
+./flow/ajax.js:1302:            console.log("loginkey = ", loginkey);
+./flow/ajax.js:1304:            console.log("login_token = ", token);
+./flow/ajax.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./flow/ajax.js:1306:                setCookie("token", token, 365);
+./flow/ajax.js:1332:function setCookie(c_name, value, expiredays) {
+./flow/ajax.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./flow/login.xml:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./final/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./final/raw_trace.txt:13:014d: Cookie: token=glFbnWYH1offS0Zf0NgbRKCwZnHUSly8
+./raw_wan_capture.sh:4:TOKEN=$(sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p' final/login.txt)
+./raw_wan_capture.sh:14:-H "Cookie: token=$TOKEN" \
+./final2/trace.txt:13:014d: Cookie: token=glFbnWYH1offS0Zf0NgbRKCwZnHUSly8
+./auto_fix_dump/ajax.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./auto_fix_dump/ajax.js:1288:            loginparam: JSON.stringify(param)
+./auto_fix_dump/ajax.js:1300:            var loginkey = $(data).find("loginkey").text()
+./auto_fix_dump/ajax.js:1301:            var token = $(data).find("token").text();
+./auto_fix_dump/ajax.js:1302:            console.log("loginkey = ", loginkey);
+./auto_fix_dump/ajax.js:1304:            console.log("login_token = ", token);
+./auto_fix_dump/ajax.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./auto_fix_dump/ajax.js:1306:                setCookie("token", token, 365);
+./auto_fix_dump/ajax.js:1332:function setCookie(c_name, value, expiredays) {
+./auto_fix_dump/ajax.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./auto_fix_dump/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./auto_fix_dump/routes.txt:18:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./browser_chain/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./jsflow/ajax_calls.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./jsflow/ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+./jsflow/ajax_calls.js:1300:            var loginkey = $(data).find("loginkey").text()
+./jsflow/ajax_calls.js:1301:            var token = $(data).find("token").text();
+./jsflow/ajax_calls.js:1302:            console.log("loginkey = ", loginkey);
+./jsflow/ajax_calls.js:1304:            console.log("login_token = ", token);
+./jsflow/ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./jsflow/ajax_calls.js:1306:                setCookie("token", token, 365);
+./jsflow/ajax_calls.js:1332:function setCookie(c_name, value, expiredays) {
+./jsflow/ajax_calls.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./jsflow/jquery.js:3930:							// If a +=/-= token was provided, we're doing a relative animation
+./jsflow/layui.js:2:d=p&&m.childNodes[p];d=++p&&d&&d[g]||(x=p=0)||h.pop();)if(1===d.nodeType&&++x&&d===t){c[e]=[W,p,x];break}}else if(v&&(d=t,f=d[P]||(d[P]={}),c=f[d.uniqueID]||(f[d.uniqueID]={}),l=c[e]||[],p=l[0]===W&&l[1],x=p),x===!1)for(;(d=++p&&d&&d[g]||(x=p=0)||h.pop())&&((s?d.nodeName.toLowerCase()!==y:1!==d.nodeType)||!++x||(v&&(f=d[P]||(d[P]={}),c=f[d.uniqueID]||(f[d.uniqueID]={}),c[e]=[W,x]),d!==t)););return x-=i,x===r||x%r===0&&x/r>=0}}},PSEUDO:function(e,n){var i,o=T.pseudos[e]||T.setFilters[e.toLowerCase()]||t.error("unsupported pseudo: "+e);return o[P]?o(n):o.length>1?(i=[e,e,"",n],T.setFilters.hasOwnProperty(e.toLowerCase())?r(function(e,t){for(var r,i=o(e,n),a=i.length;a--;)r=ee(e,i[a]),e[r]=!(t[r]=i[a])}):function(e){return o(e,0,i)}):o}},pseudos:{not:r(function(e){var t=[],n=[],i=k(e.replace(se,"$1"));return i[P]?r(function(e,t,n,r){for(var o,a=i(e,null,r,[]),s=e.length;s--;)(o=a[s])&&(e[s]=!(t[s]=o))}):function(e,r,o){return t[0]=e,i(t,null,o,n),t[0]=null,!n.pop()}}),has:r(function(e){return function(n){return t(e,n).length>0}}),contains:r(function(e){return e=e.replace(be,we),function(t){return(t.textContent||t.innerText||C(t)).indexOf(e)>-1}}),lang:r(function(e){return de.test(e||"")||t.error("unsupported lang: "+e),e=e.replace(be,we).toLowerCase(),function(t){var n;do if(n=_?t.lang:t.getAttribute("xml:lang")||t.getAttribute("lang"))return n=n.toLowerCase(),n===e||0===n.indexOf(e+"-");while((t=t.parentNode)&&1===t.nodeType);return!1}}),target:function(t){var n=e.location&&e.location.hash;return n&&n.slice(1)===t.id},root:function(e){return e===q},focus:function(e){return e===H.activeElement&&(!H.hasFocus||H.hasFocus())&&!!(e.type||e.href||~e.tabIndex)},enabled:function(e){return e.disabled===!1},disabled:function(e){return e.disabled===!0},checked:function(e){var t=e.nodeName.toLowerCase();return"input"===t&&!!e.checked||"option"===t&&!!e.selected},selected:function(e){return e.parentNode&&e.parentNode.selectedIndex,e.selected===!0},empty:function(e){for(e=e.firstChild;e;e=e.nextSibling)if(e.nodeType<6)return!1;return!0},parent:function(e){return!T.pseudos.empty(e)},header:function(e){return ge.test(e.nodeName)},input:function(e){return he.test(e.nodeName)},button:function(e){var t=e.nodeName.toLowerCase();return"input"===t&&"button"===e.type||"button"===t},text:function(e){var t;return"input"===e.nodeName.toLowerCase()&&"text"===e.type&&(null==(t=e.getAttribute("type"))||"text"===t.toLowerCase())},first:l(function(){return[0]}),last:l(function(e,t){return[t-1]}),eq:l(function(e,t,n){return[n<0?n+t:n]}),even:l(function(e,t){for(var n=0;n<t;n+=2)e.push(n);return e}),odd:l(function(e,t){for(var n=1;n<t;n+=2)e.push(n);return e}),lt:l(function(e,t,n){for(var r=n<0?n+t:n;--r>=0;)e.push(r);return e}),gt:l(function(e,t,n){for(var r=n<0?n+t:n;++r<t;)e.push(r);return e})}},T.pseudos.nth=T.pseudos.eq;for(b in{radio:!0,checkbox:!0,file:!0,password:!0,image:!0})T.pseudos[b]=s(b);for(b in{submit:!0,reset:!0})T.pseudos[b]=u(b);return f.prototype=T.filters=T.pseudos,T.setFilters=new f,N=t.tokenize=function(e,n){var r,i,o,a,s,u,l,c=z[e+" "];if(c)return n?0:c.slice(0);for(s=e,u=[],l=T.preFilter;s;){r&&!(i=ue.exec(s))||(i&&(s=s.slice(i[0].length)||s),u.push(o=[])),r=!1,(i=le.exec(s))&&(r=i.shift(),o.push({value:r,type:i[0].replace(se," ")}),s=s.slice(r.length));for(a in T.filter)!(i=pe[a].exec(s))||l[a]&&!(i=l[a](i))||(r=i.shift(),o.push({value:r,type:a,matches:i}),s=s.slice(r.length));if(!r)break}return n?s.length:s?t.error(e):z(e,u).slice(0)},k=t.compile=function(e,t){var n,r=[],i=[],o=X[e+" "];if(!o){for(t||(t=N(e)),n=t.length;n--;)o=v(t[n]),o[P]?r.push(o):i.push(o);o=X(e,x(i,r)),o.selector=e}return o},S=t.select=function(e,t,n,r){var i,o,a,s,u,l="function"==typeof e&&e,f=!r&&N(e=l.selector||e);if(n=n||[],1===f.length){if(o=f[0]=f[0].slice(0),o.length>2&&"ID"===(a=o[0]).type&&w.getById&&9===t.nodeType&&_&&T.relative[o[1].type]){if(t=(T.find.ID(a.matches[0].replace(be,we),t)||[])[0],!t)return n;l&&(t=t.parentNode),e=e.slice(o.shift().value.length)}for(i=pe.needsContext.test(e)?0:o.length;i--&&(a=o[i],!T.relative[s=a.type]);)if((u=T.find[s])&&(r=u(a.matches[0].replace(be,we),ve.test(o[0].type)&&c(t.parentNode)||t))){if(o.splice(i,1),e=r.length&&d(o),!e)return Q.apply(n,r),n;break}}return(l||k(e,f))(r,t,!_,n,!t||ve.test(e)&&c(t.parentNode)||t),n},w.sortStable=P.split("").sort(U).join("")===P,w.detectDuplicates=!!j,L(),w.sortDetached=i(function(e){return 1&e.compareDocumentPosition(H.createElement("div"))}),i(function(e){return e.innerHTML="<a href='#'></a>","#"===e.firstChild.getAttribute("href")})||o("type|href|height|width",function(e,t,n){if(!n)return e.getAttribute(t,"type"===t.toLowerCase()?1:2)}),w.attributes&&i(function(e){return e.innerHTML="<input/>",e.firstChild.setAttribute("value",""),""===e.firstChild.getAttribute("value")})||o("value",function(e,t,n){if(!n&&"input"===e.nodeName.toLowerCase())return e.defaultValue}),i(function(e){return null==e.getAttribute("disabled")})||o(te,function(e,t,n){var r;if(!n)return e[t]===!0?t.toLowerCase():(r=e.getAttributeNode(t))&&r.specified?r.value:null}),t}(e);pe.find=ve,pe.expr=ve.selectors,pe.expr[":"]=pe.expr.pseudos,pe.uniqueSort=pe.unique=ve.uniqueSort,pe.text=ve.getText,pe.isXMLDoc=ve.isXML,pe.contains=ve.contains;var xe=function(e,t,n){for(var r=[],i=void 0!==n;(e=e[t])&&9!==e.nodeType;)if(1===e.nodeType){if(i&&pe(e).is(n))break;r.push(e)}return r},be=function(e,t){for(var n=[];e;e=e.nextSibling)1===e.nodeType&&e!==t&&n.push(e);return n},we=pe.expr.match.needsContext,Te=/^<([\w-]+)\s*\/?>(?:<\/\1>|)$/,Ce=/^.[^:#\[\.,]*$/;pe.filter=function(e,t,n){var r=t[0];return n&&(e=":not("+e+")"),1===t.length&&1===r.nodeType?pe.find.matchesSelector(r,e)?[r]:[]:pe.find.matches(e,pe.grep(t,function(e){return 1===e.nodeType}))},pe.fn.extend({find:function(e){var t,n=[],r=this,i=r.length;if("string"!=typeof e)return this.pushStack(pe(e).filter(function(){for(t=0;t<i;t++)if(pe.contains(r[t],this))return!0}));for(t=0;t<i;t++)pe.find(e,r[t],n);return n=this.pushStack(i>1?pe.unique(n):n),n.selector=this.selector?this.selector+" "+e:e,n},filter:function(e){return this.pushStack(r(this,e||[],!1))},not:function(e){return this.pushStack(r(this,e||[],!0))},is:function(e){return!!r(this,"string"==typeof e&&we.test(e)?pe(e):e||[],!1).length}});var Ee,Ne=/^(?:\s*(<[\w\W]+>)[^>]*|#([\w-]*))$/,ke=pe.fn.init=function(e,t,n){var r,i;if(!e)return this;if(n=n||Ee,"string"==typeof e){if(r="<"===e.charAt(0)&&">"===e.charAt(e.length-1)&&e.length>=3?[null,e,null]:Ne.exec(e),!r||!r[1]&&t)return!t||t.jquery?(t||n).find(e):this.constructor(t).find(e);if(r[1]){if(t=t instanceof pe?t[0]:t,pe.merge(this,pe.parseHTML(r[1],t&&t.nodeType?t.ownerDocument||t:re,!0)),Te.test(r[1])&&pe.isPlainObject(t))for(r in t)pe.isFunction(this[r])?this[r](t[r]):this.attr(r,t[r]);return this}if(i=re.getElementById(r[2]),i&&i.parentNode){if(i.id!==r[2])return Ee.find(e);this.length=1,this[0]=i}return this.context=re,this.selector=e,this}return e.nodeType?(this.context=this[0]=e,this.length=1,this):pe.isFunction(e)?"undefined"!=typeof n.ready?n.ready(e):e(pe):(void 0!==e.selector&&(this.selector=e.selector,this.context=e.context),pe.makeArray(e,this))};ke.prototype=pe.fn,Ee=pe(re);var Se=/^(?:parents|prev(?:Until|All))/,Ae={children:!0,contents:!0,next:!0,prev:!0};pe.fn.extend({has:function(e){var t,n=pe(e,this),r=n.length;return this.filter(function(){for(t=0;t<r;t++)if(pe.contains(this,n[t]))return!0})},closest:function(e,t){for(var n,r=0,i=this.length,o=[],a=we.test(e)||"string"!=typeof e?pe(e,t||this.context):0;r<i;r++)for(n=this[r];n&&n!==t;n=n.parentNode)if(n.nodeType<11&&(a?a.index(n)>-1:1===n.nodeType&&pe.find.matchesSelector(n,e))){o.push(n);break}return this.pushStack(o.length>1?pe.uniqueSort(o):o)},index:function(e){return e?"string"==typeof e?pe.inArray(this[0],pe(e)):pe.inArray(e.jquery?e[0]:e,this):this[0]&&this[0].parentNode?this.first().prevAll().length:-1},add:function(e,t){return this.pushStack(pe.uniqueSort(pe.merge(this.get(),pe(e,t))))},addBack:function(e){return this.add(null==e?this.prevObject:this.prevObject.filter(e))}}),pe.each({parent:function(e){var t=e.parentNode;return t&&11!==t.nodeType?t:null},parents:function(e){return xe(e,"parentNode")},parentsUntil:function(e,t,n){return xe(e,"parentNode",n)},next:function(e){return i(e,"nextSibling")},prev:function(e){return i(e,"previousSibling")},nextAll:function(e){return xe(e,"nextSibling")},prevAll:function(e){return xe(e,"previousSibling")},nextUntil:function(e,t,n){return xe(e,"nextSibling",n)},prevUntil:function(e,t,n){return xe(e,"previousSibling",n)},siblings:function(e){return be((e.parentNode||{}).firstChild,e)},children:function(e){return be(e.firstChild)},contents:function(e){return pe.nodeName(e,"iframe")?e.contentDocument||e.contentWindow.document:pe.merge([],e.childNodes)}},function(e,t){pe.fn[e]=function(n,r){var i=pe.map(this,t,n);return"Until"!==e.slice(-5)&&(r=n),r&&"string"==typeof r&&(i=pe.filter(r,i)),this.length>1&&(Ae[e]||(i=pe.uniqueSort(i)),Se.test(e)&&(i=i.reverse())),this.pushStack(i)}});var De=/\S+/g;pe.Callbacks=function(e){e="string"==typeof e?o(e):pe.extend({},e);var t,n,r,i,a=[],s=[],u=-1,l=function(){for(i=e.once,r=t=!0;s.length;u=-1)for(n=s.shift();++u<a.length;)a[u].apply(n[0],n[1])===!1&&e.stopOnFalse&&(u=a.length,n=!1);e.memory||(n=!1),t=!1,i&&(a=n?[]:"")},c={add:function(){return a&&(n&&!t&&(u=a.length-1,s.push(n)),function r(t){pe.each(t,function(t,n){pe.isFunction(n)?e.unique&&c.has(n)||a.push(n):n&&n.length&&"string"!==pe.type(n)&&r(n)})}(arguments),n&&!t&&l()),this},remove:function(){return pe.each(arguments,function(e,t){for(var n;(n=pe.inArray(t,a,n))>-1;)a.splice(n,1),n<=u&&u--}),this},has:function(e){return e?pe.inArray(e,a)>-1:a.length>0},empty:function(){return a&&(a=[]),this},disable:function(){return i=s=[],a=n="",this},disabled:function(){return!a},lock:function(){return i=!0,n||c.disable(),this},locked:function(){return!!i},fireWith:function(e,n){return i||(n=n||[],n=[e,n.slice?n.slice():n],s.push(n),t||l()),this},fire:function(){return c.fireWith(this,arguments),this},fired:function(){return!!r}};return c},pe.extend({Deferred:function(e){var t=[["resolve","done",pe.Callbacks("once memory"),"resolved"],["reject","fail",pe.Callbacks("once memory"),"rejected"],["notify","progress",pe.Callbacks("memory")]],n="pending",r={state:function(){return n},always:function(){return i.done(arguments).fail(arguments),this},then:function(){var e=arguments;return pe.Deferred(function(n){pe.each(t,function(t,o){var a=pe.isFunction(e[t])&&e[t];i[o[1]](function(){var e=a&&a.apply(this,arguments);e&&pe.isFunction(e.promise)?e.promise().progress(n.notify).done(n.resolve).fail(n.reject):n[o[0]+"With"](this===r?n.promise():this,a?[e]:arguments)})}),e=null}).promise()},promise:function(e){return null!=e?pe.extend(e,r):r}},i={};return r.pipe=r.then,pe.each(t,function(e,o){var a=o[2],s=o[3];r[o[1]]=a.add,s&&a.add(function(){n=s},t[1^e][2].disable,t[2][2].lock),i[o[0]]=function(){return i[o[0]+"With"](this===i?r:this,arguments),this},i[o[0]+"With"]=a.fireWith}),r.promise(i),e&&e.call(i,i),i},when:function(e){var t,n,r,i=0,o=ie.call(arguments),a=o.length,s=1!==a||e&&pe.isFunction(e.promise)?a:0,u=1===s?e:pe.Deferred(),l=function(e,n,r){return function(i){n[e]=this,r[e]=arguments.length>1?ie.call(arguments):i,r===t?u.notifyWith(n,r):--s||u.resolveWith(n,r)}};if(a>1)for(t=new Array(a),n=new Array(a),r=new Array(a);i<a;i++)o[i]&&pe.isFunction(o[i].promise)?o[i].promise().progress(l(i,n,t)).done(l(i,r,o)).fail(u.reject):--s;return s||u.resolveWith(r,o),u.promise()}});var je;pe.fn.ready=function(e){return pe.ready.promise().done(e),this},pe.extend({isReady:!1,readyWait:1,holdReady:function(e){e?pe.readyWait++:pe.ready(!0)},ready:function(e){(e===!0?--pe.readyWait:pe.isReady)||(pe.isReady=!0,e!==!0&&--pe.readyWait>0||(je.resolveWith(re,[pe]),pe.fn.triggerHandler&&(pe(re).triggerHandler("ready"),pe(re).off("ready"))))}}),pe.ready.promise=function(t){if(!je)if(je=pe.Deferred(),"complete"===re.readyState||"loading"!==re.readyState&&!re.documentElement.doScroll)e.setTimeout(pe.ready);else if(re.addEventListener)re.addEventListener("DOMContentLoaded",s),e.addEventListener("load",s);else{re.attachEvent("onreadystatechange",s),e.attachEvent("onload",s);var n=!1;try{n=null==e.frameElement&&re.documentElement}catch(r){}n&&n.doScroll&&!function i(){if(!pe.isReady){try{n.doScroll("left")}catch(t){return e.setTimeout(i,50)}a(),pe.ready()}}()}return je.promise(t)},pe.ready.promise();var Le;for(Le in pe(fe))break;fe.ownFirst="0"===Le,fe.inlineBlockNeedsLayout=!1,pe(function(){var e,t,n,r;n=re.getElementsByTagName("body")[0],n&&n.style&&(t=re.createElement("div"),r=re.createElement("div"),r.style.cssText="position:absolute;border:0;width:0;height:0;top:0;left:-9999px",n.appendChild(r).appendChild(t),"undefined"!=typeof t.style.zoom&&(t.style.cssText="display:inline;margin:0;border:0;padding:1px;width:1px;zoom:1",fe.inlineBlockNeedsLayout=e=3===t.offsetWidth,e&&(n.style.zoom=1)),n.removeChild(r))}),function(){var e=re.createElement("div");fe.deleteExpando=!0;try{delete e.test}catch(t){fe.deleteExpando=!1}e=null}();var He=function(e){var t=pe.noData[(e.nodeName+" ").toLowerCase()],n=+e.nodeType||1;return(1===n||9===n)&&(!t||t!==!0&&e.getAttribute("classid")===t)},qe=/^(?:\{[\w\W]*\}|\[[\w\W]*\])$/,_e=/([A-Z])/g;pe.extend({cache:{},noData:{"applet ":!0,"embed ":!0,"object ":"clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"},hasData:function(e){return e=e.nodeType?pe.cache[e[pe.expando]]:e[pe.expando],!!e&&!l(e)},data:function(e,t,n){return c(e,t,n)},removeData:function(e,t){return f(e,t)},_data:function(e,t,n){return c(e,t,n,!0)},_removeData:function(e,t){return f(e,t,!0)}}),pe.fn.extend({data:function(e,t){var n,r,i,o=this[0],a=o&&o.attributes;if(void 0===e){if(this.length&&(i=pe.data(o),1===o.nodeType&&!pe._data(o,"parsedAttrs"))){for(n=a.length;n--;)a[n]&&(r=a[n].name,0===r.indexOf("data-")&&(r=pe.camelCase(r.slice(5)),u(o,r,i[r])));pe._data(o,"parsedAttrs",!0)}return i}return"object"==typeof e?this.each(function(){pe.data(this,e)}):arguments.length>1?this.each(function(){pe.data(this,e,t)}):o?u(o,e,pe.data(o,e)):void 0},removeData:function(e){return this.each(function(){pe.removeData(this,e)})}}),pe.extend({queue:function(e,t,n){var r;if(e)return t=(t||"fx")+"queue",r=pe._data(e,t),n&&(!r||pe.isArray(n)?r=pe._data(e,t,pe.makeArray(n)):r.push(n)),r||[]},dequeue:function(e,t){t=t||"fx";var n=pe.queue(e,t),r=n.length,i=n.shift(),o=pe._queueHooks(e,t),a=function(){pe.dequeue(e,t)};"inprogress"===i&&(i=n.shift(),r--),i&&("fx"===t&&n.unshift("inprogress"),delete o.stop,i.call(e,a,o)),!r&&o&&o.empty.fire()},_queueHooks:function(e,t){var n=t+"queueHooks";return pe._data(e,n)||pe._data(e,n,{empty:pe.Callbacks("once memory").add(function(){pe._removeData(e,t+"queue"),pe._removeData(e,n)})})}}),pe.fn.extend({queue:function(e,t){var n=2;return"string"!=typeof e&&(t=e,e="fx",n--),arguments.length<n?pe.queue(this[0],e):void 0===t?this:this.each(function(){var n=pe.queue(this,e,t);pe._queueHooks(this,e),"fx"===e&&"inprogress"!==n[0]&&pe.dequeue(this,e)})},dequeue:function(e){return this.each(function(){pe.dequeue(this,e)})},clearQueue:function(e){return this.queue(e||"fx",[])},promise:function(e,t){var n,r=1,i=pe.Deferred(),o=this,a=this.length,s=function(){--r||i.resolveWith(o,[o])};for("string"!=typeof e&&(t=e,e=void 0),e=e||"fx";a--;)n=pe._data(o[a],e+"queueHooks"),n&&n.empty&&(r++,n.empty.add(s));return s(),i.promise(t)}}),function(){var e;fe.shrinkWrapBlocks=function(){if(null!=e)return e;e=!1;var t,n,r;return n=re.getElementsByTagName("body")[0],n&&n.style?(t=re.createElement("div"),r=re.createElement("div"),r.style.cssText="position:absolute;border:0;width:0;height:0;top:0;left:-9999px",n.appendChild(r).appendChild(t),"undefined"!=typeof t.style.zoom&&(t.style.cssText="-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;display:block;margin:0;border:0;padding:1px;width:1px;zoom:1",t.appendChild(re.createElement("div")).style.width="5px",e=3!==t.offsetWidth),n.removeChild(r),e):void 0}}();var Fe=/[+-]?(?:\d*\.|)\d+(?:[eE][+-]?\d+|)/.source,Me=new RegExp("^(?:([+-])=|)("+Fe+")([a-z%]*)$","i"),Oe=["Top","Right","Bottom","Left"],Re=function(e,t){return e=t||e,"none"===pe.css(e,"display")||!pe.contains(e.ownerDocument,e)},Pe=function(e,t,n,r,i,o,a){var s=0,u=e.length,l=null==n;if("object"===pe.type(n)){i=!0;for(s in n)Pe(e,t,s,n[s],!0,o,a)}else if(void 0!==r&&(i=!0,pe.isFunction(r)||(a=!0),l&&(a?(t.call(e,r),t=null):(l=t,t=function(e,t,n){return l.call(pe(e),n)})),t))for(;s<u;s++)t(e[s],n,a?r:r.call(e[s],s,t(e[s],n)));return i?e:l?t.call(e):u?t(e[0],n):o},Be=/^(?:checkbox|radio)$/i,We=/<([\w:-]+)/,Ie=/^$|\/(?:java|ecma)script/i,$e=/^\s+/,ze="abbr|article|aside|audio|bdi|canvas|data|datalist|details|dialog|figcaption|figure|footer|header|hgroup|main|mark|meter|nav|output|picture|progress|section|summary|template|time|video";!function(){var e=re.createElement("div"),t=re.createDocumentFragment(),n=re.createElement("input");e.innerHTML="  <link/><table></table><a href='/a'>a</a><input type='checkbox'/>",fe.leadingWhitespace=3===e.firstChild.nodeType,fe.tbody=!e.getElementsByTagName("tbody").length,fe.htmlSerialize=!!e.getElementsByTagName("link").length,fe.html5Clone="<:nav></:nav>"!==re.createElement("nav").cloneNode(!0).outerHTML,n.type="checkbox",n.checked=!0,t.appendChild(n),fe.appendChecked=n.checked,e.innerHTML="<textarea>x</textarea>",fe.noCloneChecked=!!e.cloneNode(!0).lastChild.defaultValue,t.appendChild(e),n=re.createElement("input"),n.setAttribute("type","radio"),n.setAttribute("checked","checked"),n.setAttribute("name","t"),e.appendChild(n),fe.checkClone=e.cloneNode(!0).cloneNode(!0).lastChild.checked,fe.noCloneEvent=!!e.addEventListener,e[pe.expando]=1,fe.attributes=!e.getAttribute(pe.expando)}();var Xe={option:[1,"<select multiple='multiple'>","</select>"],legend:[1,"<fieldset>","</fieldset>"],area:[1,"<map>","</map>"],param:[1,"<object>","</object>"],thead:[1,"<table>","</table>"],tr:[2,"<table><tbody>","</tbody></table>"],col:[2,"<table><tbody></tbody><colgroup>","</colgroup></table>"],td:[3,"<table><tbody><tr>","</tr></tbody></table>"],_default:fe.htmlSerialize?[0,"",""]:[1,"X<div>","</div>"]};Xe.optgroup=Xe.option,Xe.tbody=Xe.tfoot=Xe.colgroup=Xe.caption=Xe.thead,Xe.th=Xe.td;var Ue=/<|&#?\w+;/,Ve=/<tbody/i;!function(){var t,n,r=re.createElement("div");for(t in{submit:!0,change:!0,focusin:!0})n="on"+t,(fe[t]=n in e)||(r.setAttribute(n,"t"),fe[t]=r.attributes[n].expando===!1);r=null}();var Ye=/^(?:input|select|textarea)$/i,Je=/^key/,Ge=/^(?:mouse|pointer|contextmenu|drag|drop)|click/,Ke=/^(?:focusinfocus|focusoutblur)$/,Qe=/^([^.]*)(?:\.(.+)|)/;pe.event={global:{},add:function(e,t,n,r,i){var o,a,s,u,l,c,f,d,p,h,g,m=pe._data(e);if(m){for(n.handler&&(u=n,n=u.handler,i=u.selector),n.guid||(n.guid=pe.guid++),(a=m.events)||(a=m.events={}),(c=m.handle)||(c=m.handle=function(e){return"undefined"==typeof pe||e&&pe.event.triggered===e.type?void 0:pe.event.dispatch.apply(c.elem,arguments)},c.elem=e),t=(t||"").match(De)||[""],s=t.length;s--;)o=Qe.exec(t[s])||[],p=g=o[1],h=(o[2]||"").split(".").sort(),p&&(l=pe.event.special[p]||{},p=(i?l.delegateType:l.bindType)||p,l=pe.event.special[p]||{},f=pe.extend({type:p,origType:g,data:r,handler:n,guid:n.guid,selector:i,needsContext:i&&pe.expr.match.needsContext.test(i),namespace:h.join(".")},u),(d=a[p])||(d=a[p]=[],d.delegateCount=0,l.setup&&l.setup.call(e,r,h,c)!==!1||(e.addEventListener?e.addEventListener(p,c,!1):e.attachEvent&&e.attachEvent("on"+p,c))),l.add&&(l.add.call(e,f),f.handler.guid||(f.handler.guid=n.guid)),i?d.splice(d.delegateCount++,0,f):d.push(f),pe.event.global[p]=!0);e=null}},remove:function(e,t,n,r,i){var o,a,s,u,l,c,f,d,p,h,g,m=pe.hasData(e)&&pe._data(e);if(m&&(c=m.events)){for(t=(t||"").match(De)||[""],l=t.length;l--;)if(s=Qe.exec(t[l])||[],p=g=s[1],h=(s[2]||"").split(".").sort(),p){for(f=pe.event.special[p]||{},p=(r?f.delegateType:f.bindType)||p,d=c[p]||[],s=s[2]&&new RegExp("(^|\\.)"+h.join("\\.(?:.*\\.|)")+"(\\.|$)"),u=o=d.length;o--;)a=d[o],!i&&g!==a.origType||n&&n.guid!==a.guid||s&&!s.test(a.namespace)||r&&r!==a.selector&&("**"!==r||!a.selector)||(d.splice(o,1),a.selector&&d.delegateCount--,f.remove&&f.remove.call(e,a));u&&!d.length&&(f.teardown&&f.teardown.call(e,h,m.handle)!==!1||pe.removeEvent(e,p,m.handle),delete c[p])}else for(p in c)pe.event.remove(e,p+t[l],n,r,!0);pe.isEmptyObject(c)&&(delete m.handle,pe._removeData(e,"events"))}},trigger:function(t,n,r,i){var o,a,s,u,l,c,f,d=[r||re],p=ce.call(t,"type")?t.type:t,h=ce.call(t,"namespace")?t.namespace.split("."):[];if(s=c=r=r||re,3!==r.nodeType&&8!==r.nodeType&&!Ke.test(p+pe.event.triggered)&&(p.indexOf(".")>-1&&(h=p.split("."),p=h.shift(),h.sort()),a=p.indexOf(":")<0&&"on"+p,t=t[pe.expando]?t:new pe.Event(p,"object"==typeof t&&t),t.isTrigger=i?2:3,t.namespace=h.join("."),t.rnamespace=t.namespace?new RegExp("(^|\\.)"+h.join("\\.(?:.*\\.|)")+"(\\.|$)"):null,t.result=void 0,t.target||(t.target=r),n=null==n?[t]:pe.makeArray(n,[t]),l=pe.event.special[p]||{},i||!l.trigger||l.trigger.apply(r,n)!==!1)){if(!i&&!l.noBubble&&!pe.isWindow(r)){for(u=l.delegateType||p,Ke.test(u+p)||(s=s.parentNode);s;s=s.parentNode)d.push(s),c=s;c===(r.ownerDocument||re)&&d.push(c.defaultView||c.parentWindow||e)}for(f=0;(s=d[f++])&&!t.isPropagationStopped();)t.type=f>1?u:l.bindType||p,o=(pe._data(s,"events")||{})[t.type]&&pe._data(s,"handle"),o&&o.apply(s,n),o=a&&s[a],o&&o.apply&&He(s)&&(t.result=o.apply(s,n),t.result===!1&&t.preventDefault());if(t.type=p,!i&&!t.isDefaultPrevented()&&(!l._default||l._default.apply(d.pop(),n)===!1)&&He(r)&&a&&r[p]&&!pe.isWindow(r)){c=r[a],c&&(r[a]=null),pe.event.triggered=p;try{r[p]()}catch(g){}pe.event.triggered=void 0,c&&(r[a]=c)}return t.result}},dispatch:function(e){e=pe.event.fix(e);var t,n,r,i,o,a=[],s=ie.call(arguments),u=(pe._data(this,"events")||{})[e.type]||[],l=pe.event.special[e.type]||{};if(s[0]=e,e.delegateTarget=this,!l.preDispatch||l.preDispatch.call(this,e)!==!1){for(a=pe.event.handlers.call(this,e,u),t=0;(i=a[t++])&&!e.isPropagationStopped();)for(e.currentTarget=i.elem,n=0;(o=i.handlers[n++])&&!e.isImmediatePropagationStopped();)e.rnamespace&&!e.rnamespace.test(o.namespace)||(e.handleObj=o,e.data=o.data,r=((pe.event.special[o.origType]||{}).handle||o.handler).apply(i.elem,s),void 0!==r&&(e.result=r)===!1&&(e.preventDefault(),e.stopPropagation()));return l.postDispatch&&l.postDispatch.call(this,e),e.result}},handlers:function(e,t){var n,r,i,o,a=[],s=t.delegateCount,u=e.target;if(s&&u.nodeType&&("click"!==e.type||isNaN(e.button)||e.button<1))for(;u!=this;u=u.parentNode||this)if(1===u.nodeType&&(u.disabled!==!0||"click"!==e.type)){for(r=[],n=0;n<s;n++)o=t[n],i=o.selector+" ",void 0===r[i]&&(r[i]=o.needsContext?pe(i,this).index(u)>-1:pe.find(i,this,null,[u]).length),r[i]&&r.push(o);r.length&&a.push({elem:u,handlers:r})}return s<t.length&&a.push({elem:this,handlers:t.slice(s)}),a},fix:function(e){if(e[pe.expando])return e;var t,n,r,i=e.type,o=e,a=this.fixHooks[i];for(a||(this.fixHooks[i]=a=Ge.test(i)?this.mouseHooks:Je.test(i)?this.keyHooks:{}),r=a.props?this.props.concat(a.props):this.props,e=new pe.Event(o),t=r.length;t--;)n=r[t],e[n]=o[n];return e.target||(e.target=o.srcElement||re),3===e.target.nodeType&&(e.target=e.target.parentNode),e.metaKey=!!e.metaKey,a.filter?a.filter(e,o):e},props:"altKey bubbles cancelable ctrlKey currentTarget detail eventPhase metaKey relatedTarget shiftKey target timeStamp view which".split(" "),fixHooks:{},keyHooks:{props:"char charCode key keyCode".split(" "),filter:function(e,t){return null==e.which&&(e.which=null!=t.charCode?t.charCode:t.keyCode),e}},mouseHooks:{props:"button buttons clientX clientY fromElement offsetX offsetY pageX pageY screenX screenY toElement".split(" "),filter:function(e,t){var n,r,i,o=t.button,a=t.fromElement;return null==e.pageX&&null!=t.clientX&&(r=e.target.ownerDocument||re,i=r.documentElement,n=r.body,e.pageX=t.clientX+(i&&i.scrollLeft||n&&n.scrollLeft||0)-(i&&i.clientLeft||n&&n.clientLeft||0),e.pageY=t.clientY+(i&&i.scrollTop||n&&n.scrollTop||0)-(i&&i.clientTop||n&&n.clientTop||0)),!e.relatedTarget&&a&&(e.relatedTarget=a===e.target?t.toElement:a),e.which||void 0===o||(e.which=1&o?1:2&o?3:4&o?2:0),e}},special:{load:{noBubble:!0},focus:{trigger:function(){if(this!==b()&&this.focus)try{return this.focus(),!1}catch(e){}},delegateType:"focusin"},blur:{trigger:function(){if(this===b()&&this.blur)return this.blur(),!1},delegateType:"focusout"},click:{trigger:function(){if(pe.nodeName(this,"input")&&"checkbox"===this.type&&this.click)return this.click(),!1},_default:function(e){return pe.nodeName(e.target,"a")}},beforeunload:{postDispatch:function(e){void 0!==e.result&&e.originalEvent&&(e.originalEvent.returnValue=e.result)}}},simulate:function(e,t,n){var r=pe.extend(new pe.Event,n,{type:e,isSimulated:!0});pe.event.trigger(r,null,t),r.isDefaultPrevented()&&n.preventDefault()}},pe.removeEvent=re.removeEventListener?function(e,t,n){e.removeEventListener&&e.removeEventListener(t,n)}:function(e,t,n){var r="on"+t;e.detachEvent&&("undefined"==typeof e[r]&&(e[r]=null),e.detachEvent(r,n))},pe.Event=function(e,t){return this instanceof pe.Event?(e&&e.type?(this.originalEvent=e,this.type=e.type,this.isDefaultPrevented=e.defaultPrevented||void 0===e.defaultPrevented&&e.returnValue===!1?v:x):this.type=e,t&&pe.extend(this,t),this.timeStamp=e&&e.timeStamp||pe.now(),void(this[pe.expando]=!0)):new pe.Event(e,t)},pe.Event.prototype={constructor:pe.Event,isDefaultPrevented:x,isPropagationStopped:x,isImmediatePropagationStopped:x,preventDefault:function(){var e=this.originalEvent;this.isDefaultPrevented=v,e&&(e.preventDefault?e.preventDefault():e.returnValue=!1)},stopPropagation:function(){var e=this.originalEvent;this.isPropagationStopped=v,e&&!this.isSimulated&&(e.stopPropagation&&e.stopPropagation(),e.cancelBubble=!0)},stopImmediatePropagation:function(){var e=this.originalEvent;this.isImmediatePropagationStopped=v,e&&e.stopImmediatePropagation&&e.stopImmediatePropagation(),this.stopPropagation()}},pe.each({mouseenter:"mouseover",mouseleave:"mouseout",pointerenter:"pointerover",pointerleave:"pointerout"},function(e,t){pe.event.special[e]={delegateType:t,bindType:t,handle:function(e){var n,r=this,i=e.relatedTarget,o=e.handleObj;return i&&(i===r||pe.contains(r,i))||(e.type=o.origType,n=o.handler.apply(this,arguments),e.type=t),n}}}),fe.submit||(pe.event.special.submit={setup:function(){return!pe.nodeName(this,"form")&&void pe.event.add(this,"click._submit keypress._submit",function(e){var t=e.target,n=pe.nodeName(t,"input")||pe.nodeName(t,"button")?pe.prop(t,"form"):void 0;n&&!pe._data(n,"submit")&&(pe.event.add(n,"submit._submit",function(e){e._submitBubble=!0}),pe._data(n,"submit",!0))})},postDispatch:function(e){e._submitBubble&&(delete e._submitBubble,this.parentNode&&!e.isTrigger&&pe.event.simulate("submit",this.parentNode,e))},teardown:function(){return!pe.nodeName(this,"form")&&void pe.event.remove(this,"._submit")}}),fe.change||(pe.event.special.change={setup:function(){return Ye.test(this.nodeName)?("checkbox"!==this.type&&"radio"!==this.type||(pe.event.add(this,"propertychange._change",function(e){"checked"===e.originalEvent.propertyName&&(this._justChanged=!0)}),pe.event.add(this,"click._change",function(e){this._justChanged&&!e.isTrigger&&(this._justChanged=!1),pe.event.simulate("change",this,e)})),!1):void pe.event.add(this,"beforeactivate._change",function(e){var t=e.target;Ye.test(t.nodeName)&&!pe._data(t,"change")&&(pe.event.add(t,"change._change",function(e){!this.parentNode||e.isSimulated||e.isTrigger||pe.event.simulate("change",this.parentNode,e)}),pe._data(t,"change",!0))})},handle:function(e){var t=e.target;if(this!==t||e.isSimulated||e.isTrigger||"radio"!==t.type&&"checkbox"!==t.type)return e.handleObj.handler.apply(this,arguments)},teardown:function(){return pe.event.remove(this,"._change"),!Ye.test(this.nodeName)}}),fe.focusin||pe.each({focus:"focusin",blur:"focusout"},function(e,t){var n=function(e){pe.event.simulate(t,e.target,pe.event.fix(e))};pe.event.special[t]={setup:function(){var r=this.ownerDocument||this,i=pe._data(r,t);i||r.addEventListener(e,n,!0),pe._data(r,t,(i||0)+1)},teardown:function(){var r=this.ownerDocument||this,i=pe._data(r,t)-1;i?pe._data(r,t,i):(r.removeEventListener(e,n,!0),pe._removeData(r,t))}}}),pe.fn.extend({on:function(e,t,n,r){return w(this,e,t,n,r)},one:function(e,t,n,r){return w(this,e,t,n,r,1)},off:function(e,t,n){var r,i;if(e&&e.preventDefault&&e.handleObj)return r=e.handleObj,pe(e.delegateTarget).off(r.namespace?r.origType+"."+r.namespace:r.origType,r.selector,r.handler),this;if("object"==typeof e){for(i in e)this.off(i,t,e[i]);return this}return t!==!1&&"function"!=typeof t||(n=t,t=void 0),n===!1&&(n=x),this.each(function(){pe.event.remove(this,e,n,t)})},trigger:function(e,t){return this.each(function(){pe.event.trigger(e,t,this)})},triggerHandler:function(e,t){var n=this[0];if(n)return pe.event.trigger(e,t,n,!0)}});var Ze=/ jQuery\d+="(?:null|\d+)"/g,et=new RegExp("<(?:"+ze+")[\\s/>]","i"),tt=/<(?!area|br|col|embed|hr|img|input|link|meta|param)(([\w:-]+)[^>]*)\/>/gi,nt=/<script|<style|<link/i,rt=/checked\s*(?:[^=]|=\s*.checked.)/i,it=/^true\/(.*)/,ot=/^\s*<!(?:\[CDATA\[|--)|(?:\]\]|--)>\s*$/g,at=p(re),st=at.appendChild(re.createElement("div"));pe.extend({htmlPrefilter:function(e){return e.replace(tt,"<$1></$2>")},clone:function(e,t,n){var r,i,o,a,s,u=pe.contains(e.ownerDocument,e);if(fe.html5Clone||pe.isXMLDoc(e)||!et.test("<"+e.nodeName+">")?o=e.cloneNode(!0):(st.innerHTML=e.outerHTML,st.removeChild(o=st.firstChild)),!(fe.noCloneEvent&&fe.noCloneChecked||1!==e.nodeType&&11!==e.nodeType||pe.isXMLDoc(e)))for(r=h(o),s=h(e),a=0;null!=(i=s[a]);++a)r[a]&&k(i,r[a]);if(t)if(n)for(s=s||h(e),r=r||h(o),a=0;null!=(i=s[a]);a++)N(i,r[a]);else N(e,o);return r=h(o,"script"),r.length>0&&g(r,!u&&h(e,"script")),r=s=i=null,o},cleanData:function(e,t){for(var n,r,i,o,a=0,s=pe.expando,u=pe.cache,l=fe.attributes,c=pe.event.special;null!=(n=e[a]);a++)if((t||He(n))&&(i=n[s],o=i&&u[i])){if(o.events)for(r in o.events)c[r]?pe.event.remove(n,r):pe.removeEvent(n,r,o.handle);u[i]&&(delete u[i],l||"undefined"==typeof n.removeAttribute?n[s]=void 0:n.removeAttribute(s),ne.push(i))}}}),pe.fn.extend({domManip:S,detach:function(e){return A(this,e,!0)},remove:function(e){return A(this,e)},text:function(e){return Pe(this,function(e){return void 0===e?pe.text(this):this.empty().append((this[0]&&this[0].ownerDocument||re).createTextNode(e))},null,e,arguments.length)},append:function(){return S(this,arguments,function(e){if(1===this.nodeType||11===this.nodeType||9===this.nodeType){var t=T(this,e);t.appendChild(e)}})},prepend:function(){return S(this,arguments,function(e){if(1===this.nodeType||11===this.nodeType||9===this.nodeType){var t=T(this,e);t.insertBefore(e,t.firstChild)}})},before:function(){return S(this,arguments,function(e){this.parentNode&&this.parentNode.insertBefore(e,this)})},after:function(){return S(this,arguments,function(e){this.parentNode&&this.parentNode.insertBefore(e,this.nextSibling)})},empty:function(){for(var e,t=0;null!=(e=this[t]);t++){for(1===e.nodeType&&pe.cleanData(h(e,!1));e.firstChild;)e.removeChild(e.firstChild);e.options&&pe.nodeName(e,"select")&&(e.options.length=0)}return this},clone:function(e,t){return e=null!=e&&e,t=null==t?e:t,this.map(function(){return pe.clone(this,e,t)})},html:function(e){return Pe(this,function(e){var t=this[0]||{},n=0,r=this.length;if(void 0===e)return 1===t.nodeType?t.innerHTML.replace(Ze,""):void 0;if("string"==typeof e&&!nt.test(e)&&(fe.htmlSerialize||!et.test(e))&&(fe.leadingWhitespace||!$e.test(e))&&!Xe[(We.exec(e)||["",""])[1].toLowerCase()]){e=pe.htmlPrefilter(e);try{for(;n<r;n++)t=this[n]||{},1===t.nodeType&&(pe.cleanData(h(t,!1)),t.innerHTML=e);t=0}catch(i){}}t&&this.empty().append(e)},null,e,arguments.length)},replaceWith:function(){var e=[];return S(this,arguments,function(t){var n=this.parentNode;pe.inArray(this,e)<0&&(pe.cleanData(h(this)),n&&n.replaceChild(t,this));
+./stateful_wan_pull.sh:15:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./stateful_wan_pull.sh:16:http://$IP/adminLogin \
+./stateful_wan_pull.sh:20:TOKEN=$(grep -o "<token>[^<]*" $OUT/login.txt | sed 's/<token>//')
+./stateful_wan_pull.sh:22:echo "TOKEN=$TOKEN"
+./stateful_wan_pull.sh:48:s.cookies.set("token","$TOKEN")
+./final_wan_extract.sh:14:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./final_wan_extract.sh:15:http://$IP/adminLogin \
+./final_wan_extract.sh:19:TOKEN=$(grep -o "<token>[^<]*" final_wan/login.txt | sed 's/<token>//')
+./final_wan_extract.sh:21:echo "TOKEN=$TOKEN"
+./final_wan_extract.sh:32:token="$TOKEN"
+./final_wan_extract.sh:37:s.cookies.set("token",token)
+./final_wan/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./wan_browser_raw.py:14:body=f'loginparam={{"username":"{USER}","password":"{PASS}"}}'
+./wan_browser_raw.py:16:req=f"""POST /adminLogin HTTP/1.1
+./wan_browser_raw.py:34:m=re.search(b"<token>(.*?)</token>",data)
+./wan_browser_raw.py:35:token=m.group(1).decode() if m else ""
+./wan_browser_raw.py:37:print("TOKEN",token)
+./wan_browser_raw.py:75:Cookie: token={token}
+./xml_templates/xml_strings.txt:1:browser_auto/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./wan_final_pull.sh:6:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./wan_final_pull.sh:14:TOKEN="$TOKEN"
+./wan_final_pull.sh:46:Cookie: token={TOKEN}
+./capture/exact_trace.txt:9:005d: Cookie: token=glFbnWYH1offS0Zf0NgbRKCwZnHUSly8
+./capture/admin_empty.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./capture/login_post_headers.txt:6:> POST /adminLogin HTTP/1.1
+./capture/login_post.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./wan_cache_test.sh:4:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./wan_cache_test.sh:13:-H "Cookie: token=$TOKEN" \
+./real_cfg_pull.sh:4:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./real_cfg_pull.sh:28:-H "Cookie: token=$TOKEN" \
+./refresh/login.xml:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./router_final_capture.sh:11:"http://$IP/adminLogin?loginparam={\"username\":\"admin\",\"password\":\"$PASS\"}" \
+./router_final_capture.sh:15:TOKEN=$(grep -o '<token>[^<]*' final_dump/login.txt | sed 's/<token>//')
+./router_final_capture.sh:17:echo "TOKEN=$TOKEN"
+./router_final_capture.sh:38:-H "Cookie: token=$TOKEN" \
+./jsonp_dump/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./router_jsonp_fixed.sh:12:"http://$IP/adminLogin?loginparam=%7B%22username%22%3A%22$USER%22%2C%22password%22%3A%22$PASS%22%7D" \
+./router_jsonp_fixed.sh:21:TOKEN=$(echo "$LOGIN" | sed 's/.*<token>\([^<]*\).*/\1/')
+./router_jsonp_fixed.sh:24:echo "TOKEN=$TOKEN"
+./router_jsonp_fixed.sh:26:if [ -z "$TOKEN" ]; then
+./router_jsonp_fixed.sh:27: echo "NO TOKEN - stop"
+./router_jsonp_fixed.sh:41:-H "Cookie: token=$TOKEN" \
+./router_digest_pull.py:28:f"http://{IP}/adminLogin",
+./router_digest_pull.py:30:"loginparam":
+./login_raw.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./recover/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./recover/login.jsonp:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./router_browser_login_fix.sh:9:echo "[1] Get loginKey"
+./router_browser_login_fix.sh:12:"http://$IP/adminLogin" \
+./router_browser_login_fix.sh:15:-o fixed/loginKey.txt
+./router_browser_login_fix.sh:17:cat fixed/loginKey.txt
+./router_browser_login_fix.sh:19:KEY=$(grep -o '<loginKey>[^<]*' fixed/loginKey.txt | sed 's/<loginKey>//')
+./router_browser_login_fix.sh:22:echo "LOGINKEY=$KEY"
+./router_browser_login_fix.sh:25: echo "No loginKey received"
+./router_browser_login_fix.sh:36:"http://$IP/adminLogin?username=$USER&password=$HASH" \
+./router_browser_login_fix.sh:44:TOKEN=$(grep -o '<token>[^<]*' fixed/login_result.txt | sed 's/<token>//')
+./router_browser_login_fix.sh:47:echo "TOKEN=$TOKEN"
+./router_browser_session_pull.sh:33:"adminLogin\|loginKey\|loginkey\|password\|token" \
+./router_browser_auth_repair.sh:14:grep -n "adminLogin\|loginKey\|token\|xml_action" repair_dump/main.html | head
+./router_browser_auth_repair.sh:20:LOGINPARAM=$(python3 - <<PY
+./router_browser_auth_repair.sh:29:echo "$LOGINPARAM"
+./router_browser_auth_repair.sh:33:"http://$IP/adminLogin?loginparam=$LOGINPARAM" \
+./router_browser_auth_repair.sh:44:echo "=== 3 TOKEN SEARCH ==="
+./router_browser_auth_repair.sh:46:grep -Rni "token\|loginkey\|loginKey" repair_dump
+./repair_dump/login_body.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./login_real_test.sh:20:"http://$IP/adminLogin?loginparam=$JSON" \
+./router_capture_all.sh:24:"Authrealm\|Gnonce\|nonce\|loginKey\|adminLogin\|getAuthHeader\|username1\|passwd1" \
+./router_capture_all.sh:32:"http://$IP/adminLogin" \
+./router_capture_all.sh:44:"http://$IP/adminLogin" \
+./router_full_auto_collect.sh:35:"adminLogin\|loginKey\|loginkey\|token\|Authorization\|Digest\|xml_action" \
+./router_full_auto_collect.sh:59:"http://$IP/adminLogin?loginparam=$PARAM" \
+./router_login_flow_dump.sh:5:echo "=== adminLogin empty ==="
+./router_login_flow_dump.sh:10:"http://$IP/adminLogin" \
+./router_login_flow_dump.sh:20:"adminLogin\|loginKey\|loginkey\|md5\|passwd1\|username1" \
+./router_login_md5_test.sh:25:"http://$IP/adminLogin?loginparam=$PARAM"
+./router_login_post_probe.sh:16:"http://$IP/adminLogin"
+./router_login_post_probe.sh:26:"http://$IP/adminLogin"
+./router_login_post_probe.sh:29:echo "=== POST loginparam ==="
+./router_login_post_probe.sh:35:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$HASH\"}" \
+./router_login_post_probe.sh:36:"http://$IP/adminLogin"
+./router_browser_auth_auto.py:34:url=f"http://{IP}/adminLogin"
+./router_browser_auth_auto.py:38:    params={"loginparam":param},
+./router_browser_auth_auto.py:48:m=re.search(r'loginkey>(.*?)<',r.text)
+./router_browser_auth_auto.py:49:t=re.search(r'token>(.*?)<',r.text)
+./router_browser_auth_auto.py:52:    print("LOGINKEY:",m.group(1))
+./router_browser_auth_auto.py:54:    print("NO LOGINKEY")
+./router_browser_auth_auto.py:57:    token=t.group(1)
+./router_browser_auth_auto.py:58:    print("TOKEN:",token)
+./router_browser_auth_auto.py:60:    print("NO TOKEN")
+./router_full_auto_auth_extract.sh:29:"getAuthHeader\|Authrealm\|Gnonce\|AuthQop\|nonce\|adminLogin\|loginparam" \
+./router_full_auto_auth_extract.sh:71:f"http://{IP}/adminLogin",
+./router_full_auto_auth_extract.sh:73:"loginparam":json.dumps({
+./router_auth_full_auto2.sh:10:    grep -qiE "getAuthHeader|Authrealm|AuthQop|nonce|Cnonce|DigestRes|adminLogin" "$f" && echo "$f"
+./router_auth_full_auto2.sh:38:"adminLogin\|loginparam\|loginkey\|token\|setCookie" \
+./jailbreak_unlocker.py:22:    return hashlib.sha256(imei.encode()).hexdigest()[:16]  # short token
+./jailbreak_unlocker.py:66:        <div class="label">⚡ IMEI Hash Decoder (SHA‑256 token)</div>
+./key_finder_unlocker.py:33:    keys['mtk_default'] = "MTK_Unlock_Token"
+./ajax_calls.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+./ajax_calls.js:1300:            var loginkey = $(data).find("loginkey").text()
+./ajax_calls.js:1301:            var token = $(data).find("token").text();
+./ajax_calls.js:1302:            console.log("loginkey = ", loginkey);
+./ajax_calls.js:1304:            console.log("login_token = ", token);
+./ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./ajax_calls.js:1306:                setCookie("token", token, 365);
+./ajax_calls.js:1332:function setCookie(c_name, value, expiredays) {
+./ajax_calls.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./auto_fix_dump.sh:7:echo "[1] Getting token..."
+./auto_fix_dump.sh:10:-G "http://$IP/adminLogin" \
+./auto_fix_dump.sh:11:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}")
+./auto_fix_dump.sh:13:TOKEN=$(echo "$LOGIN" | sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p')
+./auto_fix_dump.sh:15:echo "TOKEN=$TOKEN"
+./auto_fix_dump.sh:22:-b "token=$TOKEN" \
+./auto_fix_dump.sh:54:-b "token=$TOKEN" \
+./two_stage.sh:4:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./two_stage.sh:11:-b "token=$TOKEN" \
+./two_stage.sh:22:-b "token=$TOKEN" \
+./browser_like.sh:3:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./browser_like.sh:8:-H "Cookie: token=$TOKEN" \
+./router_dump/ajax_calls.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./router_dump/ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+./router_dump/ajax_calls.js:1300:            var loginkey = $(data).find("loginkey").text()
+./router_dump/ajax_calls.js:1301:            var token = $(data).find("token").text();
+./router_dump/ajax_calls.js:1302:            console.log("loginkey = ", loginkey);
+./router_dump/ajax_calls.js:1304:            console.log("login_token = ", token);
+./router_dump/ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./router_dump/ajax_calls.js:1306:                setCookie("token", token, 365);
+./router_dump/ajax_calls.js:1332:function setCookie(c_name, value, expiredays) {
+./router_dump/ajax_calls.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./final_browser_emulate.sh:15:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./final_browser_emulate.sh:16:"http://$IP/adminLogin")
+./final_browser_emulate.sh:20:TOKEN=$(echo "$LOGIN" | sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p')
+./final_browser_emulate.sh:22:echo "TOKEN=$TOKEN"
+./final_browser_emulate.sh:59:-H "Cookie: token=$TOKEN" \
+./grab_wan_fixed.sh:5:TOKEN=$(sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p' final/login.txt)
+./grab_wan_fixed.sh:14:-H "Cookie: token=$TOKEN" \
+./final_raw_pull.sh:5:TOKEN=$(sed -n 's/.*<token>\(.*\)<\/token>.*/\1/p' final/login.txt)
+./final_raw_pull.sh:20:-H "Cookie: token=$TOKEN" \
+./socket_dump.py:5:token=open("final/login.txt").read().split("<token>")[1].split("</token>")[0]
+./socket_dump.py:11:Cookie: token={token}
+./auto_fix_router.sh:18:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./auto_fix_router.sh:19:http://$IP/adminLogin \
+./auto_fix_router.sh:22:TOKEN=$(grep -o "<token>[^<]*" $OUT/login.txt | sed 's/<token>//')
+./auto_fix_router.sh:24:echo "TOKEN=$TOKEN"
+./auto_fix_router.sh:46:grep -n "xml_action.cgi\|adminLogin\|GetNetworkScanRetXml" $OUT/ajax.js > $OUT/routes.txt
+./auto_fix_router.sh:67:-H "Cookie: token=$TOKEN" \
+./auto_fix_router.sh:83:-H "Cookie: token=$TOKEN" \
+./full_browser_chain.sh:21:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./full_browser_chain.sh:22:http://$IP/adminLogin \
+./full_browser_chain.sh:27:TOKEN=$(grep -o "<token>[^<]*" $OUT/login.txt | sed 's/<token>//')
+./full_browser_chain.sh:29:echo "TOKEN=$TOKEN"
+./full_browser_chain.sh:36:-H "Cookie: token=$TOKEN" \
+./full_browser_chain.sh:55:-H "Cookie: token=$TOKEN" \
+./final_js_flow.sh:43:TOKEN=$(grep -o "<token>[^<]*" browser_chain/login.txt | sed 's/<token>//')
+./final_js_flow.sh:47:-H "Cookie: token=$TOKEN" \
+./state_wan/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./wan_fix/login.raw:10:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./browser_socket2.py:6:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./browser_socket2.py:32:Cookie: token={TOKEN}
+./wan_name_scan.sh:5:TOKEN=$(grep -o "<token>[^<]*" final/login.txt | sed 's/<token>//')
+./wan_name_scan.sh:25:-H "Cookie: token=$TOKEN" \
+./replay_startup.sh:4:TOKEN=$(grep -o "<token>[^<]*" final/login.txt | sed 's/<token>//')
+./replay_startup.sh:29:-H "Cookie: token=$TOKEN" \
+./auto_browser_replay.sh:15:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./auto_browser_replay.sh:16:"http://$IP/adminLogin" \
+./auto_browser_replay.sh:19:TOKEN=$(grep -o "<token>[^<]*" $OUT/login.txt | sed 's/<token>//')
+./auto_browser_replay.sh:21:echo "TOKEN=$TOKEN"
+./auto_browser_replay.sh:74:-H "Cookie: token=$TOKEN" \
+./auto_browser_replay.sh:90:-H "Cookie: token=$TOKEN" \
+./browser_auto/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./browser_auto/ajax_calls.js:1282:    var url = LOCAL_HOST_IP + "adminLogin";
+./browser_auto/ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+./browser_auto/ajax_calls.js:1300:            var loginkey = $(data).find("loginkey").text()
+./browser_auto/ajax_calls.js:1301:            var token = $(data).find("token").text();
+./browser_auto/ajax_calls.js:1302:            console.log("loginkey = ", loginkey);
+./browser_auto/ajax_calls.js:1304:            console.log("login_token = ", token);
+./browser_auto/ajax_calls.js:1305:            if (hex_md5(username1 + passwd1) == loginkey) {
+./browser_auto/ajax_calls.js:1306:                setCookie("token", token, 365);
+./browser_auto/ajax_calls.js:1332:function setCookie(c_name, value, expiredays) {
+./browser_auto/ajax_calls.js:1338:    //console.log("setCookie c_name "+c_name+" value "+value+" expiredays "+expiredays);
+./xml_probe_wan.sh:11:TOKEN=$(grep -o "<token>[^<]*" browser_auto/login.txt | sed 's/<token>//')
+./xml_probe_wan.sh:41:-H "Cookie: token=$TOKEN" \
+./wan_pull.py:6:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./wan_pull.py:38:Cookie: token={TOKEN}
+./browser_exact_capture.sh:23:-H "Cookie: token=glFbnWYH1offS0Zf0NgbRKCwZnHUSly8" \
+./xml_payloads/builders.txt:5:browser_auto/ajax_calls.js:1288:            loginparam: JSON.stringify(param)
+./xml_payloads/context.txt:118:    var url = LOCAL_HOST_IP + "adminLogin";
+./xml_payloads/context.txt:124:            loginparam: JSON.stringify(param)
+./xml_payloads/context.txt:139:    var url = LOCAL_HOST_IP + "adminLogin";
+./xml_payloads/context.txt:145:            loginparam: JSON.stringify(param)
+./xml_payloads/context.txt:157:            var loginkey = $(data).find("loginkey").text()
+./xml_payloads/context.txt:158:            var token = $(data).find("token").text();
+./xml_payloads/context.txt:159:            console.log("loginkey = ", loginkey);
+./pull_real_state.sh:4:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./pull_real_state.sh:15:-H "Cookie: token=$TOKEN" \
+./router_browser_pull.sh:4:TOKEN="glFbnWYH1offS0Zf0NgbRKCwZnHUSly8"
+./router_browser_pull.sh:13:-H "Cookie: token=$TOKEN" \
+./router_refresh_pull.sh:12:"http://$IP/adminLogin?loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./router_refresh_pull.sh:18:echo "[2] Extract token"
+./router_refresh_pull.sh:22:TOKEN=$(grep -o '<token>[^<]*' refresh/login.xml | sed 's/<token>//')
+./router_refresh_pull.sh:24:echo "TOKEN=$TOKEN"
+./router_refresh_pull.sh:34:-H "Cookie: token=$TOKEN" \
+./final_dump/login.txt:1:jsonp1782090079558("<blog>   <loginKey></loginKey>   <token>glFbnWYH1offS0Zf0NgbRKCwZnHUSly8</token></blog>")
+./browser_pull_fixed.sh:9:"http://$IP/adminLogin?loginparam={\"username\":\"admin\",\"password\":\"$PASS\"}" \
+./browser_pull_fixed.sh:12:TOKEN=$(echo "$LOGIN" | grep -o '<token>[^<]*' | sed 's/<token>//')
+./browser_pull_fixed.sh:14:echo "TOKEN=$TOKEN"
+./browser_pull_fixed.sh:26:-H "Cookie: token=$TOKEN" \
+./router_browser_mode.sh:12:"http://$IP/adminLogin?loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./router_browser_mode.sh:15:TOKEN=$(echo "$LOGIN" | grep -o '<token>[^<]*' | sed 's/<token>//')
+./router_browser_mode.sh:17:echo "TOKEN=$TOKEN"
+./router_browser_mode.sh:56:-H "Cookie: token=$TOKEN" \
+./router_jsonp_pull.sh:12:"http://$IP/adminLogin?loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./router_jsonp_pull.sh:17:TOKEN=$(echo "$LOGIN" | grep -o '<token>[^<]*' | sed 's/<token>//')
+./router_jsonp_pull.sh:19:echo "TOKEN=$TOKEN"
+./router_jsonp_pull.sh:30:-H "Cookie: token=$TOKEN" \
+./digest_probe.sh:6:"http://$IP/adminLogin" \
+./digest_headers.txt:6:> GET /adminLogin HTTP/1.1
+./capture_browser_login.sh:5:echo "=== adminLogin raw ==="
+./capture_browser_login.sh:8:"http://$IP/adminLogin?loginparam={\"username\":\"admin\",\"password\":\"REALPASSWORD\"}" \
+./router_recover.sh:24:"http://$IP/adminLogin?loginparam=$JSON" \
+./router_recover.sh:34:TOKEN=$(grep -o '<token>[^<]*' recover/login.txt | sed 's/<token>//')
+./router_recover.sh:37:echo "TOKEN=$TOKEN"
+./router_recover.sh:39:if [ -z "$TOKEN" ]; then
+./router_recover.sh:40: echo "NO TOKEN - login rejected"
+./router_recover.sh:55:-H "Cookie: token=$TOKEN" \
+./router_auth_recover.sh:19:"getAuthHeader\|loginKey\|adminLogin\|Gnonce\|Authrealm\|nonce" \
+./router_auth_recover.sh:29:"http://$IP/adminLogin?loginparam=%7B%22username%22%3A%22$USER%22%2C%22password%22%3A%22$PASS%22%7D&callback=jsonp$TS" \
+./router_auth_recover.sh:39:echo "[4] Look for token"
+./router_auth_recover.sh:41:grep -o "token[^<]*" recover/login.jsonp
+./fixed/loginKey.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./login_fixed.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./router_auto_full/out/login_headers.txt:5:> GET /adminLogin?loginparam=%7B%22username%22%3A%20%22admin%22%2C%20%22password%22%3A%20%22REALPASSWORD%22%7D HTTP/1.1
+./router_auto_full/out/login.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./flow1.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")
+./router_auth_discover.sh:14:"realm\|nonce\|token\|loginKey\|Auth\|Digest\|salt\|challenge" \
+./router_auth_discover.sh:38:"nonce\|realm\|Authrealm\|Gnonce\|getAuthHeader\|adminLogin\|token\|loginKey" \
+./router_digest_auto.sh:38:--data-urlencode "loginparam={\"username\":\"$USER\",\"password\":\"$PASS\"}" \
+./router_digest_auto.sh:39:"http://$IP/adminLogin" \
+./digest_auto/login.txt:1:jsonp1782097727021("<blog>   <loginKey></loginKey>   <token></token></blog>")

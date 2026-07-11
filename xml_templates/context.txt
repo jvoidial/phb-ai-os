@@ -1,0 +1,43 @@
+==== browser_auto/ajax_calls.js:8 ====
+==== browser_auto/ajax_calls.js:97 ====
+    resetInterval();
+    $.ajax({
+        type: "POST",
+        'beforeSend': function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+        },
+        complete: function (XMLHttpRequest, textStatus) {
+            hm();
+            if (callbackFun) {
+                callbackFun();
+            }
+        },
+        url: url,
+        dataType: "xml",
+        timeout: 60000,
+        data: xmlData,
+        async: false
+    });
+}
+
+function webdav_postXML(xmlName, xmlData, timeOutInterval) {
+    //document.getElementById("loadingdivimage").style.display = "block";
+    if (timeOutInterval == undefined) {
+        timeOutInterval = 360000;
+    }
+    //if(xmlName != "locale") {
+    //    sm("PleaseWait",150,100);
+    //     $("#lPleaseWait").text(jQuery.i18n.prop("h1PleaseWait"));
+    // }
+    resetInterval();
+    var url = "";
+    var host = window.location.protocol + "//" + window.location.host + "/";
+    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+    if (devEnv == "1") {
+        alert(xmlData);
+    }
+    $.ajax({
+        type: "POST",
+        'beforeSend': function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+        },

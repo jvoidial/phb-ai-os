@@ -1,0 +1,27 @@
+*   Trying 192.168.0.1:80...
+* Established connection to 192.168.0.1 (192.168.0.1 port 80) from 192.168.0.2 port 41520 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+* Server auth using Digest with user 'admin'
+> GET /cgi/xml_action.cgi?method=get&module=duster&file=checkNewVersion HTTP/1.1
+> Host: 192.168.0.1
+> User-Agent: curl/8.20.0
+> Accept: */*
+> Cookie: token=rZuWoxjMSt74iuc7UnznjJddhxJjdiCV
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Server: sthttpd/2.27.0 03oct2014
+< Content-Type: application/octet-stream
+< Date: Mon, 22 Jun 2026 04:02:27 GMT
+< Last-Modified: Mon, 06 May 2024 09:05:26 GMT
+< Accept-Ranges: bytes
+< Connection: close
+< Content-Length: 904
+< 
+{ [0 bytes data]
+* end of response with 904 bytes missing
+
+* closing connection #0
+curl: (18) end of response with 904 bytes missing

@@ -1,0 +1,32 @@
+*   Trying 192.168.0.1:80...
+* Established connection to 192.168.0.1 (192.168.0.1 port 80) from 192.168.0.2 port 59130 
+* using HTTP/1.x
+* Server auth using Digest with user 'admin'
+=> Send header, 222 bytes (0xde)
+0000: GET /xml_action.cgi?method=get&module=duster&file=wan1782094804 
+0040: HTTP/1.1
+004a: Host: 192.168.0.1
+005d: User-Agent: curl/8.20.0
+0076: X-Requested-With: XMLHttpRequest
+0098: Referer: http://192.168.0.1/
+00b6: Accept: application/xml,text/xml,*/*
+00dc: 
+* Request completely sent off
+<= Recv header, 27 bytes (0x1b)
+0000: HTTP/1.1 401 Unauthorized
+<= Recv header, 34 bytes (0x22)
+0000: Server: sthttpd/2.27.0 03oct2014
+<= Recv header, 40 bytes (0x28)
+0000: Content-Type: text/html; charset=utf-8
+<= Recv header, 37 bytes (0x25)
+0000: Date: Mon, 22 Jun 2026 02:20:04 GMT
+<= Recv header, 46 bytes (0x2e)
+0000: Last-Modified: Mon, 22 Jun 2026 02:20:04 GMT
+<= Recv header, 22 bytes (0x16)
+0000: Accept-Ranges: bytes
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 34 bytes (0x22)
+0000: Cache-Control: no-cache,no-store
+* Header without colon
+* closing connection #0

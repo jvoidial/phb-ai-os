@@ -1,0 +1,3 @@
+--- 8.8.8.8 ping statistics ---
+15 packets transmitted, 15 received, 0% packet loss, time 14026ms
+rtt min/avg/max/mdev = 45.913/86.153/166.791/35.319 ms

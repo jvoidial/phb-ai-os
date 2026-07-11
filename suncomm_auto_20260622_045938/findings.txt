@@ -1,0 +1,52 @@
+suncomm_auto_20260622_045938/ajax_calls.js:30:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:81:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:116:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:155:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:203:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:245:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:318:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:347:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:391:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:443:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/ajax_calls.js:472:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:502:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:538:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:595:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/ajax_calls.js:723:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:755:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:766:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:789:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:809:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"))
+suncomm_auto_20260622_045938/ajax_calls.js:829:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+suncomm_auto_20260622_045938/ajax_calls.js:856:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PROPFIND"));
+suncomm_auto_20260622_045938/ajax_calls.js:881:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("OPTIONS"));
+suncomm_auto_20260622_045938/ajax_calls.js:933:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("GET"));
+suncomm_auto_20260622_045938/ajax_calls.js:1005:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("DELETE"));
+suncomm_auto_20260622_045938/ajax_calls.js:1051:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("MKCOL"));
+suncomm_auto_20260622_045938/ajax_calls.js:1075:            //xhr.setRequestHeader("Authorization",getAuthHeader("MKCOL"));
+suncomm_auto_20260622_045938/ajax_calls.js:1114:            xhr.setRequestHeader("Authorization", webdav_getAuthHeader("PUT"));
+suncomm_auto_20260622_045938/ajax_calls.js:1165:            //xhr.setRequestHeader("Authorization",getAuthHeader("PUT"));
+suncomm_auto_20260622_045938/ajax_calls.js:1201:            xhr.setRequestHeader("Authorization", getAuthHeader("POST"));
+suncomm_auto_20260622_045938/ajax_calls.js:1293:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/ajax_calls.js:1366:function getAuthHeader(requestType, file) {
+suncomm_auto_20260622_045938/ajax_calls.js:1398:function getAuthHeaderEx(requestType, file) {
+suncomm_auto_20260622_045938/settings.js:298:    stone_getXMLCfg("checkNewVersion", getUploadValue);
+suncomm_auto_20260622_045938/settings.js:388:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:529:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:601:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:685:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:754:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:805:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:897:                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:1021:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:1153:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:1182:var sha256sum = "";
+suncomm_auto_20260622_045938/settings.js:1183:var downloadAddr = "";
+suncomm_auto_20260622_045938/settings.js:1212:        "downloadAddr": downloadAddr,
+suncomm_auto_20260622_045938/settings.js:1213:        "sha256sum": sha256sum
+suncomm_auto_20260622_045938/settings.js:1216:    var url = LOCAL_HOST_IP + "onlineUpdate";
+suncomm_auto_20260622_045938/settings.js:1224:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:1449:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:1560:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+suncomm_auto_20260622_045938/settings.js:1688:            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));

@@ -1,0 +1,22 @@
+name: Deploy SGUIDE Token
+
+on:
+  workflow_dispatch:  # manual trigger from GitHub Actions tab
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Deploy ERC-20
+        run: |
+          forge create src/SGUIDE_ERC20.sol:SPIRIT_GUIDE \
+            --rpc-url ${{ secrets.BASE_RPC_URL }} \
+            --private-key ${{ secrets.DEPLOYER_KEY }} \
+            --broadcast

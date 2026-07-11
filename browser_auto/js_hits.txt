@@ -1,0 +1,94 @@
+browser_auto/ajax_calls.js:23:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:33:        processData: false,
+browser_auto/ajax_calls.js:34:        data: xmlData,
+browser_auto/ajax_calls.js:76:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:92:        data: xmlData,
+browser_auto/ajax_calls.js:109:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:119:        processData: false,
+browser_auto/ajax_calls.js:120:        data: xmlData,
+browser_auto/ajax_calls.js:150:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:158:        processData: false,
+browser_auto/ajax_calls.js:159:        data: xmlData,
+browser_auto/ajax_calls.js:198:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:206:        processData: false,
+browser_auto/ajax_calls.js:207:        data: xmlData,
+browser_auto/ajax_calls.js:238:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:248:        processData: false,
+browser_auto/ajax_calls.js:249:        data: xmlData,
+browser_auto/ajax_calls.js:280:    // url = host + 'xml_action.cgi?Action=logout';
+browser_auto/ajax_calls.js:343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+browser_auto/ajax_calls.js:466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+browser_auto/ajax_calls.js:498:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:507:        data: xmlData,
+browser_auto/ajax_calls.js:532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+browser_auto/ajax_calls.js:781:    url = host + 'xml_action.cgi?method=get&file=' + file + "&command=" + command;
+browser_auto/ajax_calls.js:804:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:817:        data: xmlData,
+browser_auto/ajax_calls.js:824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:863:        data: xmlData,
+browser_auto/ajax_calls.js:887:        //data: xmlData,
+browser_auto/ajax_calls.js:911:        data: xmlData,
+browser_auto/ajax_calls.js:940:        //data: xmlData,
+browser_auto/ajax_calls.js:977:        //data: xmlData,
+browser_auto/ajax_calls.js:1011:        //data: xmlData,
+browser_auto/ajax_calls.js:1033:        //data: xmlData,
+browser_auto/ajax_calls.js:1057:        //data: xmlData,
+browser_auto/ajax_calls.js:1081:        //data: xmlData,
+browser_auto/ajax_calls.js:1097:        processData: false,
+browser_auto/ajax_calls.js:1124:        data: FileData,
+browser_auto/ajax_calls.js:1148:        processData: false,
+browser_auto/ajax_calls.js:1175:        data: FileData,
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },

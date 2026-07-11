@@ -1,0 +1,19 @@
+HTTP/1.1 401 Unauthorized
+Server: sthttpd/2.27.0 03oct2014
+Content-Type: text/html; charset=utf-8
+Date: Mon, 22 Jun 2026 03:07:36 GMT
+Last-Modified: Mon, 22 Jun 2026 03:07:36 GMT
+Accept-Ranges: bytes
+Connection: close
+Cache-Control: no-cache,no-store
+Unauthorized
+<HTML>
+<HEAD><TITLE>401 Unauthorized</TITLE></HEAD>
+<BODY BGCOLOR="#cc9999" TEXT="#000000" LINK="#2020ff" VLINK="#4040cc">
+<H2>401 Unauthorized</H2>
+Authorization required for the URL '/cgi/xml_action.cgi?method=get&module=duster&file=sysinfo'.
+<HR>
+<ADDRESS><A HREF="http://localhost">sthttpd/2.27.0 03oct2014</A></ADDRESS>
+</BODY>
+</HTML>
+

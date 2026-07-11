@@ -1,0 +1,1 @@
+jsonp1782097727021("<blog>   <loginKey>f6fdffe48c908deb0f4c3bd36c032e72</loginKey>   <token>rZuWoxjMSt74iuc7UnznjJddhxJjdiCV</token></blog>")

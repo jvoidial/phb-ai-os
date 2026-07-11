@@ -1,0 +1,1 @@
+Digest username="admin", realm="Highwmg", nonce="718337c309eacc5dc1d2558936225417", uri="/xml_action.cgi", response="ec5ca54b54784b5f0df81c760a0903dd", qop=auth, nc=00000001, cnonce="abcdef1234567890"

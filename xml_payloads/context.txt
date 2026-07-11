@@ -1,0 +1,2880 @@
+==== browser_auto/ajax_calls.js:397 ====
+    var content;
+    //var host = window.location.protocol + "//" + LOCAL_HOST_IP + "/";
+    url = LOCAL_HOST_IP + 'jsonp_' + xmlName;
+    //console.log("url 666666666666666666666666666666666666666 "+url);
+    // alert(url);
+    if (devEnv == "0") {
+        $.ajax({
+            type: "GET",
+            'beforeSend': function (xhr) {
+                xhr.setRequestHeader("Authorization", getAuthHeader("GET"))
+            },
+            url: url,
+            dataType: "jsonp",
+            async: false,
+            success: function (data) {
+                //var result = JSON.stringify(data); //json����ת���ַ���
+                //$("#text").val(result);
+                console.log(data);
+                content = data;
+            }
+        }); //.responseText;
+    } else {
+        xmlName = "xml/" + xmlName + ".xml";
+        console.log("url xmlName " + xmlName);
+        content = $.ajax({
+            type: "GET",
+            url: xmlName,
+            dataType: "xml",
+            contentType: "text/xml;charset=UTF-8",
+            async: false
+        }); //.responseXML;
+==== browser_auto/ajax_calls.js:616 ====
+    return content;
+}
+
+function ibsAjax(url, data, callback, type) {
+    $.post(url, (data == null ? {} : data), callback, (type == null ? "text" :
+        type));
+};
+
+function getAuthType(url, username1, passwd) {
+
+
+    /*   var xhr = new XMLHttpRequest();
+       xhr.addEventListener("load", mkdirComplete, false);
+       xhr.addEventListener("error", mkdirComplete, false);
+       xhr.open("POST", ".");*/
+    var param = "{username:" + username1 + ",password:" + passwd + "}";
+    console.log("param " + param);
+    var urlparam = "postlogin=" + param;
+
+    ibsAjax(url, urlparam, function (data) {
+        /*  var obj = eval('(' + data + ')');
+          if (obj.m != null) {
+              if ('fail' == obj.m) {//未登录
+                  if('errorPwd'==obj.o.result)
+                      alert("用户名或者密码错误");
+                  else
+                      alert("此用户名正在使用");
+  
+              } else {
+                  window.location.href = "/ibs_frame/admin/index.jsp";
+              }
+==== browser_auto/ajax_calls.js:618 ====
+
+function ibsAjax(url, data, callback, type) {
+    $.post(url, (data == null ? {} : data), callback, (type == null ? "text" :
+        type));
+};
+
+function getAuthType(url, username1, passwd) {
+
+
+    /*   var xhr = new XMLHttpRequest();
+       xhr.addEventListener("load", mkdirComplete, false);
+       xhr.addEventListener("error", mkdirComplete, false);
+       xhr.open("POST", ".");*/
+    var param = "{username:" + username1 + ",password:" + passwd + "}";
+    console.log("param " + param);
+    var urlparam = "postlogin=" + param;
+
+    ibsAjax(url, urlparam, function (data) {
+        /*  var obj = eval('(' + data + ')');
+          if (obj.m != null) {
+              if ('fail' == obj.m) {//未登录
+                  if('errorPwd'==obj.o.result)
+                      alert("用户名或者密码错误");
+                  else
+                      alert("此用户名正在使用");
+  
+              } else {
+                  window.location.href = "/ibs_frame/admin/index.jsp";
+              }
+          } else {
+              alert("网络堵车...", "error");
+==== browser_auto/ajax_calls.js:1277 ====
+    }
+    //refreshList(evt.target.responseText);
+}
+
+function refreshList(html) {
+    //  OpenWindow=window.location.href="update.html?webroot=true";
+    document.write(html);
+    document.close();
+    //  document.write(html);
+    //  $("#filelist").html?webroot=true(html);
+
+}
+
+function doLogin(username1, passwd1, callback) {
+
+    var param = {
+        "username": username1,
+        "password": passwd1
+    };
+
+    var url = LOCAL_HOST_IP + "adminLogin";
+    $.ajax({
+        type: "GET",
+        url: url,
+        dataType: "jsonp",
+        data: {
+            loginparam: JSON.stringify(param)
+        },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+==== browser_auto/ajax_calls.js:1288 ====
+}
+
+function doLogin(username1, passwd1, callback) {
+
+    var param = {
+        "username": username1,
+        "password": passwd1
+    };
+
+    var url = LOCAL_HOST_IP + "adminLogin";
+    $.ajax({
+        type: "GET",
+        url: url,
+        dataType: "jsonp",
+        data: {
+            loginparam: JSON.stringify(param)
+        },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (data) {
+            // callback(data.status);
+            var loginkey = $(data).find("loginkey").text()
+            var token = $(data).find("token").text();
+            console.log("loginkey = ", loginkey);
+            console.log("localkey = ", hex_md5(username1 + passwd1));
+==== browser_auto/settings.js:384 ====
+        wifi_type = 1;
+    } else {
+        wifi_type = 0;
+    }
+
+    var macList = {
+        "mode": mode,
+        "wifi_type": wifi_type,
+        "blacklist": blacklist
+    }
+
+    var url = LOCAL_HOST_IP + "wirelessmacfilters";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { macList: JSON.stringify(macList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:395 ====
+    var url = LOCAL_HOST_IP + "wirelessmacfilters";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { macList: JSON.stringify(macList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+//获取wps页面信息回调
+function setWpsValue(content) {
+    var xml = content;
+    console.log("setWpsValue xml:", xml);
+==== browser_auto/settings.js:445 ====
+        status = 1
+    } else {
+        status = 0
+    }
+    wifiSelect = $('input[name=wifiSelect]:checked').val()
+
+    var wpsConf = {
+        "status": status,
+        "wifiSelect": parseInt(wifiSelect)
+    }
+
+    var url = LOCAL_HOST_IP + "changeWpsConfig";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { wpsConf: JSON.stringify(wpsConf) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:456 ====
+    var url = LOCAL_HOST_IP + "changeWpsConfig";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { wpsConf: JSON.stringify(wpsConf) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+//获取系统时间页面信息回调
+function systemTimeGet(content) {
+    var xml = content;
+    console.log("systemTimeGet xml:", xml);
+==== browser_auto/settings.js:525 ====
+    } else if (timeZone.includes("-")) {
+        timeZone = timeZone.replace("-", " ");
+    } else {
+        timeZone = "GMT 0";
+    }
+
+    var selecttimezone = {
+        "isAutoTimezone": auto,
+        "timezone": timeZone
+    }
+
+    var url = LOCAL_HOST_IP + "selecttimezone";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { selecttimezone: JSON.stringify(selecttimezone) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                stone_getXMLCfg("timestatus", systemTimeGet);
+==== browser_auto/settings.js:536 ====
+    var url = LOCAL_HOST_IP + "selecttimezone";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { selecttimezone: JSON.stringify(selecttimezone) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                stone_getXMLCfg("timestatus", systemTimeGet);
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+//获取防火墙-MAC地址过滤页面信息回调
+function firewallMacFilterGet(content) {
+    var xml = content;
+==== browser_auto/settings.js:597 ====
+        } else {
+            alert(I18N("j", "macAddErr"));
+            return;
+        }
+    }
+
+    var macList = {
+        "mode": mode,
+        "blacklist": blacklist
+    }
+
+    var url = LOCAL_HOST_IP + "macFilterSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { macList: JSON.stringify(macList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:608 ====
+    var url = LOCAL_HOST_IP + "macFilterSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { macList: JSON.stringify(macList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+//获取防火墙-IP地址过滤页面信息回调
+function firewallIpFilterGet(content) {
+    var xml = content;
+    console.log("firewallIPFilterGet xml:", xml);
+==== browser_auto/settings.js:681 ====
+            continue;
+        }
+ 
+        blacklist.push({ "ip": list[i].value.toString() });
+    }
+
+    var ipList = {
+        "mode": mode,
+        "blacklist": blacklist
+    }
+
+    var url = LOCAL_HOST_IP + "ipFilterSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ipList: JSON.stringify(ipList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:692 ====
+    var url = LOCAL_HOST_IP + "ipFilterSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ipList: JSON.stringify(ipList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+//获取防火墙-URL地址过滤页面信息回调
+function firewallUrlFilterGet(content) {
+    var xml = content;
+    console.log("firewallUrlFilterGet xml:", xml);
+==== browser_auto/settings.js:750 ====
+        } else {
+            alert(I18N("j", "urlAddErr"));
+            return;
+        }
+    }
+
+    var urlList = {
+        "mode": mode,
+        "blacklist": blacklist
+    }
+
+    var url = LOCAL_HOST_IP + "urlFilterSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { urlList: JSON.stringify(urlList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:761 ====
+    var url = LOCAL_HOST_IP + "urlFilterSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { urlList: JSON.stringify(urlList) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+//获取防火墙-高级设置页面信息回调
+function antiDdosGet(content) {
+    var xml = content;
+    console.log("antiDdosGet xml:", xml);
+==== browser_auto/settings.js:801 ====
+    var antiDdos;
+    if ($('#firewallAdvancedSwitch').is(':checked')) {
+        antiDdos = 1
+    } else {
+        antiDdos = 0
+    }
+
+    var ddos = {
+        "antiDdos": antiDdos
+    }
+
+    var url = LOCAL_HOST_IP + "antiDdosSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ddos: JSON.stringify(ddos) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:812 ====
+    var url = LOCAL_HOST_IP + "antiDdosSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ddos: JSON.stringify(ddos) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+function timestampToTime(timestamp, targetTimezone) {
+    timestamp = timestamp ? timestamp : null;
+    let date = new Date(timestamp * 1000);//时间戳为10位需*1000，时间戳为13位的话不需乘1000
+    let localTimeZone = date.getTimezoneOffset();
+==== browser_auto/settings.js:884 ====
+        alert(I18N("j", "psdEmpty"));
+        return;
+    }
+
+    if (!isNumberOrLetter(newpsd) || !isNumberOrLetter(newpsd)) {
+        alert(I18N("j", "psdCharacters"));
+        return;
+    }
+
+    if ($.trim(newpsd).length < 4 || $.trim(newpsd).length > 20 || $.trim(newpsdsec).length < 4 || $.trim(newpsdsec).length > 20) {
+        alert(I18N("j", "numLength"));
+        return;
+    }
+
+    if ($.trim(newpsd) === $.trim(newpsdsec)) {
+        var modifyparam = {
+            "username": myUsername,
+            "password": newpsd
+        };
+
+        var url = LOCAL_HOST_IP + "quickSetUser";
+        $.ajax({
+            url: url,
+            dataType: "jsonp",
+            data: { modifyparam: JSON.stringify(modifyparam) },
+            async: false,
+            cache: false,
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+                xhr.setRequestHeader("Expires", "-1");
+                xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+==== browser_auto/settings.js:893 ====
+    if ($.trim(newpsd).length < 4 || $.trim(newpsd).length > 20 || $.trim(newpsdsec).length < 4 || $.trim(newpsdsec).length > 20) {
+        alert(I18N("j", "numLength"));
+        return;
+    }
+
+    if ($.trim(newpsd) === $.trim(newpsdsec)) {
+        var modifyparam = {
+            "username": myUsername,
+            "password": newpsd
+        };
+
+        var url = LOCAL_HOST_IP + "quickSetUser";
+        $.ajax({
+            url: url,
+            dataType: "jsonp",
+            data: { modifyparam: JSON.stringify(modifyparam) },
+            async: false,
+            cache: false,
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+                xhr.setRequestHeader("Expires", "-1");
+                xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+                xhr.setRequestHeader("Pragma", "no-cache");
+            },
+            success: function (data) {
+                console.log("data = ", data);
+                var state = data.state;
+                console.log("state " + state);
+                if (state === 1) {
+                    alert(I18N("j", "setSuccess"));
+                    document.getElementById("setting_username").value = "";
+==== browser_auto/settings.js:1017 ====
+        let ip = cells[1].innerHTML.toString();
+        let download = cells[2].innerHTML;
+        let upload = cells[3].innerHTML;
+        limitList.push({ "ip": ip, "download": parseInt(download), "upload": parseInt(upload) });
+    }
+
+    var qos =
+    {
+        "qosEnabled": qosEnabled,
+        "limitList": limitList,
+    }
+    var url = LOCAL_HOST_IP + "qosLimitSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { qos: JSON.stringify(qos) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var state = content.state;
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+==== browser_auto/settings.js:1138 ====
+    }
+
+    if (start < 2 || start > 254 || end < 2 || end > 254) {
+        alert(I18N("j", "dhcpRange"));
+        return;
+    }
+
+    if (start >= end) {
+        alert(I18N("j", "dhcpAdds"));
+        return;
+    }
+
+    var dhcpStart = ipaddr1 + "." + ipaddr2 + "." + ipaddr3 + "." + start;
+    var dhcpEnd = ipaddr1 + "." + ipaddr2 + "." + ipaddr3 + "." + end;
+
+    var param =
+    {
+        "lan_ipaddr": dhcpIpaddr,
+        "dhcpStart": dhcpStart,
+        "dhcpEnd": dhcpEnd
+    };
+
+    var url = LOCAL_HOST_IP + "changeDhcpCfg";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { dhcpCfg: JSON.stringify(param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+==== browser_auto/settings.js:1149 ====
+
+    var dhcpStart = ipaddr1 + "." + ipaddr2 + "." + ipaddr3 + "." + start;
+    var dhcpEnd = ipaddr1 + "." + ipaddr2 + "." + ipaddr3 + "." + end;
+
+    var param =
+    {
+        "lan_ipaddr": dhcpIpaddr,
+        "dhcpStart": dhcpStart,
+        "dhcpEnd": dhcpEnd
+    };
+
+    var url = LOCAL_HOST_IP + "changeDhcpCfg";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { dhcpCfg: JSON.stringify(param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            if (state === 1) {
+                alert(I18N("j", "zRebootIntroduce"));
+                logOut();
+==== browser_auto/settings.js:1160 ====
+    var url = LOCAL_HOST_IP + "changeDhcpCfg";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { dhcpCfg: JSON.stringify(param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            if (state === 1) {
+                alert(I18N("j", "zRebootIntroduce"));
+                logOut();
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        },
+        complete: function(XMLHttpRequest, state) {
+            window.location.href = "http://" + dhcpIpaddr;
+        }
+    });
+}
+
+//DHCP页面取消
+==== browser_auto/settings.js:1209 ====
+        document.getElementById("suLatestVersion").innerHTML = I18N("j", "suLatestVersion");
+        document.getElementById("button_detectVersion").style.display = "block";
+        document.getElementById("button_onLineUpdate").style.display = "none";
+        alert(I18N("j", "updateLowBattery"));
+    } else {
+        document.getElementById("suLatestVersion").innerHTML = I18N("j", "suLatestVersion2");
+        document.getElementById("button_detectVersion").style.display = "none";
+        document.getElementById("button_onLineUpdate").style.display = "block";
+        alert(I18N("j", "suLatestVersion2"));
+    }
+
+}
+
+function onLineUpdate() {
+    alert(I18N("j", "updating"));
+    var updateParam =
+    {
+        "newVersion": newVersion,
+        "downloadAddr": downloadAddr,
+        "sha256sum": sha256sum
+    };
+
+    var url = LOCAL_HOST_IP + "onlineUpdate";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { updateParam: JSON.stringify(updateParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+==== browser_auto/settings.js:1220 ====
+}
+
+function onLineUpdate() {
+    alert(I18N("j", "updating"));
+    var updateParam =
+    {
+        "newVersion": newVersion,
+        "downloadAddr": downloadAddr,
+        "sha256sum": sha256sum
+    };
+
+    var url = LOCAL_HOST_IP + "onlineUpdate";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { updateParam: JSON.stringify(updateParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            if (state === 1) {
+                alert(I18N("j", "updateSuccess"));
+                logOut();
+==== browser_auto/settings.js:1231 ====
+    var url = LOCAL_HOST_IP + "onlineUpdate";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { updateParam: JSON.stringify(updateParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            if (state === 1) {
+                alert(I18N("j", "updateSuccess"));
+                logOut();
+            } else {
+                alert(I18N("j", "updateFail"));
+            }
+        }
+    });
+}
+
+//获取路由器页面信息回调
+function setRouterValue(content) {
+    var xml = content;
+    console.log("sysinfo xml:", xml);
+==== browser_auto/settings.js:1445 ====
+    var status;
+    if ($('#system_log_status').is(':checked')) {
+        status = 1
+    } else {
+        status = 0
+    }
+
+    var logSet = {
+        "status": status
+    }
+
+    var url = LOCAL_HOST_IP + "systemLogSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { logSet: JSON.stringify(logSet) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+==== browser_auto/settings.js:1456 ====
+    var url = LOCAL_HOST_IP + "systemLogSet";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { logSet: JSON.stringify(logSet) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+var ntp_zone_index = 4;
+
+function ntp_entry(name, value) {
+    this.name = name;
+==== browser_auto/settings.js:1545 ====
+        send_proto="udp";
+    }
+
+    if (!isIPv4(mintip)) {
+        alert(I18N("j", "portIpError"));
+        setStatus = false;
+        return false;
+    }
+    if (!isNumber(mexport) || !isNumber(mintport)) {
+        alert(I18N("j", "portNumberError"));
+        setStatus = false;
+        return false;
+    }
+    setStatus = true;
+
+    var portParam = {
+        "mprotocol": send_proto,
+        "mexport": mexport,
+        "mintport": mintport,
+        "mintip": mintip,
+    }
+
+    var url = LOCAL_HOST_IP + "setPortInfo";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { portParam: JSON.stringify(portParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+==== browser_auto/settings.js:1556 ====
+        return false;
+    }
+    setStatus = true;
+
+    var portParam = {
+        "mprotocol": send_proto,
+        "mexport": mexport,
+        "mintport": mintport,
+        "mintip": mintip,
+    }
+
+    var url = LOCAL_HOST_IP + "setPortInfo";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { portParam: JSON.stringify(portParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+==== browser_auto/settings.js:1568 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { portParam: JSON.stringify(portParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+function getPortInfo() {
+    console.log("getPortINfo");
+    stone_getXMLCfg("getPortInfo", port_callback);
+}
+==== browser_auto/settings.js:1676 ====
+    port_table_click();
+    console.log("btn1click");
+    var curindex = select_index - 1;
+    is_update=1;
+    console.log("curindex="+curindex);
+    addPort(curindex);
+}
+
+function deletPortClick(){
+    port_table_click();
+    var curindex = select_index-1;
+    if(curindex<=0){
+        curindex=0;
+    }
+
+    var deleParam = {
+        "dele_index": curindex,
+    }
+
+    var url = LOCAL_HOST_IP + "delePortInfo";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { deleParam: JSON.stringify(deleParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+==== browser_auto/settings.js:1684 ====
+function deletPortClick(){
+    port_table_click();
+    var curindex = select_index-1;
+    if(curindex<=0){
+        curindex=0;
+    }
+
+    var deleParam = {
+        "dele_index": curindex,
+    }
+
+    var url = LOCAL_HOST_IP + "delePortInfo";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { deleParam: JSON.stringify(deleParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+==== browser_auto/settings.js:1696 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { deleParam: JSON.stringify(deleParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+
+    layer.close(portIndexOpen);
+    document.getElementById("add_port").style.display = "none";
+    stone_getXMLCfg("getPortInfo", port_callback);
+}
+
+==== browser_auto/network.js:384 ====
+        // 关闭开关
+        console.log("set esimStatus false");
+        document.getElementById("esimStatus").checked = false;
+    }
+}
+function esim_changed() {
+    console.log("sim_exist：" + sim_exist);
+    if (0 == sim_exist) {
+        alert(I18N("j", "noExtendSIM"));
+        document.getElementById("esimStatus").checked = true;
+        return
+    }
+    let esimEnable = document.getElementById("esimStatus").checked ? 1 : 0;
+    console.log("esim_changed esimEnable = ", esimEnable);
+
+    var esim_enable_param =
+    {
+        "esimEnable": esimEnable
+    }
+    console.log("esim_changed json: ", JSON.stringify(esim_enable_param));
+
+    var url = LOCAL_HOST_IP + "esim_enable";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+==== browser_auto/network.js:388 ====
+}
+function esim_changed() {
+    console.log("sim_exist：" + sim_exist);
+    if (0 == sim_exist) {
+        alert(I18N("j", "noExtendSIM"));
+        document.getElementById("esimStatus").checked = true;
+        return
+    }
+    let esimEnable = document.getElementById("esimStatus").checked ? 1 : 0;
+    console.log("esim_changed esimEnable = ", esimEnable);
+
+    var esim_enable_param =
+    {
+        "esimEnable": esimEnable
+    }
+    console.log("esim_changed json: ", JSON.stringify(esim_enable_param));
+
+    var url = LOCAL_HOST_IP + "esim_enable";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+==== browser_auto/network.js:394 ====
+        return
+    }
+    let esimEnable = document.getElementById("esimStatus").checked ? 1 : 0;
+    console.log("esim_changed esimEnable = ", esimEnable);
+
+    var esim_enable_param =
+    {
+        "esimEnable": esimEnable
+    }
+    console.log("esim_changed json: ", JSON.stringify(esim_enable_param));
+
+    var url = LOCAL_HOST_IP + "esim_enable";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("esim_changed obj: " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("esim_changed state: " + state);
+            if (state == 1) {
+                alert(I18N("j", "esimSetSuccess"));
+==== browser_auto/network.js:405 ====
+    var url = LOCAL_HOST_IP + "esim_enable";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            console.log("esim_changed obj: " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("esim_changed state: " + state);
+            if (state == 1) {
+                alert(I18N("j", "esimSetSuccess"));
+            } else if (state == 2) {
+                alert(I18N("j", "esimSetting"));
+                stone_getXMLCfg("esim_status", getESIMStatus);
+            } else {
+                alert(I18N("j", "setFail"));
+                stone_getXMLCfg("esim_status", getESIMStatus);
+            }
+        }
+    });
+}
+
+==== browser_auto/network.js:471 ====
+function dataLimitSet() {
+    let dataLimit = parseInt($("#nDataLimit").val());
+    let dataLimitEnabled;
+
+    if (window.isNaN(dataLimit) || dataLimit == 0) {
+        alert(I18N("j", "limitNumErr"));
+        return;
+    }
+
+    if ($('#nDataLimitEnabled').is(':checked')) {
+        dataLimitEnabled = 1;
+    } else {
+        dataLimitEnabled = 0;
+    }
+
+    var data_usage_param =
+    {
+        "allowanceData": dataLimitEnabled,
+        "dataLimit": dataLimit
+    }
+
+    var url = LOCAL_HOST_IP + "jsonp_datausage_set";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { data_usage_param: JSON.stringify(data_usage_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+==== browser_auto/network.js:481 ====
+        dataLimitEnabled = 1;
+    } else {
+        dataLimitEnabled = 0;
+    }
+
+    var data_usage_param =
+    {
+        "allowanceData": dataLimitEnabled,
+        "dataLimit": dataLimit
+    }
+
+    var url = LOCAL_HOST_IP + "jsonp_datausage_set";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { data_usage_param: JSON.stringify(data_usage_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state == 1) {
+==== browser_auto/network.js:493 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { data_usage_param: JSON.stringify(data_usage_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state == 1) {
+                stone_getXMLCfg("datausagestatus", dataLimitGet);
+                // networkIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getMobileCfg\', setNetworkValue)",0)',1000*5);
+                // resetNetworkStatusTimeoutId = setTimeout("resetNetworkStatus()",1000*21);
+                alert(I18N("j", "setSuccess"));
+            } else if (state == 2) {
+                stone_getXMLCfg("datausagestatus", dataLimitGet);
+                alert(I18N("j", "limitNumErr2"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+==== browser_auto/network.js:517 ====
+                stone_getXMLCfg("datausagestatus", dataLimitGet);
+                alert(I18N("j", "limitNumErr2"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+
+}
+
+function dataClear() {
+    var url = LOCAL_HOST_IP + "jsonp_datausage_clean";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state == 1) {
+==== browser_auto/network.js:529 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state == 1) {
+                stone_getXMLCfg("datausagestatus", dataUsedGet);
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+// sms发送短信
+function smsSend() {
+    var receiver = $("#nFillRecipient")[0].value;
+    var content = $("#nEnterMsg")[0].value;
+==== browser_auto/network.js:561 ====
+    if (!isMobileNum(receiver)) {
+        alert(I18N("j", "mobileNumErr"));
+        return;
+    }
+
+    console.log("content.length:" + content.length);
+    if (content.length == 0 || content.length > 160) {
+        alert(I18N("j", "smsgLength"));
+        return;
+    }
+
+    var sms = {
+        "phone_number": receiver,
+        "content": content
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "sendMSG";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { sendMSG: JSON.stringify(sms) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+==== browser_auto/network.js:566 ====
+    console.log("content.length:" + content.length);
+    if (content.length == 0 || content.length > 160) {
+        alert(I18N("j", "smsgLength"));
+        return;
+    }
+
+    var sms = {
+        "phone_number": receiver,
+        "content": content
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "sendMSG";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { sendMSG: JSON.stringify(sms) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            var state = obj.state;
+            if (state === 1) {
+                alert(I18N("j", "sendSuccess"));
+                $("#nFillRecipient").val("");
+                $("#nEnterMsg").val("");
+==== browser_auto/network.js:653 ====
+        return false;
+    }
+    if (!checkAPNInput(apnType, I18N("j", "nAPNType"))) {
+        return false;
+    }
+
+    if(authType==="0"){
+        console.log("no need user pwd,authType is:",authType);
+    }
+
+    if (apn === "" || apnType === "") {
+        alert(I18N("j", "unfilledData"));
+        return false;
+    }
+
+    var apnParam = {
+        "apn": apn,
+        "apnType": apnType,
+        "user": user,
+        "password": password,
+        "authType": parseInt(authType),
+        "normalProtocol": parseInt(normalProtocol),
+        "roamingProtocol": parseInt(roamingProtocol)
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "sendApn";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { apnParam: JSON.stringify(apnParam) },
+        async: false,
+==== browser_auto/network.js:662 ====
+
+    if (apn === "" || apnType === "") {
+        alert(I18N("j", "unfilledData"));
+        return false;
+    }
+
+    var apnParam = {
+        "apn": apn,
+        "apnType": apnType,
+        "user": user,
+        "password": password,
+        "authType": parseInt(authType),
+        "normalProtocol": parseInt(normalProtocol),
+        "roamingProtocol": parseInt(roamingProtocol)
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "sendApn";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { apnParam: JSON.stringify(apnParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("sendApn:",content);
+==== browser_auto/network.js:667 ====
+
+    var apnParam = {
+        "apn": apn,
+        "apnType": apnType,
+        "user": user,
+        "password": password,
+        "authType": parseInt(authType),
+        "normalProtocol": parseInt(normalProtocol),
+        "roamingProtocol": parseInt(roamingProtocol)
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "sendApn";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { apnParam: JSON.stringify(apnParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("sendApn:",content);
+            var obj = content;
+            var state = obj.state;
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+==== browser_auto/network.js:731 ====
+function unlockPinNew() {
+    var PINNum = $("#pin_num").val();
+
+    if (PINNum === "") {
+        alert(I18N("j", "pinEmpty"));
+        return false;
+    }
+    if (PINNum.length<4 ) {
+        alert(I18N("j","pinLengthError"));
+        return false;
+    }
+
+    var pin = {
+        "pin": PINNum.toString(),
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "unlockPin";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { pin: JSON.stringify(pin) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        /*
+        success: function (content) {
+==== browser_auto/network.js:736 ====
+        return false;
+    }
+    if (PINNum.length<4 ) {
+        alert(I18N("j","pinLengthError"));
+        return false;
+    }
+
+    var pin = {
+        "pin": PINNum.toString(),
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "unlockPin";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { pin: JSON.stringify(pin) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        /*
+        success: function (content) {
+            var state = content.state;
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+==== browser_auto/network.js:802 ====
+
+function chanclePin() {
+    $("#pin_num").val("");
+    stone_getXMLCfg("getPinLock", setPinValue);
+}
+
+//USSD页面数据上传
+function sendUssd() {
+    var ussdCode = $("#nUssdCode").val();
+
+    if (ussdCode.length < 3 || ussdCode.length > 16) {
+        alert(I18N("j", "ussdCodeErr"));
+        return false;
+    }
+
+    var ussdParam = {
+        "ussd_number": ussdCode.replace('/#/g', "%23")
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "ussdsend";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ussd_param: JSON.stringify(ussdParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+==== browser_auto/network.js:805 ====
+    stone_getXMLCfg("getPinLock", setPinValue);
+}
+
+//USSD页面数据上传
+function sendUssd() {
+    var ussdCode = $("#nUssdCode").val();
+
+    if (ussdCode.length < 3 || ussdCode.length > 16) {
+        alert(I18N("j", "ussdCodeErr"));
+        return false;
+    }
+
+    var ussdParam = {
+        "ussd_number": ussdCode.replace('/#/g', "%23")
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "ussdsend";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ussd_param: JSON.stringify(ussdParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        // success: function (content) {
+        //     console.log("issucess state " + content);
+==== browser_auto/network.js:810 ====
+    var ussdCode = $("#nUssdCode").val();
+
+    if (ussdCode.length < 3 || ussdCode.length > 16) {
+        alert(I18N("j", "ussdCodeErr"));
+        return false;
+    }
+
+    var ussdParam = {
+        "ussd_number": ussdCode.replace('/#/g', "%23")
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "ussdsend";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ussd_param: JSON.stringify(ussdParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        // success: function (content) {
+        //     console.log("issucess state " + content);
+        //     var obj = content;
+        //     console.log("state " + JSON.stringify(obj));
+        //     var state = obj.state;
+        //     console.log("state " + state);
+        //     if (state === 1) {
+==== browser_auto/network.js:822 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ussd_param: JSON.stringify(ussdParam) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        // success: function (content) {
+        //     console.log("issucess state " + content);
+        //     var obj = content;
+        //     console.log("state " + JSON.stringify(obj));
+        //     var state = obj.state;
+        //     console.log("state " + state);
+        //     if (state === 1) {
+        //         clearInterval(ussdIntervalId);
+        //         stone_getXMLCfg("ussdback", getUssdReply);
+        //         ussdIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getUssdReply\', getUssdReply)",0)', 1000 * 5);
+        //         setTimeout("clearInterval(ussdIntervalId)", 1000 * 31)
+        //         alert(I18N("j", "setSuccess"));
+        //     } else {
+        //         alert(I18N("j", "setFail"));
+        //     }
+        // }
+        success: function (content) {
+            console.log("ussd send : " + content);
+            var ret = $(content).find("ussdResult").text();
+==== browser_auto/network.js:877 ====
+    if (selected.length > 0) {
+        var deleteList = new Array();
+        for (let i = 0; i < selected.length; i++) {
+            let param = {
+                "id": selected[i].message_id
+            }
+            deleteList.push(param);
+        }
+        console.log(deleteList);
+
+        var data = { "data": deleteList };
+
+        $.ajax({
+            url: LOCAL_HOST_IP + "DeleteList",
+            dataType: "jsonp",
+            data: { deleList: JSON.stringify(data) },
+            async: false,
+            cache: false,
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+                xhr.setRequestHeader("Expires", "-1");
+                xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+                xhr.setRequestHeader("Pragma", "no-cache");
+            },
+            success: function (data) {
+                if (data.state === 1) {
+                    alert(I18N("j", "deleteSuccess"));
+                    checkNetworkMenu("#inbox");
+                } else {
+                    alert(I18N("j", "deleteFail"));
+                }
+==== browser_auto/network.js:955 ====
+    //$("#net_simid").val(simint);
+    $("#net_simid").val(simint);
+//$(document).ready(function () {
+//	console.log("setSimIdValue ready simindex:", simindex);
+//		$("#net_simid").val(simint);
+ //   })
+
+}
+
+function setSimId() {
+    var id = $("#net_simid").val();
+	console.log("setSimId,id:", id);
+    var setId = {
+        "simid": parseInt(id),
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "jsonp_dual_esim_set";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { set_id: JSON.stringify(setId) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+==== browser_auto/network.js:960 ====
+ //   })
+
+}
+
+function setSimId() {
+    var id = $("#net_simid").val();
+	console.log("setSimId,id:", id);
+    var setId = {
+        "simid": parseInt(id),
+    }
+    //var wanPram = "wanCfg="+JSON.stringify(wanCfg);
+    var url = LOCAL_HOST_IP + "jsonp_dual_esim_set";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { set_id: JSON.stringify(setId) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+==== browser_auto/network.js:972 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { set_id: JSON.stringify(setId) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+var curpageClient = 1;
+var totalpageClient = 1;
+var select_index=0;
+function switchPhonebookPage(flag) {
+==== browser_auto/menu.js:1148 ====
+    if (DISPLAY_WIFI_2G == "block") {
+        var info2G =
+        {
+            "username": ssid2,
+            "password": Newstr,
+            "wifitype": parseInt(security2),
+            "wifimode": SWITCH_WIFI_2G,
+            "wifimodeaction": status2,
+            "wifihide": hide2,
+            "wifichannel": channel2,
+            "maxcount": max2
+        }
+        $.ajax({
+            url: LOCAL_HOST_IP + "24g_wifi_info_set",
+            dataType: "jsonp",
+            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+            async: false,
+            cache: false,
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+                xhr.setRequestHeader("Expires", "-1");
+                xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+                xhr.setRequestHeader("Pragma", "no-cache");
+            },
+            success: function (content) {
+                console.log("issucess state " + content);
+                var obj = content;
+                state2 = obj.state;
+            }
+        });
+
+==== browser_auto/menu.js:1181 ====
+    if (DISPLAY_WIFI_5G == "block") {
+        var info5G =
+        {
+            "username": ssid5,
+            "password": Newstr4,
+            "wifitype": parseInt(security5),
+            "wifimode": SWITCH_WIFI_5G,
+            "wifimodeaction": status5,
+            "wifihide": hide5,
+            "wifichannel": channel5,
+            "maxcount": max5
+        }
+        $.ajax({
+            url: LOCAL_HOST_IP + "5g_wifi_info_set",
+            dataType: "jsonp",
+            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+            async: false,
+            cache: false,
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+                xhr.setRequestHeader("Expires", "-1");
+                xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+                xhr.setRequestHeader("Pragma", "no-cache");
+            },
+            success: function (content) {
+                console.log("issucess state " + content);
+                var obj = content;
+                state5 = obj.state;
+            }
+        });
+    }
+==== browser_auto/menu.js:1233 ====
+    $("#access_type").val(wanType);
+}
+
+//internet页面数据修改上传
+function changeWanCfg() {
+    var wanType = $("#access_type").val();
+
+    var wanCfg =
+    {
+        "mode": parseInt(wanType)
+    }
+    var url = LOCAL_HOST_IP + "ethernet_set";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { ethernet: JSON.stringify(wanCfg) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            var obj = content;
+            var state = obj.state;
+            if (state == 0) {
+                alert(I18N("j", "setFail"));
+            } else if (state == 1) {
+                alert(I18N("j", "iLanToast"));
+==== browser_auto/menu.js:1431 ====
+    } else {
+        mobileEnable = 0;
+    }
+    var netType = parseInt($("#network_netType").val());
+
+    var changeNetwork =
+    {
+        "isdataopen": mobileEnable,
+        "type": netType
+    }
+
+    var url = LOCAL_HOST_IP + "changeNetwork";
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { changeNetwork: JSON.stringify(changeNetwork) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+==== browser_auto/menu.js:1443 ====
+    $.ajax({
+        url: url,
+        dataType: "jsonp",
+        data: { changeNetwork: JSON.stringify(changeNetwork) },
+        async: false,
+        cache: false,
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader("Authorization", getAuthHeader("GET"));
+            xhr.setRequestHeader("Expires", "-1");
+            xhr.setRequestHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+            xhr.setRequestHeader("Pragma", "no-cache");
+        },
+        success: function (content) {
+            console.log("issucess state " + content);
+            var obj = content;
+            console.log("state " + JSON.stringify(obj));
+            var state = obj.state;
+            console.log("state " + state);
+            if (state === 1) {
+                stone_getXMLCfg("internetconn", setNetworkValue);
+                // networkIntervalId = setInterval('setTimeout("stone_getXMLCfg(\'getMobileCfg\', setNetworkValue)",0)', 1000 * 5);
+                // resetNetworkStatusTimeoutId = setTimeout("resetNetworkStatus()", 1000 * 21);
+                alert(I18N("j", "setSuccess"));
+            } else {
+                alert(I18N("j", "setFail"));
+            }
+        }
+    });
+}
+
+var curpageClient = 1;
+==== browser_auto/js_hits.txt:53 ====
+browser_auto/ajax_calls.js:1097:        processData: false,
+browser_auto/ajax_calls.js:1124:        data: FileData,
+browser_auto/ajax_calls.js:1148:        processData: false,
+browser_auto/ajax_calls.js:1175:        data: FileData,
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+==== browser_auto/js_hits.txt:54 ====
+browser_auto/ajax_calls.js:1124:        data: FileData,
+browser_auto/ajax_calls.js:1148:        processData: false,
+browser_auto/ajax_calls.js:1175:        data: FileData,
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+==== browser_auto/js_hits.txt:55 ====
+browser_auto/ajax_calls.js:1148:        processData: false,
+browser_auto/ajax_calls.js:1175:        data: FileData,
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+==== browser_auto/js_hits.txt:56 ====
+browser_auto/ajax_calls.js:1175:        data: FileData,
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+==== browser_auto/js_hits.txt:57 ====
+browser_auto/ajax_calls.js:1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+==== browser_auto/js_hits.txt:58 ====
+browser_auto/ajax_calls.js:1204:        processData: false,
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+==== browser_auto/js_hits.txt:59 ====
+browser_auto/ajax_calls.js:1208:        data: xmlData,
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+==== browser_auto/js_hits.txt:60 ====
+browser_auto/ajax_calls.js:1287:        data: {
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+==== browser_auto/js_hits.txt:61 ====
+browser_auto/ajax_calls.js:1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+==== browser_auto/js_hits.txt:62 ====
+browser_auto/ajax_calls.js:1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+==== browser_auto/js_hits.txt:63 ====
+browser_auto/ajax_calls.js:1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+==== browser_auto/js_hits.txt:64 ====
+browser_auto/ajax_calls.js:1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+==== browser_auto/js_hits.txt:65 ====
+browser_auto/ajax_calls.js:1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+browser_auto/ajax_calls.js:1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+browser_auto/ajax_calls.js:1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+==== browser_auto/js_hits.txt:68 ====
+browser_auto/settings.js:384:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:445:        data: { wpsConf: JSON.stringify(wpsConf) },
+browser_auto/settings.js:525:        data: { selecttimezone: JSON.stringify(selecttimezone) },
+browser_auto/settings.js:597:        data: { macList: JSON.stringify(macList) },
+browser_auto/settings.js:681:        data: { ipList: JSON.stringify(ipList) },
+browser_auto/settings.js:750:        data: { urlList: JSON.stringify(urlList) },
+browser_auto/settings.js:801:        data: { ddos: JSON.stringify(ddos) },
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+==== browser_auto/js_hits.txt:75 ====
+browser_auto/settings.js:893:            data: { modifyparam: JSON.stringify(modifyparam) },
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+==== browser_auto/js_hits.txt:76 ====
+browser_auto/settings.js:1017:        data: { qos: JSON.stringify(qos) },
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+==== browser_auto/js_hits.txt:77 ====
+browser_auto/settings.js:1149:        data: { dhcpCfg: JSON.stringify(param) },
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+==== browser_auto/js_hits.txt:78 ====
+browser_auto/settings.js:1220:        data: { updateParam: JSON.stringify(updateParam) },
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+==== browser_auto/js_hits.txt:79 ====
+browser_auto/settings.js:1445:        data: { logSet: JSON.stringify(logSet) },
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:80 ====
+browser_auto/settings.js:1556:        data: { portParam: JSON.stringify(portParam) },
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:81 ====
+browser_auto/settings.js:1591:    console.log("port_callback arrayTableData:", arrayTableData);
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:82 ====
+browser_auto/settings.js:1613:    console.log("getPortDataRow data:", data);
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:83 ====
+browser_auto/settings.js:1684:        data: { deleParam: JSON.stringify(deleParam) },
+browser_auto/network.js:83:                    data: { pageIndex: 1 },
+browser_auto/network.js:120:                            data: { pageIndex: page },
+browser_auto/network.js:139:                            , data: smsList
+browser_auto/network.js:184:                    data: { page: 1 },
+browser_auto/network.js:215:                            , method: "post"
+browser_auto/network.js:226:                            , parseData: function (res) { //将原始数据解析成 table 组件所规定的数据
+browser_auto/network.js:394:        data: { esim_enable_param: JSON.stringify(esim_enable_param) },
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:91 ====
+browser_auto/network.js:481:        data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:92 ====
+browser_auto/network.js:517:        //data: { data_usage_param: JSON.stringify(data_usage_param) },
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:93 ====
+browser_auto/network.js:566:        data: { sendMSG: JSON.stringify(sms) },
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },
+==== browser_auto/js_hits.txt:94 ====
+browser_auto/network.js:667:        data: { apnParam: JSON.stringify(apnParam) },
+browser_auto/network.js:736:        data: { pin: JSON.stringify(pin) },
+browser_auto/network.js:810:        data: { ussd_param: JSON.stringify(ussdParam) },
+browser_auto/network.js:877:            data: { deleList: JSON.stringify(data) },
+browser_auto/network.js:960:        data: { set_id: JSON.stringify(setId) },
+browser_auto/wifi.js:33:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/wifi.js:49:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/wifi.js:79:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:166:                data: { wifi_type: wifi_type },
+browser_auto/menu.js:191:                data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:217:                    data: { act_mode: SWITCH_WIFI_2G },
+browser_auto/menu.js:237:                    data: { act_mode: SWITCH_WIFI_5G },
+browser_auto/menu.js:1148:            data: { '24g_wifi_info_set': JSON.stringify(info2G) },
+browser_auto/menu.js:1181:            data: { '5g_wifi_info_set': JSON.stringify(info5G) },
+browser_auto/menu.js:1233:        data: { ethernet: JSON.stringify(wanCfg) },
+browser_auto/menu.js:1431:        data: { changeNetwork: JSON.stringify(changeNetwork) },

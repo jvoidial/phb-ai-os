@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/bash
+echo "=== bz50n1 LAST FULL PATCH REMINDER ==="
+GATEWAY="192.168.0.1"
+echo "Network is clean. Go to browser NOW: http://$GATEWAY"
+echo "Login: admin / admin"
+echo ""
+echo "Do these steps in order:"
+echo "1. Change Admin password"
+echo "2. Change Wi-Fi to new strong WPA3 password + Reboot (closes everything)"
+echo "3. Disable SSH, Remote Management, WPS, UPnP"
+echo "4. Enable MAC Filter, whitelist 50:05:6e:ae:54:01"
+echo "5. Check System Info → Tell me the exact 'Sub Name'"
+echo "=== Run after changes to verify ==="

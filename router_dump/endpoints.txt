@@ -1,0 +1,23 @@
+23:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+76:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+109:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+150:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+198:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+238:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+280:    // url = host + 'xml_action.cgi?Action=logout';
+343:    url = window.location.protocol + "//" + window.location.host + "/xml_action.cgi?method=get&module=duster&file=wan";
+466:    url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName + Date.parse(new Date());
+498:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+532:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+749:    url = host + 'xml_action.cgi?method=get&file=' + xmlName;
+781:    url = host + 'xml_action.cgi?method=get&file=' + file + "&command=" + command;
+804:    var url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+824:    var url = host + 'xml_action.cgi?method=get&module=duster&file=' + xmlName;
+1197:    url = host + 'xml_action.cgi?method=set&module=duster&file=' + xmlName;
+1375:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1392:    strAuthHeader = "Digest " + "username=\"" + username + "\", realm=\"" + Authrealm + "\", nonce=\"" + nonce + "\", uri=\"" + "/cgi/xml_action.cgi" + "\", response=\"" + DigestRes + "\", qop=" + AuthQop + ", nc=" + Authcount + ", cnonce=\"" + AuthCnonce_f + "\"";
+1407:    HA2 = hex_md5(requestType + ":" + "/cgi/xml_action.cgi");
+1424:    strAuthHeader = "username=" + username + "&realm=" + Authrealm + "&nonce=" + nonce + "&uri=/cgi/xml_action.cgi" + "&response=" + DigestRes + "&qop=" + AuthQop + "&nc=" + Authcount + "&cnonce=" + AuthCnonce_f;
+1765:    HA2 = hex_md5(AuthMethod + ":" + "/cgi/xml_action.cgi");
+1791:            setResponse = "/xml_action.cgi?Action=Upload&file=upgrade&command="
+1793:            setResponse = "/xml_action.cgi?Action=Upload&file=backfile&config_backup="
