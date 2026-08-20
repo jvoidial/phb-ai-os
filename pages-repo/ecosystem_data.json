@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-08-20T04:23:52.360608+00:00",
+  "ecosystem": {
+    "wallet": "0xA7AE3C7b8e539447094b0Bb517F60EaBcf6bCddF",
+    "ens": "laddercoin.base.eth",
+    "vault": "0xfAcb5905E1E592D69a2AE0aFf6F82330c07e4312",
+    "index": {
+      "weights": {
+        "PENNIES": 40,
+        "SGUIDE": 30,
+        "VDOO": 20,
+        "WBTC": 10
+      },
+      "pidx": "0xa36E026FC453880537e10d21fC139439bD2702fc"
+    }
+  },
+  "tokens": {
+    "SGUIDE": {
+      "address": "0xb50DCEb0570557B9B7FE43D8cBDc9B3457D3dc5a",
+      "symbol": "SGUIDE",
+      "name": "SPIRIT GUIDE\u221e",
+      "supply": 10000000000000,
+      "burn": false,
+      "verified": true,
+      "renounced": true,
+      "pool": "V2",
+      "dex": "https://dexscreener.com/base/0xb50DCEb0570557B9B7FE43D8cBDc9B3457D3dc5a",
+      "basescan": "https://basescan.org/token/0xb50DCEb0570557B9B7FE43D8cBDc9B3457D3dc5a",
+      "uniswap": "https://app.uniswap.org/swap?chain=base&outputCurrency=0xb50DCEb0570557B9B7FE43D8cBDc9B3457D3dc5a"
+    },
+    "VDOO": {
+      "address": "0x38e4f08D08b4D772A7B75669C356b4749dd2d30b",
+      "symbol": "VDOO",
+      "name": "VOUDOO\u221e",
+      "supply": 100000000000000,
+      "burn": false,
+      "verified": true,
+      "renounced": true,
+      "pool": "V2",
+      "dex": "https://dexscreener.com/base/0x38e4f08D08b4D772A7B75669C356b4749dd2d30b",
+      "basescan": "https://basescan.org/token/0x38e4f08D08b4D772A7B75669C356b4749dd2d30b",
+      "uniswap": "https://app.uniswap.org/swap?chain=base&outputCurrency=0x38e4f08D08b4D772A7B75669C356b4749dd2d30b"
+    },
+    "PENNIES": {
+      "address": "0x2a92CAA3b01E64634e2E95AA533a5570a76c19A7",
+      "symbol": "\u2713",
+      "name": "PENNIES CHEQ",
+      "supply": 990000000000000,
+      "burn": true,
+      "burn_rate": "1%",
+      "verified": true,
+      "renounced": true,
+      "pool": "V2",
+      "dex": "https://dexscreener.com/base/0x2a92CAA3b01E64634e2E95AA533a5570a76c19A7",
+      "basescan": "https://basescan.org/token/0x2a92CAA3b01E64634e2E95AA533a5570a76c19A7",
+      "uniswap": "https://app.uniswap.org/swap?chain=base&outputCurrency=0x2a92CAA3b01E64634e2E95AA533a5570a76c19A7"
+    }
+  },
+  "resonance": {
+    "description": "FPI Full Simulation",
+    "growth_rate": "20% monthly",
+    "share": "10%",
+    "milestones": {
+      "58_months": "$1,000,000",
+      "96_months": "$1,000,000,000",
+      "134_months": "$1,000,000,000,000"
+    }
+  }
+}
