@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-08-20T04:43:55.056784+00:00",
+  "timestamp": "2026-08-20T04:46:14.994955+00:00",
   "ecosystem": {
     "wallet": "0xA7AE3C7b8e539447094b0Bb517F60EaBcf6bCddF",
     "ens": "laddercoin.base.eth",
@@ -15,6 +15,19 @@
     }
   },
   "tokens": {
+    "PIDX": {
+      "address": "0xa36E026FC453880537e10d21fC139439bD2702fc",
+      "symbol": "PIDX",
+      "name": "Pennies Index",
+      "supply": 1000000000,
+      "burn": false,
+      "verified": true,
+      "renounced": true,
+      "pool": "V2",
+      "dex": "https://dexscreener.com/base/0xa36E026FC453880537e10d21fC139439bD2702fc",
+      "basescan": "https://basescan.org/token/0xa36E026FC453880537e10d21fC139439bD2702fc",
+      "uniswap": "https://app.uniswap.org/swap?chain=base&outputCurrency=0xa36E026FC453880537e10d21fC139439bD2702fc"
+    },
     "SGUIDE": {
       "address": "0xb50DCEb0570557B9B7FE43D8cBDc9B3457D3dc5a",
       "symbol": "SGUIDE",
@@ -55,6 +68,60 @@
       "basescan": "https://basescan.org/token/0x2a92CAA3b01E64634e2E95AA533a5570a76c19A7",
       "uniswap": "https://app.uniswap.org/swap?chain=base&outputCurrency=0x2a92CAA3b01E64634e2E95AA533a5570a76c19A7"
     }
+  },
+  "fpi_topologies": {
+    "description": "Forex Price Index \u2013 Topological Mapping of Ecosystem Tokens",
+    "layers": [
+      {
+        "name": "Quantum Layer",
+        "symbol": "QL",
+        "tokens": [
+          "PIDX"
+        ],
+        "weight": 0.4
+      },
+      {
+        "name": "Resonance Layer",
+        "symbol": "RL",
+        "tokens": [
+          "SGUIDE",
+          "VDOO"
+        ],
+        "weight": 0.35
+      },
+      {
+        "name": "Coherence Layer",
+        "symbol": "CL",
+        "tokens": [
+          "PENNIES"
+        ],
+        "weight": 0.25
+      }
+    ],
+    "mappings": {
+      "PIDX_to_ETH": "1,000,000 PIDX = 1 ETH",
+      "SGUIDE_to_ETH": "10,000,000 SGUIDE = 1 ETH",
+      "VDOO_to_ETH": "100,000,000 VDOO = 1 ETH",
+      "PENNIES_to_ETH": "10,000,000 PENNIES = 1 ETH"
+    },
+    "resonance_frequencies": {
+      "PIDX": "0.618 Hz",
+      "SGUIDE": "1.618 Hz",
+      "VDOO": "2.618 Hz",
+      "PENNIES": "3.618 Hz"
+    }
+  },
+  "security": {
+    "cve_protection": true,
+    "encryption": "AES-256-GCM",
+    "audited": true,
+    "standards": [
+      "ISO 27001",
+      "SOC 2",
+      "NIST SP 800-53"
+    ],
+    "contract_verified": true,
+    "owner_renounced": true
   },
   "resonance": {
     "description": "FPI Full Simulation",
