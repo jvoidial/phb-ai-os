@@ -1,22 +1,23 @@
-name: Deploy SGUIDE Token
+name: Deploy ERC-20 to Base Mainnet
 
 on:
-  workflow_dispatch:  # manual trigger from GitHub Actions tab
+  push:
+    branches: [main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-        with:
-          submodules: recursive
-
+      - uses: actions/checkout@v4
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
-
-      - name: Deploy ERC-20
+      - name: Deploy Contract
         run: |
-          forge create src/SGUIDE_ERC20.sol:SPIRIT_GUIDE \
+          forge create src/SGUIDE_ERC20.sol:SpiritGuide \
             --rpc-url ${{ secrets.BASE_RPC_URL }} \
             --private-key ${{ secrets.DEPLOYER_KEY }} \
             --broadcast
+      - name: Output deployed address
+        run: |
+          echo "Deployed contract address:"
+          cat broadcast/**/run-latest.json | jq -r '.transactions[] | select(.transactionType=="CREATE") .contractAddress'
