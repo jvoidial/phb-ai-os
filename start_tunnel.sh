@@ -1,10 +1,24 @@
 #!/usr/bin/env bash
-# Expose the local API through a localhost.run SSH tunnel and persist the URL.
+# Expose the local API through a tunnel and persist the public URL.
+# Cloudflare quick tunnel is the default; localhost.run remains a fallback.
 set -uo pipefail
 
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROVIDER="${PHB_TUNNEL_PROVIDER:-cloudflare}"
+
+if [ "$PROVIDER" = "cloudflare" ]; then
+  "$DIR/start_cf_tunnel.sh"
+  rc=$?
+  if [ "$rc" -ne 2 ]; then
+    exit "$rc"
+  fi
+  echo "[tunnel] cloudflared unavailable; falling back to localhost.run" >&2
+fi
+
 PORT="${PHB_API_PORT:-8000}"
-OUT="${PHB_TUNNEL_FILE:-$HOME/.phb/state/tunnel_url.txt}"
-LOG="${PHB_TUNNEL_LOG:-$HOME/.phb/logs/tunnel.log}"
+BASE="${PHB_HOME:-$HOME/.phb}"
+OUT="${PHB_TUNNEL_FILE:-$BASE/state/tunnel_url.txt}"
+LOG="${PHB_TUNNEL_LOG:-$BASE/logs/tunnel.log}"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$LOG")"
 : > "$LOG"
 

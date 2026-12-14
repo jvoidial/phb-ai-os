@@ -81,8 +81,18 @@ a client; run the node on a relay or Android device.
 ## Public tunnel
 
 ```bash
-./start_tunnel.sh          # localhost.run, writes ~/.phb/state/tunnel_url.txt
+./start_tunnel.sh
 cat ~/.phb/state/tunnel_url.txt
 ```
 
-The tunnel exposes port 8000 over HTTPS without opening a router port.
+The default is a Cloudflare quick tunnel. `start_cf_tunnel.sh` downloads the
+right `cloudflared` binary for aarch64/arm64, armv7, or x86_64 on first use, then
+writes the public `https://*.trycloudflare.com` URL to
+`~/.phb/state/tunnel_url.txt`. No Cloudflare account or token is needed.
+
+The tunnel exposes port 8000 over HTTPS without opening a router port. To use
+the older localhost.run SSH path instead:
+
+```bash
+PHB_TUNNEL_PROVIDER=localhostrun ./start_tunnel.sh
+```
