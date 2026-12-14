@@ -1,0 +1,50 @@
+# PHB Global Command Center
+
+FastAPI backend + 3D globe dashboard for the PHB mesh.
+
+## Run
+
+```bash
+cd phb-api
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+Open `http://localhost:8000`. The dashboard streams `global_state` over
+`/ws` every 5 seconds and falls back to polling when the socket drops.
+
+## Endpoints
+
+| Path | Purpose |
+|------|---------|
+| `GET /` | 3D globe dashboard (globe.gl + Three.js) |
+| `GET /health` | liveness + Iron Dome status |
+| `GET /api/global_state` | aggregated mesh state, live nodes, pages, blocked IPs |
+| `GET /api/nodes` | node registry |
+| `GET /api/pages?limit=` | recent Codex pages |
+| `GET /api/engine/logs?lines=` | tail of the engine log |
+| `GET /api/insight` | latest Prophetic Insight |
+| `POST /message` | backward-compatible cognition endpoint |
+| `WS /ws` | live state push every 5 s |
+
+## Configuration
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `PHB_HOME` | `~/.phb` | unified data root |
+| `PHB_STATE` | `$PHB_HOME/state/network_state.json` | mesh state file |
+| `PHB_ENGINE_LOG` | `$PHB_HOME/logs/engine.log` | engine log |
+| `PHB_MESH_URL` | `http://127.0.0.1:7070` | mesh node address |
+
+If `phbsec` is importable (repo `phb-gcs-rootless_phone_system_0dayvoid`), the
+Iron Dome middleware wraps every request: blocked IPs get `403`, request floods
+are auto-blocked and return `429`.
+
+## Public tunnel
+
+```bash
+./start_tunnel.sh          # localhost.run, writes ~/.phb/state/tunnel_url.txt
+cat ~/.phb/state/tunnel_url.txt
+```
+
+The tunnel exposes port 8000 over HTTPS without opening a router port.
