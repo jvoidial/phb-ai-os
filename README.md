@@ -65,6 +65,12 @@ When either is set, every path except `/health` requires it: `Authorization:
 Bearer <token>`, `?token=` for the WebSocket, or HTTP Basic. Leave unset for a
 loopback-only node.
 
+## Install as an app (PWA)
+
+The dashboard ships a manifest and service worker. On Android Chrome use
+"Install app"; on iPhone Safari use Share -> Add to Home Screen. iOS can only be
+a client; run the node on a relay or Android device.
+
 ## Public tunnel
 
 ```bash

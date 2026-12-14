@@ -49,6 +49,10 @@ class ApiTests(unittest.TestCase):
             first = ws.receive_json()
             self.assertIn("global", first)
 
+    def test_pwa_assets(self):
+        for path in ("/manifest.webmanifest", "/sw.js", "/icon.svg"):
+            self.assertEqual(self.client.get(path).status_code, 200, path)
+
 
 class AuthTests(unittest.TestCase):
     def setUp(self):
@@ -70,6 +74,7 @@ class AuthTests(unittest.TestCase):
         self.assertTrue(self.api.authorized({"authorization": "Bearer s3cret"}, "/api/x"))
         self.assertFalse(self.api.authorized({"authorization": "Bearer wrong"}, "/api/x"))
         self.assertTrue(self.api.authorized({}, "/health"))
+        self.assertTrue(self.api.authorized({}, "/manifest.webmanifest"))
 
     def test_query_token_for_websocket(self):
         self.api.AUTH_TOKEN, self.api.AUTH_ENABLED = "s3cret", True

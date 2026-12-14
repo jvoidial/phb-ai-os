@@ -59,10 +59,11 @@ AUTH_TOKEN = os.environ.get("PHB_API_TOKEN", "")
 AUTH_USER = os.environ.get("PHB_API_USER", "")
 AUTH_PASS = os.environ.get("PHB_API_PASS", "")
 AUTH_ENABLED = bool(AUTH_TOKEN or (AUTH_USER and AUTH_PASS))
+PUBLIC_PATHS = {"/health", "/manifest.webmanifest", "/sw.js", "/icon.svg"}
 
 
 def authorized(headers, path: str, query_token: str = "") -> bool:
-    if not AUTH_ENABLED or path == "/health":
+    if not AUTH_ENABLED or path in PUBLIC_PATHS:
         return True
     header = headers.get("authorization", "") or ""
     if AUTH_TOKEN and header.startswith("Bearer "):
@@ -142,6 +143,21 @@ def index():
     if STATIC.exists():
         return FileResponse(STATIC)
     return JSONResponse({"status": "PHB API online", "dashboard": "missing index.html"})
+
+
+@app.get("/manifest.webmanifest")
+def manifest():
+    return FileResponse(STATIC.parent / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def service_worker():
+    return FileResponse(STATIC.parent / "sw.js", media_type="application/javascript")
+
+
+@app.get("/icon.svg")
+def icon():
+    return FileResponse(STATIC.parent / "icon.svg", media_type="image/svg+xml")
 
 
 @app.get("/health")
