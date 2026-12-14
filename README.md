@@ -45,10 +45,17 @@ Open `http://localhost:8000`. The dashboard streams `global_state` over
 | `PHB_STATE` | `$PHB_HOME/state/network_state.json` | mesh state file |
 | `PHB_ENGINE_LOG` | `$PHB_HOME/logs/engine.log` | engine log |
 | `PHB_MESH_URL` | `http://127.0.0.1:7070` | mesh node address |
+| `PHB_GEO_BLOCK` | off | `1` enables country blocking |
+| `PHB_GEO_BLOCK_COUNTRIES` | empty | comma list, e.g. `RU,IR` |
+| `PHB_GEOIP_DIR` | `$PHB_HOME/state/geoip` | country CIDR files |
+| `PHB_TRUST_PROXY` | off | honor `X-Forwarded-For` |
+| `PHB_TRUSTED_PROXIES` | `127.0.0.1,::1` | peers allowed to set it |
 
 If `phbsec` is importable (repo `phb-gcs-rootless_phone_system_0dayvoid`), the
 Iron Dome middleware wraps every request: blocked IPs get `403`, request floods
-are auto-blocked and return `429`.
+are auto-blocked and return `429`. With country blocking enabled, clients in the
+listed countries get `403 {"error": "geo_blocked"}`. Fetch lists with
+`scripts/fetch_geoip.sh RU IR` from the security repo.
 
 ## Optional login
 

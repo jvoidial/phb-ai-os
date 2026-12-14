@@ -92,5 +92,53 @@ class AuthTests(unittest.TestCase):
         self.assertFalse(self.api.authorized({"authorization": bad}, "/api/x"))
 
 
+class GeoMiddlewareTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        with open(os.path.join(self.tmp.name, "ru.txt"), "w", encoding="utf-8") as fh:
+            fh.write("203.0.113.0/24\n")
+        self.keys = (
+            "PHB_GEOIP_DIR", "PHB_GEO_BLOCK", "PHB_GEO_BLOCK_COUNTRIES",
+            "PHB_TRUST_PROXY", "PHB_TRUSTED_PROXIES", "PHB_BLOCKLIST",
+        )
+        self.saved = {key: os.environ.get(key) for key in self.keys}
+        os.environ.update({
+            "PHB_GEOIP_DIR": self.tmp.name,
+            "PHB_GEO_BLOCK": "1",
+            "PHB_GEO_BLOCK_COUNTRIES": "RU,IR",
+            "PHB_TRUST_PROXY": "1",
+            "PHB_TRUSTED_PROXIES": "testclient",
+            "PHB_BLOCKLIST": os.path.join(self.tmp.name, "blocked.txt"),
+        })
+        from phbsec import geoip
+
+        geoip.clear_cache()
+        from fastapi.testclient import TestClient
+
+        import main as api_main
+
+        self.client = TestClient(api_main.app)
+
+    def tearDown(self):
+        from phbsec import geoip
+
+        geoip.clear_cache()
+        for key, value in self.saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+        self.tmp.cleanup()
+
+    def test_blocked_country_client_gets_403(self):
+        response = self.client.get("/api/global_state", headers={"X-Forwarded-For": "203.0.113.9"})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()["error"], "geo_blocked")
+
+    def test_allowed_country_client_gets_200(self):
+        response = self.client.get("/api/global_state", headers={"X-Forwarded-For": "8.8.8.8"})
+        self.assertEqual(response.status_code, 200)
+
+
 if __name__ == "__main__":
     unittest.main()
