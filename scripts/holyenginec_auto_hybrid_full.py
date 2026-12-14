@@ -24,7 +24,7 @@ def evolve(phi):
     return phi_new
 
 def veil_observation(phi):
-    return np.copy(phi)  # simple placeholder for observation
+    return np.copy(phi)  # identity observation
 
 def adaptive_feedback(phi, psi):
     diff = psi - phi
