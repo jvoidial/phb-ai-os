@@ -64,7 +64,7 @@ Set `PHB_HOST=0.0.0.0` only when a firewall or reverse proxy protects the port.
 | `GET /api/pages?limit=` | recent Codex pages |
 | `GET /api/engine/logs?lines=` | tail of the engine log |
 | `GET /api/insight` | latest Prophetic Insight |
-| `GET /api/symbolic` | symbolic protocol catalog |
+| `GET /api/symbolic` | symbolic protocol catalog (`/symbolic` alias) |
 | `GET /api/symbolic/vortex?seed=` | deterministic vortex snapshot |
 | `POST /api/symbolic/{command}` | execute a symbolic command |
 | `POST /message` | backward-compatible cognition endpoint |

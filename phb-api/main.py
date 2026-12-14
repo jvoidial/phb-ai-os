@@ -212,6 +212,7 @@ def _symbolic_context() -> dict:
 
 
 @app.get("/api/symbolic")
+@app.get("/symbolic")
 def api_symbolic():
     if phb_symbolic is None:
         return JSONResponse({"ok": False, "error": "phb_symbolic_unavailable"}, status_code=503)
@@ -219,6 +220,7 @@ def api_symbolic():
 
 
 @app.get("/api/symbolic/vortex")
+@app.get("/symbolic/vortex")
 def api_symbolic_vortex(seed: str = "api"):
     if phb_symbolic is None:
         return JSONResponse({"ok": False, "error": "phb_symbolic_unavailable"}, status_code=503)
@@ -226,6 +228,7 @@ def api_symbolic_vortex(seed: str = "api"):
 
 
 @app.post("/api/symbolic/{command}")
+@app.post("/symbolic/{command}")
 async def api_symbolic_command(command: str, payload: dict | None = None):
     if phb_symbolic is None:
         return JSONResponse({"ok": False, "error": "phb_symbolic_unavailable"}, status_code=503)
