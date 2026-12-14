@@ -2,11 +2,21 @@
 
 FastAPI backend + 3D globe dashboard for the PHB mesh.
 
+## Install
+
+```bash
+pkg install python openssh -y        # Termux
+cd phb-ai-os
+pip install -r phb-api/requirements.txt
+```
+
+For the full stack (engine + mesh + memory + API + tunnel), follow the
+`phb-godcode-vortex` README and run its `scripts/setup_phb.sh`.
+
 ## Run
 
 ```bash
 cd phb-api
-pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
