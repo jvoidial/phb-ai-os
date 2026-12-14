@@ -1,23 +1,70 @@
-name: Deploy ERC-20 to Base Mainnet
+name: Build and optionally deploy ERC-20 to Base
 
 on:
   push:
     branches: [main]
+    paths:
+      - "src/**"
+      - "foundry.toml"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Broadcast the contract to Base mainnet"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
-      - name: Deploy Contract
+
+      - name: Install OpenZeppelin contracts
         run: |
-          forge create src/SGUIDE_ERC20.sol:SpiritGuide \
-            --rpc-url ${{ secrets.BASE_RPC_URL }} \
-            --private-key ${{ secrets.DEPLOYER_KEY }} \
+          mkdir -p lib
+          if [ ! -d lib/openzeppelin-contracts ]; then
+            git clone --depth 1 --branch v5.0.2 \
+              https://github.com/OpenZeppelin/openzeppelin-contracts.git \
+              lib/openzeppelin-contracts
+          fi
+
+      - name: Build
+        run: forge build
+
+      - name: Check deploy secrets
+        id: secrets
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy
+        env:
+          BASE_RPC_URL: ${{ secrets.BASE_RPC_URL }}
+          DEPLOYER_KEY: ${{ secrets.DEPLOYER_KEY }}
+        run: |
+          if [ -z "$BASE_RPC_URL" ] || [ -z "$DEPLOYER_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::BASE_RPC_URL or DEPLOYER_KEY is not configured; skipping deployment."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy contract
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy && steps.secrets.outputs.ready == 'true'
+        env:
+          BASE_RPC_URL: ${{ secrets.BASE_RPC_URL }}
+          DEPLOYER_KEY: ${{ secrets.DEPLOYER_KEY }}
+        run: |
+          forge create src/SGUIDE_ERC20.sol:SPIRIT_GUIDE \
+            --rpc-url "$BASE_RPC_URL" \
+            --private-key "$DEPLOYER_KEY" \
             --broadcast
+
       - name: Output deployed address
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy && steps.secrets.outputs.ready == 'true'
         run: |
           echo "Deployed contract address:"
           cat broadcast/**/run-latest.json | jq -r '.transactions[] | select(.transactionType=="CREATE") .contractAddress'
