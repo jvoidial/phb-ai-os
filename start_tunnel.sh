@@ -8,6 +8,11 @@ LOG="${PHB_TUNNEL_LOG:-$HOME/.phb/logs/tunnel.log}"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$LOG")"
 : > "$LOG"
 
+if ! command -v ssh >/dev/null 2>&1; then
+  echo "[tunnel] ssh not found; install it with: pkg install openssh" >&2
+  exit 1
+fi
+
 ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 \
     -R 80:localhost:"$PORT" nokey@localhost.run 2>&1 | tee -a "$LOG" &
 SSH_PID=$!
