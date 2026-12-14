@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-import json, os, subprocess
+import json, os, shlex, subprocess
 
 RUNTIME = "gcs/runtime"
 
 def run(cmd):
-    subprocess.run(cmd, shell=True, check=True)
+    subprocess.run(shlex.split(cmd), check=True)
 
 def load(path):
     with open(path, "r", encoding="utf-8") as f:

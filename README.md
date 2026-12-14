@@ -38,10 +38,17 @@ The script works from any directory, binds `127.0.0.1:8000`, and honours
 `global_state` over `/ws` every 5 seconds and falls back to polling when the
 socket drops.
 
+Any platform without a POSIX shell:
+
+```bash
+python launch.py
+python launch.py --host 0.0.0.0 --port 8080   # explicit public bind
+```
+
 Windows PowerShell:
 
 ```powershell
-py -m uvicorn main:app --app-dir phb-api --host 127.0.0.1 --port 8000
+py launch.py
 ```
 
 Set `PHB_HOST=0.0.0.0` only when a firewall or reverse proxy protects the port.

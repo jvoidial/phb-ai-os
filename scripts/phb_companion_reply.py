@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, os, time, uuid
+import json, os, shlex, subprocess, time, uuid
 from copy import deepcopy
 
 RUNTIME = "gcs/runtime"
@@ -28,7 +28,7 @@ def save(path, data):
         json.dump(data, f, indent=2)
 
 def run(cmd):
-    os.system(cmd)
+    subprocess.run(shlex.split(cmd), check=False)
 
 def get_recent_episodes(memory, n=3):
     episodes = (memory or {}).get("episodes", [])

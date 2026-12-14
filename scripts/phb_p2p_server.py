@@ -10,4 +10,4 @@ def serve_state():
     return send_from_directory(DATA_DIR, 'phb_global_state.npy')
 
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=8080)
+    app.run(host='0.0.0.0', port=8080)  # nosec B104 - P2P listener must accept peers

@@ -41,6 +41,9 @@ jobs:
       - name: API smoke test
         run: python scripts/smoke.py
 
+      - name: Launcher smoke test
+        run: python launch.py --help
+
       - name: Shell syntax
         if: runner.os != 'Windows'
         run: |
