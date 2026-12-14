@@ -1,2 +1,7 @@
-fastapi
-uvicorn
+fastapi>=0.110
+uvicorn[standard]>=0.27
+websockets>=12
+# Starlette's TestClient needs httpx2 on Starlette 1.x and httpx on older releases.
+# Installing both keeps the suite working across FastAPI versions and platforms.
+httpx2>=2.0
+httpx>=0.27

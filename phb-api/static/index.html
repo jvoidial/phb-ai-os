@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icon.svg" />
+<meta name="theme-color" content="#05070d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PHB" />
+<title>PHB Global Command Center</title>
+<style>
+  :root { --bg:#05070d; --ink:#d7e6ff; --dim:#6d829e; --green:#39ff88; --amber:#ffc857; --red:#ff5470; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; overflow:hidden; }
+  #globe { position:fixed; inset:0; }
+  header { position:fixed; top:0; left:0; right:0; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;
+           background:linear-gradient(180deg,rgba(5,7,13,.92),rgba(5,7,13,0)); pointer-events:none; z-index:5; }
+  header h1 { font-size:15px; letter-spacing:.18em; margin:0; font-weight:600; }
+  header .status { font-size:11px; color:var(--dim); letter-spacing:.12em; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--green); margin-right:6px;
+         box-shadow:0 0 10px var(--green); animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  #hud { position:fixed; top:60px; left:18px; display:grid; grid-template-columns:repeat(2,minmax(120px,1fr)); gap:10px; z-index:5; }
+  .card { background:rgba(10,16,28,.78); border:1px solid rgba(57,255,136,.18); border-radius:10px; padding:10px 12px; backdrop-filter:blur(6px); }
+  .card .k { font-size:10px; color:var(--dim); letter-spacing:.14em; text-transform:uppercase; }
+  .card .v { font-size:22px; margin-top:4px; color:var(--green); }
+  .card.warn .v { color:var(--amber); }
+  .card.bad .v { color:var(--red); }
+  #feed { position:fixed; right:0; top:60px; bottom:0; width:min(360px,42vw); padding:0 16px 16px; overflow-y:auto; z-index:5; }
+  #feed h2 { font-size:11px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase; }
+  .page { border-left:2px solid var(--green); padding:8px 10px; margin-bottom:10px; background:rgba(10,16,28,.6); border-radius:0 8px 8px 0; }
+  .page .id { font-size:10px; color:var(--dim); }
+  .page .insight { font-size:12px; line-height:1.5; margin-top:4px; }
+  .page .meta { font-size:10px; color:var(--dim); margin-top:6px; }
+  @media (max-width:720px){ #feed{ display:none; } #hud{ grid-template-columns:repeat(2,1fr); right:18px; } }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<header>
+  <h1>PHB // GLOBAL COMMAND CENTER</h1>
+  <div class="status"><span class="dot"></span><span id="conn">connecting</span></div>
+</header>
+<div id="hud">
+  <div class="card"><div class="k">Nodes</div><div class="v" id="m-nodes">0</div></div>
+  <div class="card"><div class="k">Coherence</div><div class="v" id="m-coh">0.000</div></div>
+  <div class="card"><div class="k">Energy</div><div class="v" id="m-energy">0.000</div></div>
+  <div class="card"><div class="k">Temporal</div><div class="v" id="m-temp">0.000</div></div>
+  <div class="card"><div class="k">Voxel Integrity</div><div class="v" id="m-voxel">0</div></div>
+  <div class="card bad"><div class="k">Blocked IPs</div><div class="v" id="m-blocked">0</div></div>
+</div>
+<aside id="feed"><h2>Codex Feed</h2><div id="pages"></div></aside>
+
+<script src="https://unpkg.com/globe.gl"></script>
+<script>
+const globeEl = document.getElementById('globe');
+let world = null;
+try {
+  world = Globe()(globeEl)
+    .backgroundColor('#05070d')
+    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-dark.jpg')
+    .showAtmosphere(true)
+    .atmosphereColor('#39ff88')
+    .atmosphereAltitude(0.16)
+    .pointAltitude(0.015)
+    .pointRadius(0.28)
+    .pointColor(() => '#39ff88')
+    .pointLabel(d => `${d.label}<br/>coherence ${Number(d.coherence||0).toFixed(3)}`)
+    .arcColor(() => ['rgba(57,255,136,0.1)', 'rgba(57,255,136,0.85)'])
+    .arcStroke(0.4)
+    .arcDashLength(0.4)
+    .arcDashGap(0.2)
+    .arcDashAnimateTime(2200);
+  world.pointOfView({ lat: 20, lng: 0, altitude: 2.4 });
+  world.controls().autoRotate = true;
+  world.controls().autoRotateSpeed = 0.35;
+} catch (e) {
+  globeEl.innerHTML = '<p style="padding:80px;color:#6d829e">3D engine unavailable offline; telemetry still streams.</p>';
+}
+
+function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; }
+
+function render(state) {
+  const g = state.global || {};
+  setText('m-nodes', g.nodes ?? 0);
+  setText('m-coh', Number(g.coherence || 0).toFixed(3));
+  setText('m-energy', Number(g.energy || 0).toFixed(3));
+  setText('m-temp', Number(g.temporal_resonance || 0).toFixed(3));
+  setText('m-voxel', Number(g.voxel_integrity || 0).toFixed(0));
+  setText('m-blocked', (state.iron_dome || {}).count ?? 0);
+
+  const nodes = Object.entries(state.nodes || {})
+    .map(([id, n]) => ({ id, ...n }))
+    .filter(n => n.geo && typeof n.geo.lat === 'number');
+
+  if (world) {
+    world.pointsData(nodes);
+    const home = nodes[0];
+    const arcs = home ? nodes.slice(1).map(n => ({ startLat: home.geo.lat, startLng: home.geo.lon, endLat: n.geo.lat, endLng: n.geo.lon })) : [];
+    world.arcsData(arcs);
+  }
+
+  const feed = document.getElementById('pages');
+  feed.innerHTML = (state.pages || []).slice(0, 8).map(p => `
+    <div class="page">
+      <div class="id">${p.page_id || 'page'}</div>
+      <div class="insight">${(p.insight || 'No insight recorded.').replace(/</g, '&lt;')}</div>
+      <div class="meta">coherence ${Number(p.coherence || 0).toFixed(3)} · energy ${Number((p.energy||{}).magnitude || 0).toFixed(3)}</div>
+    </div>`).join('') || '<p style="color:#6d829e;font-size:12px">Awaiting first signed page…</p>';
+}
+
+const TOKEN = new URLSearchParams(location.search).get('token') || '';
+const withToken = url => TOKEN ? url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(TOKEN) : url;
+
+function fetchState() {
+  fetch(withToken('/api/global_state')).then(r => r.json()).then(render).catch(() => {});
+}
+
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  let ws;
+  try { ws = new WebSocket(`${proto}://${location.host}${withToken('/ws')}`); }
+  catch (e) { setTimeout(connect, 3000); return; }
+  ws.onopen = () => setText('conn', 'live');
+  ws.onmessage = ev => { try { render(JSON.parse(ev.data)); } catch (e) {} };
+  ws.onerror = () => ws.close();
+  ws.onclose = () => { setText('conn', 'reconnecting'); setTimeout(() => { fetchState(); connect(); }, 3000); };
+}
+
+fetchState();
+connect();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
+</body>
+</html>

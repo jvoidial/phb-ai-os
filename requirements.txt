@@ -1,0 +1,2 @@
+# Command center API dependencies. setup_phb.sh installs this for ~/.phb/api.
+-r phb-api/requirements.txt

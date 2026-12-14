@@ -61,3 +61,4 @@ __pycache__/
 phb_memory.json
 *.log
 .venv/
+TXT
