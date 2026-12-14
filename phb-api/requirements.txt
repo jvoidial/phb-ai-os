@@ -1,3 +1,5 @@
 fastapi>=0.110
 uvicorn>=0.27
 websockets>=12
+# Starlette's TestClient uses httpx2; required for the API test suite.
+httpx2>=2.0

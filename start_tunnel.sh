@@ -6,9 +6,19 @@ set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROVIDER="${PHB_TUNNEL_PROVIDER:-cloudflare}"
 
+CHILD_PID=""
+cleanup() {
+  [ -n "$CHILD_PID" ] && kill "$CHILD_PID" 2>/dev/null
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+
 if [ "$PROVIDER" = "cloudflare" ]; then
-  "$DIR/start_cf_tunnel.sh"
+  "$DIR/start_cf_tunnel.sh" &
+  CHILD_PID=$!
+  wait "$CHILD_PID"
   rc=$?
+  CHILD_PID=""
   if [ "$rc" -ne 2 ]; then
     exit "$rc"
   fi
@@ -28,8 +38,8 @@ if ! command -v ssh >/dev/null 2>&1; then
 fi
 
 ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 \
-    -R 80:localhost:"$PORT" nokey@localhost.run 2>&1 | tee -a "$LOG" &
-SSH_PID=$!
+    -R 80:localhost:"$PORT" nokey@localhost.run >>"$LOG" 2>&1 &
+CHILD_PID=$!
 
 for _ in $(seq 1 30); do
   url=$(grep -Eo 'https://[a-z0-9.-]+\.lhr\.life' "$LOG" | head -1 || true)
@@ -41,4 +51,4 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 
-wait "$SSH_PID"
+wait "$CHILD_PID"

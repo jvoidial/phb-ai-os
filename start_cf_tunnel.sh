@@ -37,9 +37,9 @@ install_cloudflared || exit 2
 CHILD=""
 cleanup() {
   [ -n "$CHILD" ] && kill "$CHILD" 2>/dev/null
-  exit 0
 }
-trap cleanup TERM INT
+trap cleanup EXIT
+trap 'exit 0' TERM INT
 
 fails=0
 while true; do
