@@ -38,6 +38,11 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
+try:
+    import phb_symbolic  # type: ignore
+except Exception:
+    phb_symbolic = None
+
 STATE_PATH = os.environ.get("PHB_STATE", os.path.join(HOME, "state", "network_state.json"))
 ENGINE_LOG = os.environ.get("PHB_ENGINE_LOG", os.path.join(HOME, "logs", "engine.log"))
 MESH_URL = os.environ.get("PHB_MESH_URL", "http://127.0.0.1:7070")
@@ -189,6 +194,44 @@ def api_logs(lines: int = 200):
 def api_insight():
     pages = read_state().get("pages", [])
     return {"insight": pages[0].get("insight") if pages else None}
+
+
+def _symbolic_context() -> dict:
+    tunnel = ""
+    try:
+        tunnel = (Path(HOME) / "state" / "tunnel_url.txt").read_text(encoding="utf-8").strip()
+    except OSError:
+        pass
+    return {
+        "repo": "phb-ai-os",
+        "tunnel_url": tunnel,
+        "mesh_url": MESH_URL,
+        "healthy": True,
+    }
+
+
+@app.get("/api/symbolic")
+def api_symbolic():
+    if phb_symbolic is None:
+        return JSONResponse({"ok": False, "error": "phb_symbolic_unavailable"}, status_code=503)
+    return phb_symbolic.describe()
+
+
+@app.get("/api/symbolic/vortex")
+def api_symbolic_vortex(seed: str = "api"):
+    if phb_symbolic is None:
+        return JSONResponse({"ok": False, "error": "phb_symbolic_unavailable"}, status_code=503)
+    return phb_symbolic.execute("VORTEX", {"seed": seed})
+
+
+@app.post("/api/symbolic/{command}")
+async def api_symbolic_command(command: str, payload: dict | None = None):
+    if phb_symbolic is None:
+        return JSONResponse({"ok": False, "error": "phb_symbolic_unavailable"}, status_code=503)
+    context = _symbolic_context()
+    if payload:
+        context.update(payload)
+    return phb_symbolic.execute(command, context)
 
 
 @app.post("/message")

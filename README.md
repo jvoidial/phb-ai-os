@@ -34,8 +34,28 @@ Open `http://localhost:8000`. The dashboard streams `global_state` over
 | `GET /api/pages?limit=` | recent Codex pages |
 | `GET /api/engine/logs?lines=` | tail of the engine log |
 | `GET /api/insight` | latest Prophetic Insight |
+| `GET /api/symbolic` | symbolic protocol catalog |
+| `GET /api/symbolic/vortex?seed=` | deterministic vortex snapshot |
+| `POST /api/symbolic/{command}` | execute a symbolic command |
 | `POST /message` | backward-compatible cognition endpoint |
 | `WS /ws` | live state push every 5 s |
+
+## Symbolic protocol
+
+`phb_symbolic` carries the bounded vortex, geometry, boundary, and ritual
+vocabulary shared with the other PHB repos. Ritual names map to deterministic
+software actions; they do not claim physical, medical, magical, or supernatural
+effects.
+
+```bash
+curl -s localhost:8000/api/symbolic
+curl -s 'localhost:8000/api/symbolic/vortex?seed=phone'
+curl -s -X POST localhost:8000/api/symbolic/classify \
+  -H 'content-type: application/json' \
+  -d '{"text":"quantum healing"}'
+```
+
+See [docs/SYMBOLIC_PROTOCOL.md](docs/SYMBOLIC_PROTOCOL.md).
 
 ## Configuration
 
