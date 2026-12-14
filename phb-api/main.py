@@ -23,6 +23,7 @@ HOME = os.path.expanduser(os.environ.get("PHB_HOME", "~/.phb"))
 
 def _bootstrap_paths() -> None:
     candidates = [
+        str(Path(__file__).resolve().parent),
         os.environ.get("PHB_VORTEX_PATH"),
         os.path.join(HOME, "vortex"),
         os.path.expanduser("~/phb-godcode-vortex"),

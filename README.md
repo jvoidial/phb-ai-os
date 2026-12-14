@@ -2,13 +2,27 @@
 
 FastAPI backend + 3D globe dashboard for the PHB mesh.
 
+## Platform support
+
+| Platform | Install | Run | Notes |
+|---|---|---|---|
+| Termux (Android) | `pkg install python openssh` | `./phb-api/run.sh` | binds `127.0.0.1` |
+| Linux | `sudo apt install python3 python3-venv` | `./phb-api/run.sh` | reference environment |
+| macOS | `brew install python` | `./phb-api/run.sh` | Terminal.app or iTerm2 |
+| Windows | Python 3.10+ from python.org | `py -m uvicorn main:app --app-dir phb-api --host 127.0.0.1 --port 8000` | PowerShell or cmd |
+
+The Ubuntu, macOS, and Windows runners in `.github/workflows/ci.yml` install
+the requirements, run the tests, and start the API for a `/health` smoke test
+on Python 3.10 and 3.12.
+
 ## Install
 
 ```bash
-pkg install python openssh -y        # Termux
-cd phb-ai-os
-pip install -r phb-api/requirements.txt
+./phb-api/install.sh
 ```
+
+Termux: `pkg install python openssh -y` first. macOS: `brew install python`.
+Windows: install Python 3.10+ and run `py -m pip install -r requirements.txt`.
 
 For the full stack (engine + mesh + memory + API + tunnel), follow the
 `phb-godcode-vortex` README and run its `scripts/setup_phb.sh`.
@@ -16,12 +30,21 @@ For the full stack (engine + mesh + memory + API + tunnel), follow the
 ## Run
 
 ```bash
-cd phb-api
-uvicorn main:app --host 0.0.0.0 --port 8000
+./phb-api/run.sh
 ```
 
-Open `http://localhost:8000`. The dashboard streams `global_state` over
-`/ws` every 5 seconds and falls back to polling when the socket drops.
+The script works from any directory, binds `127.0.0.1:8000`, and honours
+`PHB_HOST` and `PHB_PORT`. Open `http://localhost:8000`. The dashboard streams
+`global_state` over `/ws` every 5 seconds and falls back to polling when the
+socket drops.
+
+Windows PowerShell:
+
+```powershell
+py -m uvicorn main:app --app-dir phb-api --host 127.0.0.1 --port 8000
+```
+
+Set `PHB_HOST=0.0.0.0` only when a firewall or reverse proxy protects the port.
 
 ## Endpoints
 

@@ -33,7 +33,11 @@ mkdir -p "$(dirname "$OUT")" "$(dirname "$LOG")"
 : > "$LOG"
 
 if ! command -v ssh >/dev/null 2>&1; then
-  echo "[tunnel] ssh not found; install it with: pkg install openssh" >&2
+  case "$(uname -s 2>/dev/null)" in
+    Darwin) echo "[tunnel] ssh not found; it ships with macOS (enable Remote Login)" >&2 ;;
+    MINGW*|MSYS*|CYGWIN*) echo "[tunnel] ssh not found; install OpenSSH Client in Windows Settings" >&2 ;;
+    *) echo "[tunnel] ssh not found; install it with: pkg install openssh (Termux) or sudo apt install openssh-client" >&2 ;;
+  esac
   exit 1
 fi
 
@@ -41,7 +45,8 @@ ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 \
     -R 80:localhost:"$PORT" nokey@localhost.run >>"$LOG" 2>&1 &
 CHILD_PID=$!
 
-for _ in $(seq 1 30); do
+i=0
+while [ "$i" -lt 30 ]; do
   url=$(grep -Eo 'https://[a-z0-9.-]+\.lhr\.life' "$LOG" | head -1 || true)
   if [ -n "${url:-}" ]; then
     echo "$url" > "$OUT"
@@ -49,6 +54,7 @@ for _ in $(seq 1 30); do
     break
   fi
   sleep 1
+  i=$((i + 1))
 done
 
 wait "$CHILD_PID"

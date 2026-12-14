@@ -7,8 +7,39 @@ PORT="${PHB_API_PORT:-8000}"
 BASE="${PHB_HOME:-$HOME/.phb}"
 OUT="${PHB_TUNNEL_FILE:-$BASE/state/tunnel_url.txt}"
 LOG="${PHB_TUNNEL_LOG:-$BASE/logs/cloudflared.log}"
-BIN="${PHB_CLOUDFLARED:-$BASE/bin/cloudflared}"
+
+case "$(uname -s 2>/dev/null)" in
+  MINGW*|MSYS*|CYGWIN*) DEFAULT_BIN="$BASE/bin/cloudflared.exe" ;;
+  *) DEFAULT_BIN="$BASE/bin/cloudflared" ;;
+esac
+BIN="${PHB_CLOUDFLARED:-$DEFAULT_BIN}"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$LOG")" "$(dirname "$BIN")"
+
+cloudflared_asset() {
+  os="$(uname -s 2>/dev/null)"
+  arch="$(uname -m 2>/dev/null)"
+  case "$os" in
+    Darwin)
+      case "$arch" in
+        arm64) echo "cloudflared-darwin-arm64.tgz" ;;
+        *) echo "cloudflared-darwin-amd64.tgz" ;;
+      esac
+      ;;
+    MINGW*|MSYS*|CYGWIN*)
+      case "$arch" in
+        aarch64|arm64) echo "cloudflared-windows-arm64.exe" ;;
+        *) echo "cloudflared-windows-amd64.exe" ;;
+      esac
+      ;;
+    *)
+      case "$arch" in
+        aarch64|arm64) echo "cloudflared-linux-arm64" ;;
+        armv7l|armv7) echo "cloudflared-linux-arm" ;;
+        *) echo "cloudflared-linux-amd64" ;;
+      esac
+      ;;
+  esac
+}
 
 install_cloudflared() {
   if [ -x "$BIN" ]; then return 0; fi
@@ -16,20 +47,28 @@ install_cloudflared() {
     BIN="$(command -v cloudflared)"
     return 0
   fi
-  case "$(uname -m)" in
-    aarch64|arm64) asset=cloudflared-linux-arm64 ;;
-    armv7l|armv7)  asset=cloudflared-linux-arm ;;
-    x86_64|amd64)  asset=cloudflared-linux-amd64 ;;
-    *) echo "[tunnel] unsupported architecture: $(uname -m)" >&2; return 1 ;;
-  esac
+  asset="$(cloudflared_asset)"
   url="https://github.com/cloudflare/cloudflared/releases/latest/download/$asset"
   echo "[tunnel] downloading $asset" >&2
-  if curl -fL --retry 3 --connect-timeout 15 -o "$BIN.tmp" "$url"; then
-    chmod +x "$BIN.tmp" && mv "$BIN.tmp" "$BIN"
-    return 0
+  tmp="$BIN.tmp"
+  if ! curl -fL --retry 3 --connect-timeout 15 -o "$tmp" "$url"; then
+    rm -f "$tmp"
+    return 1
   fi
-  rm -f "$BIN.tmp"
-  return 1
+  case "$asset" in
+    *.tgz)
+      if ! tar -xzf "$tmp" -C "$(dirname "$BIN")"; then
+        rm -f "$tmp"
+        return 1
+      fi
+      rm -f "$tmp"
+      mv "$(dirname "$BIN")/cloudflared" "$BIN" || return 1
+      ;;
+    *)
+      chmod +x "$tmp" && mv "$tmp" "$BIN" || return 1
+      ;;
+  esac
+  return 0
 }
 
 install_cloudflared || exit 2
@@ -47,11 +86,13 @@ while true; do
   "$BIN" tunnel --url "http://127.0.0.1:$PORT" --no-autoupdate >>"$LOG" 2>&1 &
   CHILD=$!
   url=""
-  for _ in $(seq 1 45); do
+  i=0
+  while [ "$i" -lt 45 ]; do
     url=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG" | head -1 || true)
     [ -n "$url" ] && break
     kill -0 "$CHILD" 2>/dev/null || break
     sleep 1
+    i=$((i + 1))
   done
   if [ -n "$url" ]; then
     echo "$url" > "$OUT"

@@ -1,15 +1,22 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Start the PHB command center from any directory.
+set -e
 
-echo "🧠 PHB AI OS STARTING (PERSISTENT MODE)..."
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+cd "$ROOT"
+export PYTHONPATH="$ROOT/..${PYTHONPATH:+:$PYTHONPATH}"
 
-cd phb-api
-export PYTHONPATH=$(pwd)/..
+HOST="${PHB_HOST:-127.0.0.1}"
+PORT="${PHB_PORT:-8000}"
 
-pkill -f uvicorn || true
-sleep 1
+if command -v pkill >/dev/null 2>&1; then
+  pkill -f "uvicorn main:app" >/dev/null 2>&1 || true
+  sleep 1
+fi
 
-exec uvicorn main:app \
-  --host 0.0.0.0 \
-  --port 8000 \
+echo "🧠 PHB AI OS STARTING on $HOST:$PORT"
+exec python3 -m uvicorn main:app \
+  --host "$HOST" \
+  --port "$PORT" \
   --log-level info \
   --access-log

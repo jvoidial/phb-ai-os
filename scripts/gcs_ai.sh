@@ -1,7 +1,9 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
+GCS="$ROOT/scripts"
 
-LOG_FILE="$HOME/gcs/logs/gcs_ai.log"
-PHB_CMD_FILE="$HOME/gcs/scripts/phb_command.txt"
+LOG_FILE="$ROOT/logs/gcs_ai.log"
+PHB_CMD_FILE="$GCS/phb_command.txt"
 
 mkdir -p "$(dirname "$LOG_FILE")"
 

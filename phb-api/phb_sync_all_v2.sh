@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-
+# Copy the PHB science layer into the API and Vortex repos and push.
 set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+API_REPO="${PHB_API_REPO:-$ROOT}"
+VORTEX_REPO="${PHB_VORTEX_REPO:-$ROOT/../phb-godcode-vortex}"
 
-echo "[PHB SYNC] Starting sync..."
-
-# Absolute paths to your real repos
-API_REPO="/data/data/com.termux/files/home/phb-api"
-VORTEX_REPO="/data/data/com.termux/files/home/phb-godcode-vortex"
-
-# Files to sync
 FILES=(
   "phb_science_plugin.py"
   "phb_science_registry.py"
@@ -18,31 +14,27 @@ FILES=(
 )
 
 sync_files() {
-  local repo="$1"
+  repo="$1"
+  if [ ! -d "$repo/.git" ]; then
+    echo "[PHB SYNC] skip $repo (not a git repo)"
+    return 0
+  fi
   echo "[PHB SYNC] Syncing to $repo"
-
-  cd "$repo"
-  git pull --rebase
-
-  cd -
-
   for f in "${FILES[@]}"; do
-    if [[ -f "$f" ]]; then
-      cp "$f" "$repo/"
-      echo "[PHB SYNC] Copied $f → $repo/"
-    else
+    src="$ROOT/$f"
+    dst="$repo/$f"
+    if [ ! -f "$src" ]; then
       echo "[PHB SYNC] WARNING: $f not found"
+    elif [ "$src" = "$dst" ]; then
+      echo "[PHB SYNC] $f already in place"
+    else
+      cp "$src" "$dst"
+      echo "[PHB SYNC] Copied $f -> $repo/"
     fi
   done
-
-  cd "$repo"
-  git add .
-  git commit -m "PHB Science Layer Sync: $(date)"
-  git push
-  cd -
+  (cd "$repo" && git add . && { git commit -m "PHB Science Layer Sync: $(date)" || true; } && git push)
 }
 
 sync_files "$API_REPO"
 sync_files "$VORTEX_REPO"
-
 echo "[PHB SYNC] Complete."

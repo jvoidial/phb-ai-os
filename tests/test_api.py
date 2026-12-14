@@ -1,7 +1,11 @@
 import json
 import os
+import sys
 import tempfile
 import unittest
+
+API_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "phb-api")
+sys.path.insert(0, API_DIR)
 
 STATE = {
     "node": "phb-test",
@@ -110,7 +114,10 @@ class GeoMiddlewareTests(unittest.TestCase):
             "PHB_TRUSTED_PROXIES": "testclient",
             "PHB_BLOCKLIST": os.path.join(self.tmp.name, "blocked.txt"),
         })
-        from phbsec import geoip
+        try:
+            from phbsec import geoip
+        except ModuleNotFoundError:
+            self.skipTest("phbsec not installed (optional security repo)")
 
         geoip.clear_cache()
         from fastapi.testclient import TestClient
@@ -120,7 +127,10 @@ class GeoMiddlewareTests(unittest.TestCase):
         self.client = TestClient(api_main.app)
 
     def tearDown(self):
-        from phbsec import geoip
+        try:
+            from phbsec import geoip
+        except ModuleNotFoundError:
+            self.skipTest("phbsec not installed (optional security repo)")
 
         geoip.clear_cache()
         for key, value in self.saved.items():

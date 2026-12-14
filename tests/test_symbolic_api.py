@@ -1,8 +1,11 @@
+import importlib
 import os
+import sys
 import tempfile
 import unittest
 
-import main as api_main
+API_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "phb-api")
+sys.path.insert(0, API_DIR)
 
 
 class SymbolicApiTests(unittest.TestCase):
@@ -14,6 +17,9 @@ class SymbolicApiTests(unittest.TestCase):
         os.environ["PHB_STATE"] = cls.tmp.name
         from fastapi.testclient import TestClient
 
+        import main as api_main
+
+        importlib.reload(api_main)
         cls.client = TestClient(api_main.app)
 
     @classmethod
