@@ -50,5 +50,42 @@ class ApiTests(unittest.TestCase):
             self.assertIn("global", first)
 
 
+class AuthTests(unittest.TestCase):
+    def setUp(self):
+        import main as api
+
+        self.api = api
+        self.old = (api.AUTH_TOKEN, api.AUTH_USER, api.AUTH_PASS, api.AUTH_ENABLED)
+
+    def tearDown(self):
+        self.api.AUTH_TOKEN, self.api.AUTH_USER, self.api.AUTH_PASS, self.api.AUTH_ENABLED = self.old
+
+    def test_disabled_allows_all(self):
+        self.api.AUTH_ENABLED = False
+        self.assertTrue(self.api.authorized({}, "/api/global_state"))
+
+    def test_bearer_token(self):
+        self.api.AUTH_TOKEN, self.api.AUTH_ENABLED = "s3cret", True
+        self.assertFalse(self.api.authorized({}, "/api/global_state"))
+        self.assertTrue(self.api.authorized({"authorization": "Bearer s3cret"}, "/api/x"))
+        self.assertFalse(self.api.authorized({"authorization": "Bearer wrong"}, "/api/x"))
+        self.assertTrue(self.api.authorized({}, "/health"))
+
+    def test_query_token_for_websocket(self):
+        self.api.AUTH_TOKEN, self.api.AUTH_ENABLED = "s3cret", True
+        self.assertTrue(self.api.authorized({}, "/ws", "s3cret"))
+        self.assertFalse(self.api.authorized({}, "/ws", "nope"))
+
+    def test_basic_auth(self):
+        import base64
+
+        self.api.AUTH_TOKEN, self.api.AUTH_USER, self.api.AUTH_PASS = "", "u", "p"
+        self.api.AUTH_ENABLED = True
+        good = "Basic " + base64.b64encode(b"u:p").decode()
+        bad = "Basic " + base64.b64encode(b"u:q").decode()
+        self.assertTrue(self.api.authorized({"authorization": good}, "/api/x"))
+        self.assertFalse(self.api.authorized({"authorization": bad}, "/api/x"))
+
+
 if __name__ == "__main__":
     unittest.main()

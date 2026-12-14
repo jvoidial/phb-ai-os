@@ -7,8 +7,10 @@ so the API is protected even when the mesh is exposed through a public tunnel.
 
 from __future__ import annotations
 
+import base64
 import json
 import os
+import secrets
 import sys
 import time
 from pathlib import Path
@@ -51,6 +53,43 @@ try:
     IRON_DOME = True
 except Exception:
     pass
+
+
+AUTH_TOKEN = os.environ.get("PHB_API_TOKEN", "")
+AUTH_USER = os.environ.get("PHB_API_USER", "")
+AUTH_PASS = os.environ.get("PHB_API_PASS", "")
+AUTH_ENABLED = bool(AUTH_TOKEN or (AUTH_USER and AUTH_PASS))
+
+
+def authorized(headers, path: str, query_token: str = "") -> bool:
+    if not AUTH_ENABLED or path == "/health":
+        return True
+    header = headers.get("authorization", "") or ""
+    if AUTH_TOKEN and header.startswith("Bearer "):
+        if secrets.compare_digest(header[7:], AUTH_TOKEN):
+            return True
+    if AUTH_TOKEN and query_token:
+        if secrets.compare_digest(query_token, AUTH_TOKEN):
+            return True
+    if AUTH_USER and AUTH_PASS and header.startswith("Basic "):
+        try:
+            user, _, pw = base64.b64decode(header[6:]).decode().partition(":")
+        except Exception:
+            return False
+        if secrets.compare_digest(user, AUTH_USER) and secrets.compare_digest(pw, AUTH_PASS):
+            return True
+    return False
+
+
+@app.middleware("http")
+async def _require_auth(request, call_next):
+    if not authorized(request.headers, request.url.path, request.query_params.get("token", "")):
+        return JSONResponse(
+            {"error": "unauthorized"},
+            status_code=401,
+            headers={"WWW-Authenticate": 'Basic realm="PHB"'},
+        )
+    return await call_next(request)
 
 
 def _empty_state() -> dict:
@@ -147,6 +186,9 @@ async def message(payload: dict):
 
 @app.websocket("/ws")
 async def ws_feed(ws: WebSocket):
+    if not authorized(ws.headers, "/ws", ws.query_params.get("token", "")):
+        await ws.close(code=4401)
+        return
     await ws.accept()
     try:
         while True:

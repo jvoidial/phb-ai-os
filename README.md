@@ -50,6 +50,21 @@ If `phbsec` is importable (repo `phb-gcs-rootless_phone_system_0dayvoid`), the
 Iron Dome middleware wraps every request: blocked IPs get `403`, request floods
 are auto-blocked and return `429`.
 
+## Optional login
+
+Lock the API and dashboard behind a credential before exposing it through a
+tunnel:
+
+```bash
+export PHB_API_TOKEN=change-me          # dashboard: https://host/?token=change-me
+# or HTTP Basic
+export PHB_API_USER=me PHB_API_PASS=change-me
+```
+
+When either is set, every path except `/health` requires it: `Authorization:
+Bearer <token>`, `?token=` for the WebSocket, or HTTP Basic. Leave unset for a
+loopback-only node.
+
 ## Public tunnel
 
 ```bash

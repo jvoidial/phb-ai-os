@@ -105,14 +105,17 @@ function render(state) {
     </div>`).join('') || '<p style="color:#6d829e;font-size:12px">Awaiting first signed page…</p>';
 }
 
+const TOKEN = new URLSearchParams(location.search).get('token') || '';
+const withToken = url => TOKEN ? url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(TOKEN) : url;
+
 function fetchState() {
-  fetch('/api/global_state').then(r => r.json()).then(render).catch(() => {});
+  fetch(withToken('/api/global_state')).then(r => r.json()).then(render).catch(() => {});
 }
 
 function connect() {
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
   let ws;
-  try { ws = new WebSocket(`${proto}://${location.host}/ws`); }
+  try { ws = new WebSocket(`${proto}://${location.host}${withToken('/ws')}`); }
   catch (e) { setTimeout(connect, 3000); return; }
   ws.onopen = () => setText('conn', 'live');
   ws.onmessage = ev => { try { render(JSON.parse(ev.data)); } catch (e) {} };
