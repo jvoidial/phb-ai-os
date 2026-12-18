@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-import os, time, json
+import json
+import os
+import subprocess
+import sys
+import time
 
 META_FILE = os.path.expanduser("~/gcs/data/phb_state.json")
 meta = {"resurrected": True, "coherence": 0.942382, "energy": 2.533375, "timestamp": 55}
@@ -16,5 +20,5 @@ while True:
         meta["coherence"] = C
         meta["energy"] = E
         if os.path.exists(seal):
-            os.system(f'python3 "{seal}"')
+            subprocess.run([sys.executable, seal], check=False)
         time.sleep(1)

@@ -23,7 +23,7 @@ def main() -> int:
     try:
         for _ in range(40):
             try:
-                with urllib.request.urlopen(BASE + "/health", timeout=1) as resp:
+                with urllib.request.urlopen(BASE + "/health", timeout=1) as resp:  # nosec B310 - loopback URL
                     body = json.loads(resp.read())
                 assert body["status"] == "online", body
                 print("health ok:", body)

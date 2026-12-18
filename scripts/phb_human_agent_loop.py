@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, os, time, uuid, subprocess
+import json, os, shlex, time, uuid, subprocess
 
 RUNTIME = "gcs/runtime"
 SESSION_PATH = os.path.join(RUNTIME, "human_agent_session.json")
@@ -15,7 +15,7 @@ def save(path, data):
         json.dump(data, f, indent=2)
 
 def run(cmd):
-    subprocess.run(cmd, shell=True, check=True)
+    subprocess.run(shlex.split(cmd), check=True)
 
 def main():
     # 1) Advance mind engine: execute + evolve + dashboard + profiles

@@ -53,6 +53,16 @@ class SymbolicApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json()["ok"])
 
+    def test_short_alias(self):
+        response = self.client.get("/symbolic")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["protocol"], "phb-symbolic")
+
+    def test_short_alias_command(self):
+        response = self.client.post("/symbolic/classify", json={"text": "quantum healing"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["label"], "not science")
+
 
 if __name__ == "__main__":
     unittest.main()
